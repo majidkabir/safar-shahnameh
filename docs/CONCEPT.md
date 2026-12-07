@@ -34,11 +34,11 @@ hall), short structured episodes, real student questions answered, and the same 
 ## 3. Launch audience: two segments
 | Segment | Job to be done | Promise |
 |---|---|---|
-| **Primary:** her class & Telegram audience | "When I can't attend, I want her teaching organised so I can follow it story by story." | Your class, organised and continued |
+| **Primary:** her students and class audience (the Telegram channel with the recordings is family-only) | "When I can't attend, I want her teaching organised so I can follow it story by story." | Your class, organised and continued |
 | Persian-literate diaspora adults | "When I commute or cook, I want ten calm minutes that reconnect me with the stories I grew up with." | The great stories, her way, ten minutes a day |
 
 **Validated by behaviour, not opinions:** the Yalda preview is a test with **go/no-go numbers**: ≥ 20 testers,
-at least 10 of them **outside the family**, from her Telegram channel;
+at least 10 of them **outside the family** (her current/former students);
 ≥ 50 % finish 3 episodes within a week; median "would you listen tomorrow?" ≥ 4/5. If it misses, phase 2 changes
 before any public launch. Plus a blind A/B listen: one of her episodes vs. a famous scholar's lecture on the same
 scene ("which would you continue?") with **≥ 15 people**, blind, which shows whether her voice is the product.
@@ -221,7 +221,7 @@ if the server is throttled, audio moves to the CDN or podcast host.
 ## 12. Roadmap (6 h/week from Majid; Christmas at 3 h/week; code is written mostly by the AI assistant)
 | Phase | Dates | Work | Hours |
 |---|---|---|---|
-| 0 — gate inputs: **where she lives** (safety, name, payments), signed agreement, Telegram member count | 8–14 Dec | Agreement (by 12 Dec), name, student notice (10 Dec), reference clip; **8 Dec: time Whisper on one file** (if > 1.5× real time on CPU, rent one GPU on RunPod for the night of Gate 0); **calibrate the voice-match threshold on 30 hand-labelled minutes: student leak must be 0**; Gate 0; Telegram numbers | 6 |
+| 0 — gate inputs: how she wants to be credited, signed agreement | 8–14 Dec | Agreement (by 12 Dec), name, student notice (10 Dec), reference clip; **8 Dec: time Whisper on one file** (if > 1.5× real time on CPU, rent one GPU on RunPod for the night of Gate 0); **calibrate the voice-match threshold on 30 hand-labelled minutes: student leak must be 0**; Gate 0; Telegram numbers | 6 |
 | 1 — Yalda preview (closed) | 15–18 Dec (Yalda night is 21 Dec) | Bijan & Manijeh, 3 episodes from classes without student questions; **external TestFlight** (submitted for Beta App Review by 15 Dec) for family + ≥ 10 testers from her Telegram channel; Android testers use an unlisted web page with the same 3 episodes | 6 |
 | Buffer | 22 Dec–4 Jan | Christmas; fixes | 6 |
 | 2 — Public soft launch | 5–24 Jan | Web player (day 1), cleared stories, downloads, podcast, Telegram bot live, Iran test. Review = TSV + an HTML page of audio links. Transcripts of openings, opt-in ping and seals move to phase 3 | 18 |

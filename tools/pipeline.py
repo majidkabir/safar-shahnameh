@@ -128,6 +128,34 @@ def load_reference(ref_path, work_root, device):
     return _ref_emb
 
 
+def make_auto_ref(src, out, device, seconds=120):
+    """Builds a reference clip of the teacher from one recording: the speaker with the most talk time,
+    using only her long uninterrupted turns. Saved to review/teacher_ref.wav so a human can listen once."""
+    work = out / "work" / "_auto_ref"
+    work.mkdir(parents=True, exist_ok=True)
+    wav = stage_normalize(src, work)
+    diar = stage_diarize(wav, work, device)
+    teacher = diar["teacher"]
+    turns = sorted((t for t in diar["turns"] if t["spk"] == teacher and t["e"] - t["s"] >= 6),
+                   key=lambda t: t["e"] - t["s"], reverse=True)
+    picked, total = [], 0.0
+    for t in turns:
+        if total >= seconds:
+            break
+        picked.append([t["s"] + 0.5, t["e"] - 0.5])
+        total += t["e"] - t["s"] - 1
+    if total < 30:
+        sys.exit("auto reference: not enough long teacher turns; pass --teacher-ref instead")
+    ref = out / "review" / "teacher_ref.wav"
+    ref.parent.mkdir(parents=True, exist_ok=True)
+    picked.sort()
+    cut_audio(wav, picked, ref, sr=16000, codec="wav")
+    for f in work.iterdir():
+        f.unlink()
+    log(f"auto reference: {total:.0f} s from {src.name} -> {ref} (listen once to confirm it is only her)")
+    return ref
+
+
 def stage_diarize(wav, work, device, ref_emb=None, min_sim=None):
     """Who speaks when, and which speaker is the teacher.
     With a reference clip the teacher is the speaker whose voice matches it best; without one
@@ -470,6 +498,8 @@ def main():
     ap.add_argument("--stop-after", default=None, choices=["transcribe", "diarize", "label"])
     ap.add_argument("--teacher-ref", default=None,
                     help="~2 min audio of ONLY the teacher's voice; strongly recommended")
+    ap.add_argument("--auto-ref", default=None,
+                    help="build the teacher reference automatically from this recording (file name in --in)")
     ap.add_argument("--teacher-threshold", type=float, default=0.45,
                     help="voice-match similarity needed to count a turn as the teacher (calibrate it)")
     ap.add_argument("--keep-work", action="store_true",
@@ -489,6 +519,9 @@ def main():
     log(f"{len(files)} audio files")
 
     all_clips, all_tts, review_files = [], [], []
+    if a.auto_ref and not a.teacher_ref:
+        src = next((p for p in files if p.name == a.auto_ref), files[0] if files else None)
+        a.teacher_ref = str(make_auto_ref(src, out, a.device)) if src else None
     ref_emb = load_reference(a.teacher_ref, out, a.device) if a.teacher_ref else None
     if ref_emb is None:
         log("! no --teacher-ref: the teacher is guessed by talk time; every file goes to review")
