@@ -83,7 +83,8 @@ def stories_in(names, own):
 def clip_entry(c, own):
     return {"file": "clips/" + Path(c["clip"]).name, "duration": c["duration"],
             "question": c.get("intro_question"), "refs": stories_in(c.get("refs") or [], own),
-            "text": c.get("text")}  # automatic transcript, shown with an "automatic" label
+            "text": c.get("text"),  # automatic transcript, shown with an "automatic" label
+            "characters": c.get("characters") or [], "hasVerse": bool(c.get("has_verse"))}
 
 
 def title_episodes(cat, texts):
@@ -158,6 +159,9 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--minutes", type=float, default=12, help="hard maximum episode length")
     ap.add_argument("--min-minutes", type=float, default=5, help="after this, end the episode at the next new topic")
+    ap.add_argument("--approved", default=None,
+                    help="JSON list of story ids she has cleared; only these are published (required for public sites)")
+    ap.add_argument("--review-dir", default=None, help="where review lists go (never inside the public site)")
     ap.add_argument("--title", action="store_true")
     ap.add_argument("--clips-dir", default=None, help="folder with the clip files (for --episode-audio)")
     ap.add_argument("--episode-audio", default=None)
@@ -182,10 +186,16 @@ def main():
             continue
         per_story.setdefault(sid, []).append(c)
 
+    approved = set(json.loads(Path(a.approved).read_text())) if a.approved else None
+    if approved is None:
+        print("! no --approved list: building a PRIVATE preview catalog with every story")
     limit = a.minutes * 60
     soft = a.min_minutes * 60  # episodes end at a topic change between 5 and 12 minutes
     texts = {}
     for story in cat["stories"]:
+        if approved is not None and story["id"] not in approved:
+            story["episodes"] = []  # not cleared by her yet: shown as «به‌زودی»
+            continue
         groups, cur, total = [], [], 0.0
         for c in per_story.get(story["id"], []):
             if cur and (total + c["duration"] > limit or (total >= soft and c.get("topic_start"))):
@@ -215,11 +225,18 @@ def main():
 
     cat["audioBase"] = a.audio_base
     cat["version"] = cat.get("version", 1) + 1
+    Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     Path(a.out).write_text(json.dumps(cat, ensure_ascii=False, indent=1), encoding="utf-8")
+    # Exactly the audio files this catalog references: the only files that may be copied to the site.
+    files = sorted({c["file"] for s in cat["stories"] for e in s["episodes"] for c in e["clips"]}
+                   | {e["file"] for s in cat["stories"] for e in s["episodes"] if e.get("file")}
+                   | {c["file"] for e in cat["asides"] for c in e["clips"]}
+                   | {e["file"] for e in cat["asides"] if e.get("file")})
+    Path(a.out).with_name("published_files.txt").write_text("\n".join(files) + "\n", encoding="utf-8")
     for s in cat["stories"]:
         mins = sum(c["duration"] for e in s["episodes"] for c in e["clips"]) / 60
         print(f'{s["title"]:<28} {len(s["episodes"]):>3} episodes {mins:6.0f} min')
-    review = Path(a.out).parent / "unmatched_clips.tsv"
+    review = Path(a.review_dir or Path(a.clips).parent) / "unmatched_clips.tsv"
     review.write_text("clip\tstory_tag\tcharacters\tseconds\n" + "".join(
         f'{c["clip"]}\t{c.get("story", "")}\t{"، ".join(c.get("characters") or [])}\t{c["duration"]}\n'
         for c in unmatched), encoding="utf-8")

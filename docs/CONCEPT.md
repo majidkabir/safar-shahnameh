@@ -1,4 +1,4 @@
-# سفر شاهنامه — Product concept (v8)
+# سفر شاهنامه — Product concept (v9)
 
 Status legend: **[built]** exists in the repo today (the app compiles in CI) · **[next]** scheduled in §12 · **[later]** after launch.
 
@@ -15,6 +15,7 @@ classes; (3) cover costs. **The app is entirely free**, with optional tips (§7)
 |---|---|---|
 | Free lectures by major scholars (Kazzazi, Eslami-Nodooshan and others) on YouTube/podcasts | Authority, depth | Long (60–120 min), scattered, no structure by story, no path, no verse anchoring, poor offline |
 | Ganjoor | Full text, verse-synced recitation | No analysis |
+| CRCIS «شاهنامه فردوسی (صوت و شرح کامل)» (Cafe Bazaar) | Text, audio, line-by-line commentary inside Iran | Reference commentary, not one teacher's spoken journey; Android/Iran only |
 | Taaghche / Navaar / Fidibo | Paid audiobooks, prose retellings | Retelling, not analysis |
 | Persian podcasts («بزم شاهنامه», Poetry of Time, …) | Storytelling | Not structured as a whole journey; no Q&A, no links |
 | Kingorama audiobook (Rahmanian/Coppola), Dick Davis audiobook | Beautiful English retellings | English, retelling |
@@ -64,7 +65,7 @@ episode** [built]. The tombak sting comes with episode assembly [next].
   **Bijan & Manijeh for the Yalda preview** (`docs/IMAGES.md`, checked via The Met API, re-checked on every build).
   More come from The Met, Cleveland, Smithsonian NMAA and LACMA open access [next]. A stop without a
   painting shows an ornamented medallion, never a blank.
-- Progress rings, "you are here" (static under Reduce Motion [built]); seals with a haptic [next].
+- Progress rings, "you are here" (static under Reduce Motion [built]); seals with a haptic [built].
 
 **Narrator credit** [built]: «با صدای دکتر فاطمه غفوری»; «استاد زبان و ادبیات فارسی» on the welcome screen,
 journey header, player and share card (the final public form of her name is hers to confirm, §9).
@@ -124,6 +125,9 @@ by Claude from the fixed list of story ids; unmatched clips go to `unmatched_cli
 - **Contingency if the full archive projects to < 25 h:** the map shows only stories with ≥ 20 min
   ("selected stories"), others as «به‌زودی»; thematic journeys become the main second loop.
 
+**Enforced in code [built]:** `build_catalog.py --approved` publishes only the stories she has cleared, and writes
+`published_files.txt`; the site receives only those files (RUNBOOK). Lines Claude could not label are never
+published and are listed in `review/unlabelled_lines.tsv`.
 **Her review, sized from Gate 0 counts (target 10 min/day):** she approves **titles and links**; for every clip
 that answers a student question she reads the card and **listens to the first 20 s** (≈ 30 s each); files without
 a voice match and a 10 % random sample get the same 20 s check. **Only stories she has cleared go live.** Everything else
@@ -131,7 +135,8 @@ ships on the pipeline's word. **Veto = takedown on request within 24 h**, not pr
 
 ## 7. Money: free, tips, class funnel
 - **Everything free.** No paywall, no accounts, all audio as public static files.
-- **Tips: StoreKit consumables only** («یک چای برای استاد» at three sizes). That's allowed as a tip jar and
+- **No in-app payments in v1** (cuts tax and payout work for little money); tips via her own page only.
+  Later, if wanted: **StoreKit consumables only** («یک چای برای استاد» at three sizes). That's allowed as a tip jar and
   unlocks nothing, so there's no subscription that has to show ongoing value.
 - **Class funnel:** a «کلاس زنده» card [built] links to her sign-up page with `?ref=app` (also `ref=podcast`,
   `ref=telegram`, `ref=web`), so sign-ups are counted without tracking anyone.
@@ -148,7 +153,7 @@ ships on the pipeline's word. **Veto = takedown on request within 24 h**, not pr
 
 ## 8. Growth
 1. Her Telegram channel and «شب شاهنامه» evenings.
-2. **Podcast feed** (`build_catalog.py --rss` [built]: episodes 1–2 of every story plus asides), **Instagram**
+2. **Podcast feed** (`build_catalog.py --rss` [built]: episodes 1–3 of every story plus asides), **Instagram**
    (the main Persian social network inside and outside Iran: 30–60 s reels of her voice over a painting detail,
    3 a week) and **YouTube** (the same reels as Shorts; a monthly full episode) [next].
    **Clip sharing:** any 30 s of an episode can be shared from the player as audio + painting with a deep link [next].
@@ -216,11 +221,12 @@ if the server is throttled, audio moves to the CDN or podcast host.
 ## 12. Roadmap (6 h/week from Majid; Christmas at 3 h/week; code is written mostly by the AI assistant)
 | Phase | Dates | Work | Hours |
 |---|---|---|---|
-| 0 | 8–14 Dec | Agreement (by 12 Dec), name, student notice (10 Dec), reference clip; **8 Dec: time Whisper on one file** (if > 1.5× real time on CPU, rent one GPU on RunPod for the night of Gate 0); **calibrate the voice-match threshold on 30 hand-labelled minutes: student leak must be 0**; Gate 0; Telegram numbers | 6 |
+| 0 — gate inputs: **where she lives** (safety, name, payments), signed agreement, Telegram member count | 8–14 Dec | Agreement (by 12 Dec), name, student notice (10 Dec), reference clip; **8 Dec: time Whisper on one file** (if > 1.5× real time on CPU, rent one GPU on RunPod for the night of Gate 0); **calibrate the voice-match threshold on 30 hand-labelled minutes: student leak must be 0**; Gate 0; Telegram numbers | 6 |
 | 1 — Yalda preview (closed) | 15–18 Dec (Yalda night is 21 Dec) | Bijan & Manijeh, 3 episodes from classes without student questions; **external TestFlight** (submitted for Beta App Review by 15 Dec) for family + ≥ 10 testers from her Telegram channel; Android testers use an unlisted web page with the same 3 episodes | 6 |
 | Buffer | 22 Dec–4 Jan | Christmas; fixes | 6 |
 | 2 — Public soft launch | 5–24 Jan | Web player (day 1), cleared stories, downloads, podcast, Telegram bot live, Iran test. Review = TSV + an HTML page of audio links. Transcripts of openings, opt-in ping and seals move to phase 3 | 18 |
 | 3 — App Store + Nowruz (reels: 1/week; outreach and her review counted inside these hours) | 25 Jan–27 Feb (submit) → 20 Mar | Paintings on **all 21 stops** (no SF Symbols left), tips, simple mode, sting, reels/Shorts script, clip sharing, store page. **Partner outreach starts 10 Jan** (schools plan Nowruz events early) | 30 |
+| Slip fallback | if the agreement or student notice slips past 12 Dec | Yalda becomes 3 episodes posted in her Telegram channel + an unlisted web page; no TestFlight, no public app | — |
 | Kill gate | 15 May (Ferdowsi Day, ~8 weeks after release) | < 300 weekly listeners → keep only podcast + Telegram + web | — |
 
 ## 13. Risks
@@ -228,7 +234,7 @@ if the server is throttled, audio moves to the CDN or podcast host.
 |---|---|
 | Low content yield | Gate 0 decides N; "selected stories" contingency; thematic re-cuts |
 | Wrong speaker kept | Voice match + review lists + 100 % check of question clips |
-| ASR errors | Transcripts only for reviewed openings; search tolerant |
+| ASR errors | Automatic transcripts always labelled «خودکار»; reviewed openings [next] |
 | Her time or burnout | 10 min/day sample review; monthly evening instead of weekly duties; buffers; exit terms |
 | Builder single point | Runbook; static files; one Swift app; all code in one repo |
 | Her safety | Name gate; literary-only; neutral partners only |

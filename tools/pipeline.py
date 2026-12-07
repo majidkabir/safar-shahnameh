@@ -298,6 +298,8 @@ def stage_label(utts, work, chunk=100):
             except Exception as ex:  # bad JSON or API hiccup: retry
                 log(f"    retry {attempt + 1}: {ex}")
                 time.sleep(5 * (attempt + 1))
+        for u in part:  # still unlabelled after 4 tries: kept out of clips, but listed for review
+            labels.setdefault(str(u["id"]), {"id": u["id"], "label": "unlabelled"})
         save_json(out, labels)
     if client is None:
         client = anthropic.Anthropic()
@@ -475,6 +477,8 @@ def main():
     ap.add_argument("--tts-dataset", action="store_true",
                     help="also cut a voice-training dataset (only if the agreement covers voice cloning)")
     a = ap.parse_args()
+    if a.stop_after and not a.keep_work:
+        sys.exit("--stop-after leaves files with student data on disk: add --keep-work to confirm (debug only)")
 
     global TEACHER_THRESHOLD
     TEACHER_THRESHOLD = a.teacher_threshold
@@ -512,6 +516,12 @@ def main():
             if a.stop_after == "label":
                 continue
             clips = stage_clips(src.name, wav, utts, labels, out)
+            unl = [u for u in utts if u["role"] == "T" and labels.get(str(u["id"]), {}).get("label") == "unlabelled"]
+            if unl:
+                (out / "review").mkdir(exist_ok=True)
+                with open(out / "review" / "unlabelled_lines.tsv", "a", encoding="utf-8") as f:
+                    for u in unl:
+                        f.write(f'{src.name}\t{u["s"]:.1f}\t{u["e"]:.1f}\n')
             if a.tts_dataset:
                 all_tts += stage_tts(src.name, wav, utts, labels, out)
             save_json(done_file, clips)

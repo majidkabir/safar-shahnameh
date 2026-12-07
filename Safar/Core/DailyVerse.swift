@@ -39,7 +39,8 @@ enum DailyVerse {
             guard let day = calendar.date(byAdding: .day, value: offset, to: today),
                   let fire = calendar.date(bySettingHour: hour, minute: 0, second: 0, of: day),
                   fire > .now,
-                  let verse = Catalog.shared.verseOfDay(day) else { continue }
+                  // The verse for the moment the notification fires (Tehran day), same as the Telegram post.
+                  let verse = Catalog.shared.verseOfDay(fire) else { continue }
             let content = UNMutableNotificationContent()
             content.title = "بیت روز"
             content.body = "\(verse.first)\n\(verse.second)"
