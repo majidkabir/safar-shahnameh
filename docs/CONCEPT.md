@@ -1,4 +1,4 @@
-# سفر شاهنامه — Product concept (v5)
+# سفر شاهنامه — Product concept (v6)
 
 Status legend: **[built]** exists in the repo today (the app compiles in CI) · **[next]** scheduled in §12 · **[later]** after launch.
 
@@ -33,12 +33,13 @@ hall), short structured episodes, real student questions answered, and the same 
 ## 3. Launch audience: two segments
 | Segment | Job to be done | Promise |
 |---|---|---|
-| Her class & Telegram audience | "When I can't attend, I want her teaching organised so I can follow it story by story." | Your class, organised and continued |
+| **Primary:** her class & Telegram audience | "When I can't attend, I want her teaching organised so I can follow it story by story." | Your class, organised and continued |
 | Persian-literate diaspora adults | "When I commute or cook, I want ten calm minutes that reconnect me with the stories I grew up with." | The great stories, her way, ten minutes a day |
 
-**Validated by 14 Dec (end of phase 0):** 5 short interviews with class members (she runs them) and 5 with diaspora
-parents (Majid runs them), with three questions: when would you listen, what would make you come back,
-what would you share.
+**Validated by behaviour, not opinions:** the Yalda preview is a test with **go/no-go numbers**: ≥ 20 testers;
+≥ 50 % finish 3 episodes within a week; median "would you listen tomorrow?" ≥ 4/5. If it misses, phase 2 changes
+before any public launch. Plus a 5-person A/B listen: one of her episodes vs. a famous scholar's lecture on the same
+scene ("which would you continue?"), which shows whether her voice is the product.
 
 **Listeners inside Iran** get, from the public launch: a **free web player**, the **podcast feed**, and
 **the verse of the day with her audio posted to Telegram every weekday** by `tools/post_verse.py` [built],
@@ -63,13 +64,15 @@ episode** [built]. The tombak sting comes with episode assembly [next].
 - Progress rings, "you are here" (static under Reduce Motion [built]); seals with a haptic [next].
 
 ### 4.3 Episodes [built]
-5–10 min; rewritten student questions as cards, «پیوندها» chips, English line, speed, sleep timer, lock
+5–10 min, **broken at topic changes**, not at a fixed length, and each opening on a whole thought: clips that
+lean on earlier context are trimmed to the first self-contained line [built]; rewritten student questions as cards, «پیوندها» chips, English line, speed, sleep timer, lock
 screen; when a story ends, **the next story is offered** with one tap [built]. Opening each episode on the
 verse it discusses, downloads and transcripts are [next].
 
 ### 4.4 Sound: making class audio feel like a product
 Pipeline [built]: denoise; fillers removed; **long pauses shortened to ~0.5 s, never deleted** (no breathless
-speech); cuts fall inside pauses; **two-pass** loudness normalisation to −16 LUFS; 40 kbps mono AAC.
+speech); cuts fall inside pauses with **15 ms fades** (no clicks); **two-pass** loudness normalisation to
+−16 LUFS; 40 kbps mono AAC. Episodes play as **one gapless file** (clips only time the cards) [built].
 Files without a confident voice match go to review [built]. Episode assembly [next]: a 1.5 s tombak sting
 (CC0 or recorded by a musician friend) and a soft end tone.
 
@@ -94,7 +97,8 @@ Gilded share image [built]; a daily 60 s short from the same image plus audio [n
 - **New seasons** from her future classes (her mic only, students in chat), same pipeline.
 
 ## 5. Art direction (`docs/ART.md`)
-Lapis/gold/vermilion/turquoise on parchment; Nastaliq only for titles and verses, with a **Naskh switch**
+Lapis/gold/vermilion/turquoise on parchment; **IranNastaliq** (Iranian letterforms, OFL 1.1, bundled) [built]
+only for titles and verses, with a **Naskh switch**
 [built]; body SF Arabic ≥ 17 pt; real paintings never recoloured; ≤ 400 ms ease-out, one motion at a
 time; Reduce Motion honoured [built]; gold only for lines and accents; non-political imagery only.
 
@@ -107,8 +111,9 @@ by Claude from the fixed list of story ids; unmatched clips go to `unmatched_cli
 - **Contingency if the full archive projects to < 25 h:** the map shows only stories with ≥ 20 min
   ("selected stories"), others as «به‌زودی»; thematic journeys become the main second loop.
 
-**Her review, sized to 10 min/day:** she approves **titles and links**, and checks **samples**: 100 % of clips
-that answer a student question, 100 % of files without a voice match, and 10 % random. Everything else
+**Her review, sized from Gate 0 counts (target 10 min/day):** she approves **titles and links**; for every clip
+that answers a student question she reads the card and **listens to the first 20 s** (≈ 30 s each); files without
+a voice match and a 10 % random sample get the same 20 s check. **Only stories she has cleared go live.** Everything else
 ships on the pipeline's word. **Veto = takedown on request within 24 h**, not pre-approval of every clip.
 
 ## 7. Money: free, tips, class funnel
@@ -119,12 +124,13 @@ ships on the pipeline's word. **Veto = takedown on request within 24 h**, not pr
   `ref=telegram`, `ref=web`), so sign-ups are counted without tracking anyone.
 - **Calibration:** Gate 0 also records her current rate: Telegram members → paid students per term. Year-1
   targets are set from that rate, not guessed.
-- **Costs ≈ $0–10/month:** existing Hetzner server (traffic allowance far above the ~200 GB/year expected at
-  32 kbps); CDN only if the Iran test needs it (Bunny ≈ $10/TB EU/NA, more for the Middle East).
-- **Tip split and routing:** in the agreement: Apple pays Majid (developer account); he transfers to her
-  quarterly, and each declares their own income where they live. Proposed 100 % to her after costs.
-- **Outside the App Store** (web, Telegram, podcast): a «حمایت» link to her own support page; no Iranian
-  payment providers.
+- **Costs ≈ $0–10/month:** existing Hetzner server (traffic allowance far above the ~250 GB/year expected at
+  40 kbps ≈ 18 MB/hour); CDN only if the Iran test needs it (Bunny ≈ $10/TB EU/NA, more for the Middle East).
+- **Money goes to her directly:** the main support route is **her own support page** (web, Telegram, podcast,
+  and, where the storefront allows external links, e.g. the US after the 2025 court ruling, re-checked at
+  submission, also in the app). In-app StoreKit tips go to Majid's developer account (Small Business Program,
+  15 %); **an accountant confirms the Danish treatment before tips are switched on**. No Iranian payment
+  providers.
 
 ## 8. Growth
 1. Her Telegram channel and «شب شاهنامه» evenings.
@@ -134,11 +140,16 @@ ships on the pipeline's word. **Veto = takedown on request within 24 h**, not pr
    each with a target): heritage schools, university Persian programs, literature podcasters. **No political
    or state-affiliated media**, consistent with her safety (§9).
 4. **Nowruz** = App Store launch and partner push; **Ferdowsi Day (25 Ordibehesht)** = second moment.
-5. App Store: «سفر شاهنامه»; English subtitle "Shahnameh with a teacher"; keywords Shahnameh, Ferdowsi,
+5. **Every share carries a way back:** share cards show the web address [built when `siteURL` is set]; each
+   episode gets its own web page with an Open Graph image and a universal link into the app; the **web player
+   ships on day 1 of phase 2** [next].
+6. Gate 0 also records the Telegram channel's member count and forward rate, so growth targets start from facts.
+7. App Store: «سفر شاهنامه»; English subtitle "Shahnameh with a teacher"; keywords Shahnameh, Ferdowsi,
    Persian epic, Persian poetry, Rostam, audiobook.
 
 ## 9. Trust, ethics, safety (gates)
-1. **Signed agreement with her** before the Yalda preview (18 Dec): scope (app, podcast, web, Telegram); cloned voice
+1. **Signed agreement with her before Gate 0 (by 12 Dec)**. If she limits the scope (e.g. no podcast, no public
+   name), the plan falls back to app-only with a pen name; nothing is processed beyond what she signed: scope (app, podcast, web, Telegram); cloned voice
    **not used and no voice dataset made** unless a later amendment allows it (the pipeline only makes one with
    `--tts-dataset`); takedown within 24 h; credit; tip split; exit terms.
 2. **Name decided** (full name, first name or pen name) before anything leaves the family.
@@ -156,7 +167,8 @@ ships on the pipeline's word. **Veto = takedown on request within 24 h**, not pr
    finished, no identifier) gives cohort retention.
 
 ## 10. Accessibility
-Transcripts for **every launch story** (Whisper text, she spot-fixes the episode openings) [next]; English
+Transcripts of **episode openings for launch stories** (Whisper text, spot-fixed) [next]; paintings carry Persian
+VoiceOver descriptions [built]; the scrubber reads its position aloud [built]; English
 line per episode [built]; Naskh switch that follows Dynamic Type [built]; Nastaliq never below 20 pt [built];
 VoiceOver reads verses as text; Reduce Motion [built]; **simple mode** [next]; 40 kbps files [built] and
 offline downloads [next]; the web player covers Android and Iran [next].
@@ -185,10 +197,10 @@ if the server is throttled, audio moves to the CDN or podcast host.
 ## 12. Roadmap (6 h/week from Majid; Christmas at 3 h/week; code is written mostly by the AI assistant)
 | Phase | Dates | Work | Hours |
 |---|---|---|---|
-| 0 | 8–14 Dec | Gate 0 (machine time + 1 h), reference clip, agreement, name, student notice (10 Dec), interviews | 6 |
+| 0 | 8–14 Dec | Agreement (by 12 Dec), name, student notice (10 Dec), reference clip, Gate 0 (machine time + 1 h), Telegram numbers | 6 |
 | 1 — Yalda preview (private) | 15–18 Dec (Yalda night is 21 Dec) | Bijan & Manijeh, 3 episodes from classes without student questions; TestFlight for family/inner circle | 6 |
 | Buffer | 22 Dec–4 Jan | Christmas; fixes | 6 |
-| 2 — Public soft launch | 5–24 Jan | N stories, downloads, transcripts, web player, review page, Telegram bot live, podcast, opt-in ping, Iran test | 18 |
+| 2 — Public soft launch | 5–24 Jan | Web player (day 1), cleared stories, downloads, podcast, Telegram bot live, Iran test. Review = TSV + an HTML page of audio links. Transcripts of openings, opt-in ping and seals move to phase 3 | 18 |
 | 3 — App Store + Nowruz | 25 Jan–27 Feb (submit) → 20 Mar | More paintings, seals, tips, simple mode, sting, shorts script, partners, store page | 30 |
 | Kill gate | 15 May (Ferdowsi Day, ~8 weeks after release) | < 300 weekly listeners → keep only podcast + Telegram + web | — |
 
