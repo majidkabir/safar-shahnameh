@@ -191,7 +191,13 @@
     "farangis"
    ],
    "summary": "سیاوش برای اثبات بی‌گناهی خود در برابر تهمت سودابه از کوه آتش می‌گذرد. سپس به توران پناه می‌برد و سرانجام به فرمان افراسیاب بی‌گناه کشته می‌شود.",
-   "episodes": []
+   "episodes": [],
+   "painting": {
+    "file": "siavash",
+    "credit": "Siyavush Plays Polo before Afrasiyab, Shahnama of Shah Tahmasp, ca. 1525–30. The Met, public domain",
+    "url": "https://www.metmuseum.org/art/collection/search/452135",
+    "alt": "نگاره‌ای از سیاوش سوار بر اسب که در برابر افراسیاب چوگان بازی می‌کند."
+   }
   },
   {
    "id": "kaykhosrow",
@@ -240,7 +246,13 @@
     "simorgh"
    ],
    "summary": "گشتاسب از پسرش اسفندیار رویین‌تن می‌خواهد که رستم را دست‌بسته به دربار بیاورد. رستم بند را نمی‌پذیرد و با راهنمایی سیمرغ، اسفندیار را با تیری از چوب گز از پای درمی‌آورد.",
-   "episodes": []
+   "episodes": [],
+   "painting": {
+    "file": "rostam-esfandiar",
+    "credit": "Rustam and Isfandiyar Begin Their Combat, Shahnama of Shah Tahmasp, ca. 1530–35. The Met, public domain",
+    "url": "https://www.metmuseum.org/art/collection/search/452163",
+    "alt": "نگاره‌ای از رستم و اسفندیار سوار بر اسب، در آغاز نبرد."
+   }
   },
   {
    "id": "death-rostam",
@@ -253,7 +265,13 @@
     "zal"
    ],
    "summary": "شغاد، برادر ناتنی رستم، با شاه کابل همدست می‌شود و رستم و رخش را به چاهی پر از نیزه و شمشیر می‌اندازد. رستم پیش از مرگ، شغاد را با تیری به درختی می‌دوزد.",
-   "episodes": []
+   "episodes": [],
+   "painting": {
+    "file": "death-rostam",
+    "credit": "Rustam Avenges His Own Impending Death, Shahnama of Shah Tahmasp, ca. 1525–30. The Met, public domain",
+    "url": "https://www.metmuseum.org/art/collection/search/452165",
+    "alt": "نگاره‌ای از رستم در چاه که پیش از مرگ، شغاد را با تیری به درخت می‌دوزد."
+   }
   },
   {
    "id": "eskandar",

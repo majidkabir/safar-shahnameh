@@ -59,7 +59,7 @@ line by line → «آغاز سفر» → the map. The morning-verse question com
 episode** [built]. The tombak sting comes with episode assembly [next].
 
 ### 4.2 Journey map [built]
-- Gilded road through **three parts (eras)**; each stop shows **a real painting** in its medallion. Five stories already
+- Gilded road through **three parts (eras)**; each stop shows **a real painting** in its medallion. Eight stories already
   have verified public-domain folios from the *Shahnameh of Shah Tahmasp* at The Met, including
   **Bijan & Manijeh for the Yalda preview** (`docs/IMAGES.md`, checked via The Met API, re-checked on every build).
   More come from The Met, Cleveland, Smithsonian NMAA and LACMA open access [next]. A stop without a
