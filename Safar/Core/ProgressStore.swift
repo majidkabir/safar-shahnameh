@@ -81,20 +81,6 @@ final class ProgressStore: ObservableObject {
     /// Set once, right after the first finished episode: the moment to offer the morning verse.
     @Published var offerVerseReminder = false
 
-    /// Days in a row (ending today or yesterday) with some listening.
-    var streak: Int {
-        var day = Date.now
-        if !listenDays.contains(Self.dayKey(day)) {
-            day = Calendar.current.date(byAdding: .day, value: -1, to: day) ?? day
-        }
-        var count = 0
-        while listenDays.contains(Self.dayKey(day)) {
-            count += 1
-            day = Calendar.current.date(byAdding: .day, value: -1, to: day) ?? day
-        }
-        return count
-    }
-
     private func save() {
         guard !Demo.isOn else { return }
         lastSave = .now

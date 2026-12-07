@@ -111,11 +111,13 @@ private struct EraBanner: View {
 
     var body: some View {
         VStack(spacing: 6) {
-            Text(["دفتر یکم", "دفتر دوم", "دفتر سوم"][min(index, 2)])
+            Text(["بخش یکم", "بخش دوم", "بخش سوم"][min(index, 2)])
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(Color.goldLight.opacity(0.85))
             Text(era.title)
                 .font(Fonts.nastaliq(30))
+                .lineLimit(1)
+                .minimumScaleFactor(0.6)
                 .foregroundStyle(Color.goldLight)
             Text(era.subtitle)
                 .font(.footnote)

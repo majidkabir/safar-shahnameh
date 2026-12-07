@@ -9,8 +9,8 @@ Product concept: [docs/CONCEPT.md](docs/CONCEPT.md)
 
 - **سفر (Journey)**: the Shahnameh as an illuminated path through three eras; 21 stories, each with episodes.
 - **Player**: episode = queue of clean clips; speed, sleep timer, ±15 s, lock-screen controls, resume.
-- **امروز (Today)**: verse of the day, 8:00 notification, gilded share card, listening streak.
-- **پهلوانان (Characters)**: 20 characters with relations and the stories they appear in.
+- **امروز (Today)**: verse of the day, 8:00 notification, gilded share card, calm "days this week" count.
+- **چهره‌ها (Characters)**: 20 characters with relations and the stories they appear in.
 
 Full RTL Persian UI, Nastaliq titles, light and dark ("night in the coffee house") themes.
 

@@ -41,6 +41,8 @@ struct StoryView: View {
                 .font(Fonts.nastaliq(34))
                 .foregroundStyle(Color.goldLight)
                 .multilineTextAlignment(.center)
+                .lineLimit(2)
+                .minimumScaleFactor(0.6)
             if let era { Text(era.title).font(.subheadline).foregroundStyle(.white.opacity(0.75)) }
             if !story.episodes.isEmpty {
                 Text("\(story.episodes.count.fa) قسمت · \(Format.minutes(story.duration))")
@@ -73,7 +75,7 @@ struct StoryView: View {
                             LinearGradient(colors: [.clear, .clear, Color.lapisDeep.opacity(0.85), .lapisDeep],
                                            startPoint: .top, endPoint: .bottom)
                         }
-                        .accessibilityHidden(true)
+                        .accessibilityLabel(story.painting?.alt ?? "نگاره‌ای از شاهنامه")
                 }
             }
             .ignoresSafeArea(edges: .top)

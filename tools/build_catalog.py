@@ -3,7 +3,9 @@
 Turn the pipeline's clips.jsonl into app episodes inside catalog.json.
 
   python tools/build_catalog.py --clips ~/shahname/out/clips.jsonl \
-      --catalog Safar/Resources/catalog.json --audio-base https://YOUR_HOST/clips/ --out catalog.json
+      --catalog Safar/Resources/catalog.json --audio-base https://YOUR_HOST/ --out catalog.json \
+      --episode-audio ~/site/episodes --rss ~/site/feed.xml --site https://YOUR_HOST --email you@example.com
+  (audio-base is the site root: the catalog refers to clips/… and episodes/… under it)
 
 Clips are matched to a story by the story/characters Claude tagged, kept in class order,
 and grouped into episodes of about --minutes minutes. Asides go to their own shelf.
@@ -79,7 +81,7 @@ def stories_in(names, own):
 
 
 def clip_entry(c, own):
-    return {"file": Path(c["clip"]).name, "duration": c["duration"],
+    return {"file": "clips/" + Path(c["clip"]).name, "duration": c["duration"],
             "question": c.get("intro_question"), "refs": stories_in(c.get("refs") or [], own)}
 
 
@@ -111,7 +113,7 @@ def join_audio(ep, clips_dir, out_dir):
     if dst.exists():
         return dst
     lst = out_dir / f'{ep["id"]}.txt'
-    lst.write_text("".join(f"file '{(clips_dir / c['file']).resolve()}'\n" for c in ep["clips"]))
+    lst.write_text("".join(f"file '{(clips_dir / Path(c['file']).name).resolve()}'\n" for c in ep["clips"]))
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst),
                     "-c", "copy", str(dst)], check=True)
     lst.unlink()
@@ -178,11 +180,12 @@ def main():
         per_story.setdefault(sid, []).append(c)
 
     limit = a.minutes * 60
+    soft = limit / 2  # after half the target, break at the next new topic
     texts = {}
     for story in cat["stories"]:
         groups, cur, total = [], [], 0.0
         for c in per_story.get(story["id"], []):
-            if cur and total + c["duration"] > limit:
+            if cur and (total + c["duration"] > limit or (total >= soft and c.get("topic_start"))):
                 groups.append(cur); cur, total = [], 0.0
             cur.append(c); total += c["duration"]
         if cur:
@@ -203,6 +206,7 @@ def main():
         clips_dir = Path(a.clips_dir or Path(a.clips).parent / "clips")
         for ep in [e for s in cat["stories"] for e in s["episodes"]] + cat["asides"]:
             join_audio(ep, clips_dir, Path(a.episode_audio))
+            ep["file"] = f'episodes/{ep["id"]}.m4a'  # the app plays one gapless file; clips give card timings
         if a.rss and a.site:
             write_rss(cat, Path(a.rss), a.site, Path(a.episode_audio), a.author, a.email)
 

@@ -17,6 +17,8 @@ struct Episode: Codable, Identifiable, Hashable {
     let clips: [Clip]
     /// One English sentence for listeners whose Persian is weaker.
     var summaryEn: String? = nil
+    /// The whole episode as one gapless file (clips then only give card timings).
+    var file: String? = nil
     var duration: Double { clips.reduce(0) { $0 + $1.duration } }
 }
 
@@ -25,6 +27,8 @@ struct Painting: Codable, Hashable {
     let file: String
     let credit: String
     let url: String
+    /// Persian description for VoiceOver.
+    var alt: String? = nil
 }
 
 struct Story: Codable, Identifiable, Hashable {
@@ -79,6 +83,8 @@ struct CatalogData: Codable {
     var asides: [Episode]? = nil
     /// Sign-up page for her live classes (a ?ref= code is added per channel).
     var classURL: String? = nil
+    /// Public web address shown on share cards (web player).
+    var siteURL: String? = nil
 }
 
 enum Route: Hashable {

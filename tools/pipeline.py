@@ -226,6 +226,9 @@ For EVERY line return one JSON object:
 - "story": short Persian name of the Shahnameh story being discussed (e.g. "رستم و سهراب"), or "" if unclear
 - "story_id": one id from this list, or "other": STORY_IDS
 - "reads_verse": true if in this line the teacher reads or recites Shahnameh verse(s)
+- "standalone": false if the line only makes sense with something said before it ("as I said", "this one",
+               "so, continuing…"); true if a listener hearing it first would understand it
+- "topic_start": true if the teacher starts a new sub-topic here (a new scene, character or idea)
 - "characters": list of Shahnameh characters mentioned, in Persian
 - "refs": for T lines that explicitly connect to ANOTHER Shahnameh story than the one being discussed
           (e.g. "this is like what happened to Siavash"), the Persian names of those other stories; else []
@@ -320,26 +323,47 @@ def keep_intervals(utt_list, pad=0.12, join_gap=0.6, keep_pause=0.2):
     return iv
 
 
+FADE = 0.015  # 15 ms fade at every cut: no clicks
+
+
+def _graph(intervals, tail):
+    parts = []
+    for i, (s, e) in enumerate(intervals):
+        d = max(e - s, 2 * FADE)
+        parts.append(f"[0:a]atrim={s:.3f}:{s + d:.3f},asetpts=PTS-STARTPTS,"
+                     f"afade=t=in:d={FADE},afade=t=out:st={d - FADE:.3f}:d={FADE}[a{i}]")
+    joined = "".join(f"[a{i}]" for i in range(len(intervals)))
+    return ";".join(parts) + f";{joined}concat=n={len(intervals)}:v=0:a=1,{tail}[out]"
+
+
+def _ffmpeg_graph(src, graph, out_args, tmp):
+    """Runs a long filter graph from a file (ffmpeg 6: -filter_complex_script; 7+: -/filter_complex)."""
+    tmp.write_text(graph)
+    for flag in ("-filter_complex_script", "-/filter_complex"):
+        r = subprocess.run(["ffmpeg", "-y", "-hide_banner", "-i", str(src), flag, str(tmp), "-map", "[out]"] + out_args,
+                           capture_output=True, text=True)
+        if r.returncode == 0:
+            return r.stderr
+    raise RuntimeError(r.stderr[-1500:])
+
+
 def cut_audio(src_wav, intervals, dst, sr=None, codec="aac"):
-    sel = "+".join(f"between(t,{s:.3f},{e:.3f})" for s, e in intervals)
-    base = f"aselect='{sel}',asetpts=N/SR/TB,afftdn=nf=-25"
+    tmp = Path(str(dst) + ".graph.txt")
+    base = "afftdn=nf=-25"
     # Two-pass loudness normalisation to -16 LUFS: measure, then apply the measured values.
-    probe = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(src_wav), "-af",
-                            base + ",loudnorm=I=-16:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"],
-                           capture_output=True, text=True).stderr
+    probe = _ffmpeg_graph(src_wav, _graph(intervals, base + ",loudnorm=I=-16:TP=-1.5:LRA=11:print_format=json"),
+                          ["-f", "null", "-"], tmp)
     try:
         m = json.loads(probe[probe.rindex("{"): probe.rindex("}") + 1])
         norm = (f"loudnorm=I=-16:TP=-1.5:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:"
                 f"measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true")
     except Exception:
         norm = "loudnorm=I=-16:TP=-1.5:LRA=11"
-    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", str(src_wav), "-af", base + "," + norm, "-ac", "1"]
-    if sr:
-        cmd += ["-ar", str(sr)]
+    out = ["-ac", "1"] + (["-ar", str(sr)] if sr else [])
     # 40 kbps mono AAC: ~18 MB per hour, clear for speech, fine on slow/VPN links.
-    cmd += (["-ar", "24000", "-c:a", "aac", "-b:a", "40k"] if codec == "aac" else ["-c:a", "pcm_s16le"])
-    cmd.append(str(dst))
-    run(cmd)
+    out += (["-ar", "24000", "-c:a", "aac", "-b:a", "40k"] if codec == "aac" else ["-c:a", "pcm_s16le"])
+    _ffmpeg_graph(src_wav, _graph(intervals, base + "," + norm), out + [str(dst)], tmp)
+    tmp.unlink(missing_ok=True)
 
 
 def stage_clips(src_name, wav, utts, labels, out_dir, min_len=8, max_len=240):
@@ -362,14 +386,18 @@ def stage_clips(src_name, wav, utts, labels, out_dir, min_len=8, max_len=240):
             if cur:
                 groups.append(cur); cur = None
             continue
-        story = L.get("story", "")
+        story = L.get("story_id") if L.get("story_id") not in (None, "other") else L.get("story", "")
         kind = L.get("label")
         if cur and (cur["kind"] != kind or cur["story"] and story and story != cur["story"]
                     or u["e"] - cur["s"] > max_len):
             groups.append(cur); cur = None
         if cur is None:
+            # A clip must open on a whole thought: skip lines that lean on what came before.
+            if L.get("standalone") is False and not pending_q:
+                continue
             cur = {"s": u["s"], "utts": [], "story": story, "chars": set(), "refs": set(),
-                   "kind": kind, "question": pending_q if kind == "analysis" else None}
+                   "kind": kind, "question": pending_q if kind == "analysis" else None,
+                   "topic_start": bool(L.get("topic_start")) or bool(pending_q)}
             pending_q = None
         cur["utts"].append(u)
         cur["story"] = cur["story"] or story
@@ -396,7 +424,7 @@ def stage_clips(src_name, wav, utts, labels, out_dir, min_len=8, max_len=240):
             "start": round(g["utts"][0]["s"], 2), "end": round(g["utts"][-1]["e"], 2),
             "duration": round(dur, 1), "kind": g["kind"], "story": g["story"],
             "story_id": max(set(g.get("ids", [])), key=g.get("ids", []).count) if g.get("ids") else None,
-            "has_verse": g.get("verse", False),
+            "has_verse": g.get("verse", False), "topic_start": g.get("topic_start", False),
             "characters": sorted(g["chars"]), "refs": sorted(g["refs"] - {g["story"]}),
             "intro_question": g["question"],
             "text": " ".join(w["w"] for u in g["utts"] for w in u["words"]
@@ -486,6 +514,9 @@ def main():
                     (work / name).unlink(missing_ok=True)
         except Exception as ex:
             log(f"  FAILED: {ex}")
+            if not a.keep_work:  # a failed file must not leave student data behind either
+                for name in ("words.json", "turns.json", "utterances.json", "labels.json"):
+                    (work / name).unlink(missing_ok=True)
 
     if all_clips:
         with open(out / "clips.jsonl", "w", encoding="utf-8") as f:

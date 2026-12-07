@@ -34,6 +34,12 @@ struct VerseCard: View {
                     .font(Fonts.nastaliq(20))
                     .foregroundStyle(Color.goldLight.opacity(0.85))
                     .padding(.top, 6)
+                if let site = Catalog.shared.siteURL {
+                    Text(site.host() ?? site.absoluteString)
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(Color.goldLight.opacity(0.8))
+                        .environment(\.layoutDirection, .leftToRight)
+                }
             }
         }
         .foregroundStyle(.white)
@@ -99,7 +105,7 @@ struct TodayView: View {
         HStack(spacing: 12) {
             if let shareImage {
                 ShareLink(item: shareImage,
-                          message: Text("\(verse.first)\n\(verse.second)\n— فردوسی"),
+                          message: Text("\(verse.first)\n\(verse.second)\n— فردوسی" + (catalog.siteURL.map { "\n\($0.absoluteString)" } ?? "")),
                           preview: SharePreview("بیت روز", image: shareImage)) {
                     Label("هم‌رسانی", systemImage: "square.and.arrow.up")
                 }
@@ -147,7 +153,7 @@ struct TodayView: View {
         Toggle(isOn: $notify) {
             VStack(alignment: .leading, spacing: 3) {
                 Text("بیت روز هر بامداد").font(.headline).foregroundStyle(Color.ink)
-                Text("ساعت \(DailyVerse.hour.fa) صبح یک بیت تازه برایت می‌فرستیم.")
+                Text("ساعت \(DailyVerse.hour.fa) صبح یک بیت از شاهنامه برایت می‌فرستیم.")
                     .font(.footnote).foregroundStyle(Color.inkSoft)
             }
         }

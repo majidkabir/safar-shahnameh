@@ -38,7 +38,8 @@ def main():
     ap.add_argument("--clips", required=True)
     a = ap.parse_args()
     cat = json.loads(Path(a.catalog).read_text(encoding="utf-8"))
-    v = verse_of_day(cat, datetime.date.today())
+    tehran = datetime.timezone(datetime.timedelta(hours=3, minutes=30))  # Iran has no DST since 2022
+    v = verse_of_day(cat, datetime.datetime.now(tehran).date())
     text = f"بیت روز\n\n{v['first']}\n{v['second']}\n\nفردوسی · سفر شاهنامه"
     token = os.environ["TELEGRAM_BOT_TOKEN"]
     clip = v.get("clip")

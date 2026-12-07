@@ -42,7 +42,7 @@ struct RootView: View {
             page(1) { TodayView() }
                 .tabItem { Label("امروز", systemImage: "sun.horizon.fill") }.tag(1)
             page(2) { HeroesView() }
-                .tabItem { Label("پهلوانان", systemImage: "person.3.fill") }.tag(2)
+                .tabItem { Label("چهره‌ها", systemImage: "person.3.fill") }.tag(2)
         }
         .sheet(isPresented: $showPlayer) {
             NowPlayingView().presentationDragIndicator(.visible)
@@ -60,7 +60,7 @@ struct RootView: View {
             Button("آری، ساعت ۸ صبح") { Task { _ = await DailyVerse.enable() } }
             Button("نه، سپاس", role: .cancel) {}
         } message: {
-            Text("هر صبح یک بیت از شاهنامه، با شرح کوتاه.")
+            Text("هر صبح یک بیت از شاهنامه.")
         }
         .onAppear(perform: openDemoScreen)
         .onReceive(router.$pending) { route in

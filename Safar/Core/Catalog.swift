@@ -90,18 +90,23 @@ final class Catalog: ObservableObject {
         return nil
     }
 
-    func url(for clip: Clip) -> URL? {
-        if clip.file.hasPrefix("http") { return URL(string: clip.file) }
+    func url(for clip: Clip) -> URL? { url(forPath: clip.file) }
+
+    func url(forPath path: String) -> URL? {
+        if path.hasPrefix("http") { return URL(string: path) }
         guard let base = data.audioBase, let root = URL(string: base) else { return nil }
-        return root.appendingPathComponent(clip.file)
+        return root.appendingPathComponent(path)
     }
+
+    var siteURL: URL? { data.siteURL.flatMap(URL.init(string:)) }
 
     /// Same verse for everyone on a given day, cycling through all verses.
     func verseOfDay(_ date: Date = .now) -> Verse? {
         guard !data.verses.isEmpty else { return nil }
-        // Days since 1 Jan 2000; tools/post_verse.py uses the same rule so app and Telegram agree.
+        // Days since 1 Jan 2000 on the Tehran calendar day, so everyone everywhere (and the Telegram post
+        // by tools/post_verse.py) gets the same verse on the same day.
         var cal = Calendar(identifier: .gregorian)
-        cal.timeZone = .current
+        cal.timeZone = TimeZone(identifier: "Asia/Tehran") ?? .current
         let start = cal.date(from: DateComponents(year: 2000, month: 1, day: 1)) ?? .distantPast
         let day = cal.dateComponents([.day], from: start, to: cal.startOfDay(for: date)).day ?? 0
         return data.verses[((day % data.verses.count) + data.verses.count) % data.verses.count]

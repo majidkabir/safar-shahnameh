@@ -61,9 +61,19 @@ struct NowPlayingView: View {
             if let episode = player.episode, let story = player.story {
                 VStack(spacing: 22) {
                     Spacer(minLength: 10)
-                    ZStack {
-                        Shamse(points: 16, inner: 0.86).fill(Color.gold.opacity(0.18)).frame(width: 260, height: 260)
-                        Medallion(symbol: story.symbol, size: 190)
+                    if let painting = Paintings.image(for: story) {
+                        Image(uiImage: painting)
+                            .resizable()
+                            .scaledToFill()
+                            .frame(width: 250, height: 250)
+                            .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+                            .overlay(GoldFrame(radius: 18, inset: 5))
+                            .accessibilityLabel(story.painting?.alt ?? "نگاره‌ای از شاهنامه")
+                    } else {
+                        ZStack {
+                            Shamse(points: 16, inner: 0.86).fill(Color.gold.opacity(0.18)).frame(width: 260, height: 260)
+                            Medallion(symbol: story.symbol, size: 190)
+                        }
                     }
                     VStack(spacing: 6) {
                         Text(story.title).font(Fonts.nastaliq(30)).foregroundStyle(Color.goldLight)
@@ -92,6 +102,8 @@ struct NowPlayingView: View {
                                    if !editing, let s = scrub { player.seek(to: s); scrub = nil }
                                })
                         .tint(.gold)
+                        .accessibilityLabel("جایگاه پخش")
+                        .accessibilityValue("\(Format.clock(player.position)) از \(Format.clock(player.duration))")
                         HStack {
                             Text(Format.clock(scrub ?? player.position))
                             Spacer()
@@ -141,6 +153,7 @@ struct NowPlayingView: View {
             }
         }
         .environment(\.colorScheme, .dark)
+        .sensoryFeedback(.impact(weight: .light), trigger: player.isPlaying)
     }
 
     /// «پیوندها»: the other stories she connects to in this clip.

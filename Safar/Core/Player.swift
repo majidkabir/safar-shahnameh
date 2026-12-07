@@ -26,6 +26,7 @@ final class Player: ObservableObject {
     private var observers: [NSObjectProtocol] = []
     private var sleepTask: Task<Void, Never>?
     private var clipStarts: [Double] = []
+    private var loadedFile: String?
 
     var duration: Double { episode?.duration ?? 0 }
     var progress: Double { duration > 0 ? min(max(position / duration, 0), 1) : 0 }
@@ -129,8 +130,21 @@ final class Player: ObservableObject {
         let clamped = min(max(target, 0), max(episode.duration - 0.5, 0))
         position = clamped
         if Demo.isOn { clipIndex = clipFor(clamped).0; return }
-        let (index, offset) = clipFor(clamped)
         let play = autoplay ?? isPlaying
+        // Gapless: one file for the whole episode when the server provides it.
+        if let file = episode.file {
+            if av.currentItem == nil || loadedFile != file {
+                guard let url = Catalog.shared.url(forPath: file) else { fail(); return }
+                loadedFile = file
+                av.replaceCurrentItem(with: AVPlayerItem(url: url))
+            }
+            clipIndex = clipFor(clamped).0
+            av.seek(to: CMTime(seconds: clamped, preferredTimescale: 600), toleranceBefore: .zero, toleranceAfter: .zero)
+            if play { resume() } else { updateNowPlaying() }
+            return
+        }
+        loadedFile = nil
+        let (index, offset) = clipFor(clamped)
         if index != clipIndex || av.currentItem == nil {
             guard let url = Catalog.shared.url(for: episode.clips[index]) else { fail(); return }
             clipIndex = index
@@ -180,13 +194,18 @@ final class Player: ObservableObject {
     private func tick(_ seconds: Double) {
         guard !Demo.isOn, episode != nil, av.currentItem != nil, seconds.isFinite,
               clipStarts.indices.contains(clipIndex) else { return }
-        position = clipStarts[clipIndex] + seconds
+        if loadedFile != nil {
+            position = seconds
+            clipIndex = clipFor(seconds).0
+        } else {
+            position = clipStarts[clipIndex] + seconds
+        }
         saveProgress()
     }
 
     private func clipEnded() {
         guard let episode, let story else { return }
-        if episode.clips.indices.contains(clipIndex + 1) {
+        if loadedFile == nil, episode.clips.indices.contains(clipIndex + 1) {
             seek(to: clipStarts[clipIndex + 1], autoplay: true)
             return
         }

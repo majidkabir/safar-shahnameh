@@ -9,8 +9,8 @@ struct HeroesView: View {
         ScrollView {
             VStack(spacing: 18) {
                 VStack(spacing: 4) {
-                    Text("پهلوانان").font(Fonts.nastaliq(36)).foregroundStyle(Color.ink)
-                    Text("شاهان، پهلوانان و دلدادگان شاهنامه").font(.subheadline).foregroundStyle(Color.inkSoft)
+                    Text("چهره‌ها").font(Fonts.nastaliq(36)).foregroundStyle(Color.ink)
+                    Text("شاهان، پهلوانان، دلدادگان و دیگر چهره‌های شاهنامه").font(.subheadline).foregroundStyle(Color.inkSoft)
                 }
                 .padding(.top, 8)
                 LazyVGrid(columns: columns, spacing: 14) {
