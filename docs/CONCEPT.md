@@ -74,7 +74,9 @@ lecture online".
 ### 4.3 Episodes [built]
 5–10 min, **broken at topic changes**, not at a fixed length, and each opening on a whole thought: clips that
 lean on earlier context are trimmed to the first self-contained line [built]; rewritten student questions as cards, «پیوندها» chips, English line, speed, sleep timer, lock
-screen; when a story ends, **the next story is offered** with one tap [built]. Opening each episode on the
+screen; when a story ends, **a seal (مُهر) for that story** and the **next story** are offered with one tap [built].
+Each story page lists its **«پرسش‌ها»**, the students' questions she answered, and tapping one plays her answer
+[built]. Opening each episode on the
 verse it discusses, downloads and transcripts are [next].
 
 ### 4.4 Sound: making class audio feel like a product
