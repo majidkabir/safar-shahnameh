@@ -89,7 +89,7 @@ final class ProgressStore: ObservableObject {
         defaults.set(lastEpisode, forKey: "progress.last")
     }
 
-    static func dayKey(_ date: Date) -> String {
+    nonisolated static func dayKey(_ date: Date) -> String {
         let c = Calendar(identifier: .gregorian).dateComponents([.year, .month, .day], from: date)
         return "\(c.year ?? 0)-\(c.month ?? 0)-\(c.day ?? 0)"
     }
