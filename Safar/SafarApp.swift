@@ -97,6 +97,7 @@ struct RootView: View {
         case "heroes": tab = 2
         case "hero": tab = 2; paths[2] = [.hero("rostam")]
         case "story": paths[0] = [.story("rostam-sohrab")]
+        case "painting": paths[0] = [.story("bijan-manijeh")]
         case "player": showPlayer = true
         default: break
         }
