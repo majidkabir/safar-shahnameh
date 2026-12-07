@@ -99,7 +99,11 @@ final class Catalog: ObservableObject {
     /// Same verse for everyone on a given day, cycling through all verses.
     func verseOfDay(_ date: Date = .now) -> Verse? {
         guard !data.verses.isEmpty else { return nil }
-        let day = Calendar(identifier: .gregorian).ordinality(of: .day, in: .era, for: date) ?? 0
-        return data.verses[day % data.verses.count]
+        // Days since 1 Jan 2000; tools/post_verse.py uses the same rule so app and Telegram agree.
+        var cal = Calendar(identifier: .gregorian)
+        cal.timeZone = .current
+        let start = cal.date(from: DateComponents(year: 2000, month: 1, day: 1)) ?? .distantPast
+        let day = cal.dateComponents([.day], from: start, to: cal.startOfDay(for: date)).day ?? 0
+        return data.verses[((day % data.verses.count) + data.verses.count) % data.verses.count]
     }
 }
