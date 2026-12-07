@@ -9,7 +9,7 @@ struct VerseCard: View {
     @AppStorage("verse.naskh") private var naskh = false
 
     private func verseFont(_ size: CGFloat) -> Font {
-        naskh ? .system(size: size * 0.82, weight: .semibold) : Fonts.nastaliq(size)
+        naskh ? Fonts.naskhVerse(compact: compact) : Fonts.nastaliq(size)
     }
 
     var body: some View {
@@ -31,7 +31,7 @@ struct VerseCard: View {
             }
             if forSharing {
                 Text("سفر شاهنامه")
-                    .font(Fonts.nastaliq(16))
+                    .font(Fonts.nastaliq(20))
                     .foregroundStyle(Color.goldLight.opacity(0.85))
                     .padding(.top, 6)
             }
@@ -119,23 +119,28 @@ struct TodayView: View {
         }
     }
 
+    /// Calm, weekly: how many of the last seven days had some listening. No chains to break.
     private var streak: some View {
-        let days = progress.streak
+        let days = progress.daysThisWeek
         return HStack(spacing: 14) {
-            ZStack {
-                Shamse().fill(Color.vermilion.opacity(0.12))
-                Image(systemName: "flame.fill").font(.title2).foregroundStyle(Color.vermilion)
+            HStack(spacing: 5) {
+                ForEach(0..<7, id: \.self) { i in
+                    Shamse()
+                        .fill(i < days ? Color.gold : Color.line)
+                        .frame(width: 14, height: 14)
+                }
             }
-            .frame(width: 54, height: 54)
+            .environment(\.layoutDirection, .rightToLeft)
             VStack(alignment: .leading, spacing: 3) {
-                Text(days > 0 ? "\(days.fa) روز پیاپی در سفر" : "سفر را امروز آغاز کن")
+                Text(days > 0 ? "این هفته \(days.fa) روز با شاهنامه" : "این هفته هنوز سفری نکرده‌ای")
                     .font(.headline).foregroundStyle(Color.ink)
-                Text("هر روز دست‌کم یک قسمت بشنو تا زنجیره نگسلد.")
+                Text("هر قدم، هر قدر کوچک، بخشی از سفر است.")
                     .font(.footnote).foregroundStyle(Color.inkSoft)
             }
             Spacer(minLength: 0)
         }
         .card()
+        .accessibilityElement(children: .combine)
     }
 
     private var reminder: some View {

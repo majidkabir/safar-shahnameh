@@ -2,7 +2,7 @@
 
 Removes students (voices + names), classroom talk, fillers and long pauses, and keeps only
 the teacher's Shahnameh analysis as clean clips, tagged by story and characters.
-It also builds a teacher-only voice dataset for training her TTS voice later.
+It only makes a voice-training dataset if you pass `--tts-dataset` (only if the agreement with her allows a cloned voice).
 
 ## Output (in `~/shahname/out`)
 
@@ -10,8 +10,8 @@ It also builds a teacher-only voice dataset for training her TTS voice later.
 |---|---|
 | `clips/*.m4a` | clean analysis clips |
 | `clips.jsonl` | one line per clip: story, characters, text, rewritten student question (if any), source file + time |
-| `tts_dataset/wavs/*.wav` + `metadata.csv` | 3–15 s teacher-only segments with their text (LJSpeech format) |
-| `work/<file>/` | cached intermediate results, so the pipeline can resume |
+| `review/` | `coverage.tsv` (Gate 0 matrix), `yield.txt`, `question_clips.tsv` and `files_without_voice_match.txt` to check by hand |
+| `work/<file>/clips.json` | finished marker; all intermediate files with student data are deleted (keep them with `--keep-work`) |
 
 ## 1. Install (once)
 
@@ -65,22 +65,33 @@ EOF
 source ~/.bashrc
 ```
 
-## 4. Test on ONE file first
+## 4. Reference clip of her voice
+
+Cut ~2 minutes where **only she** speaks (no students, no music) into `~/shahname/teacher.m4a`, e.g.:
+
+```bash
+ffmpeg -i ~/shahname/audio/"۵۳ 4.m4a" -ss 00:05:00 -t 120 ~/shahname/teacher.m4a
+```
+
+Every run below uses `--teacher-ref ~/shahname/teacher.m4a`: the teacher is found by voice match,
+each speaking turn is checked against her voice, and anything else is cut.
+
+## 5. Test on ONE file first
 
 ```bash
 cd ~/shahname-pipeline && . .venv/bin/activate
-time python pipeline.py --in ~/shahname/audio --out ~/shahname/out --only "۵۳ 4.m4a"
+time python pipeline.py --in ~/shahname/audio --out ~/shahname/out --teacher-ref ~/shahname/teacher.m4a --only "۵۳ 4.m4a"
 ```
 
 The `time` result tells you how long the full archive will take on this server's CPU.
 Listen to `~/shahname/out/clips/` and send me a couple of clips + `clips.jsonl` to check.
 
-## 5. Run everything
+## 6. Run everything
 
 ```bash
 tmux new -s shahname
 cd ~/shahname-pipeline && . .venv/bin/activate
-python pipeline.py --in ~/shahname/audio --out ~/shahname/out 2>&1 | tee run.log
+python pipeline.py --in ~/shahname/audio --out ~/shahname/out --teacher-ref ~/shahname/teacher.m4a 2>&1 | tee run.log
 # detach: Ctrl-b then d   ·   come back: tmux attach -t shahname
 ```
 

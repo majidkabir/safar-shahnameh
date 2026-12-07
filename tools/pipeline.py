@@ -99,6 +99,7 @@ def stage_transcribe(wav, work, device):
 
 _diar = None
 _ref_emb = None
+_turn_inf = None
 
 
 def _cos(a, b):
@@ -109,7 +110,7 @@ def _cos(a, b):
 
 def load_reference(ref_path, work_root, device):
     """Embedding of a ~2 minute clip of ONLY the teacher's voice (--teacher-ref)."""
-    global _ref_emb
+    global _ref_emb, _turn_inf
     if _ref_emb is not None or not ref_path:
         return _ref_emb
     import torch
@@ -120,6 +121,7 @@ def load_reference(ref_path, work_root, device):
     inf = Inference(model, window="whole")
     inf.to(torch.device(device))
     _ref_emb = inf(str(wav))
+    _turn_inf = inf
     return _ref_emb
 
 
@@ -152,6 +154,16 @@ def stage_diarize(wav, work, device, ref_emb=None, min_sim=0.45):
         best = max(sims, key=sims.get)
         if sims[best] >= min_sim:
             teacher, how, sim = best, "voice-match", round(sims[best], 3)
+    # Per-turn check: a student merged into her cluster is dropped, her voice split into
+    # another cluster is kept. Turns under 1 s keep the cluster decision.
+    if ref_emb is not None and _turn_inf is not None:
+        from pyannote.core import Segment
+        for t in turns:
+            if t["e"] - t["s"] >= 1.0:
+                try:
+                    t["sim"] = round(_cos(_turn_inf.crop(str(wav), Segment(t["s"], t["e"])), ref_emb), 3)
+                except Exception:
+                    pass
     result = {"teacher": teacher, "how": how, "similarity": sim, "turns": turns}
     if how != "voice-match":
         log("  ! teacher chosen by talk time: this file is listed for review")
@@ -162,23 +174,28 @@ def stage_diarize(wav, work, device, ref_emb=None, min_sim=0.45):
 def build_utterances(words, diar):
     """Give every word a speaker, then group words into utterances (T = teacher, S = anyone else)."""
     turns, teacher = diar["turns"], diar["teacher"]
+    TEACHER_SIM = 0.45
+
+    def is_teacher(turn):
+        if "sim" in turn:
+            return turn["sim"] >= TEACHER_SIM
+        return turn["spk"] == teacher
 
     def speaker_at(s, e):
+        """'T' if the word is in one of her turns, else 'S' (unknown counts as student: safe side)."""
         best, ov = None, 0.0
         for t in turns:
             o = min(e, t["e"]) - max(s, t["s"])
             if o > ov:
-                best, ov = t["spk"], o
+                best, ov = t, o
         if best is None:  # word fell in a gap: take the nearest turn
             mid = (s + e) / 2
-            near = min(turns, key=lambda t: min(abs(mid - t["s"]), abs(mid - t["e"])), default=None)
-            best = near["spk"] if near else teacher
-        return best
+            best = min(turns, key=lambda t: min(abs(mid - t["s"]), abs(mid - t["e"])), default=None)
+        return "T" if best is not None and is_teacher(best) else "S"
 
     utts, cur = [], None
     for w in words:
-        spk = speaker_at(w["s"], w["e"])
-        role = "T" if spk == teacher else "S"
+        role = speaker_at(w["s"], w["e"])
         new = (cur is None or cur["role"] != role or w["s"] - cur["e"] > 1.5
                or (cur["text"].endswith((".", "؟", "?", "!")) and cur["e"] - cur["s"] > 6)
                or cur["e"] - cur["s"] > 25)
@@ -194,7 +211,8 @@ def build_utterances(words, diar):
 # ---------------------------------------------------------------- 4. label with Claude
 
 LABEL_PROMPT = """You are cleaning transcripts of an online Persian class where one teacher analyses the Shahnameh.
-Lines marked T are the teacher, lines marked S are students. Transcripts are automatic and may contain errors.
+Lines marked T are the teacher. Student lines are hidden and shown only as "[S] (student speaks)".
+Transcripts are automatic and may contain errors.
 
 For EVERY line return one JSON object:
 - "id": the line id
@@ -203,19 +221,48 @@ For EVERY line return one JSON object:
            "aside"     (the teacher's own short story, memory or tangent that is interesting to a general listener
                         and mentions no student; e.g. how she first read the Shahnameh)
            "personal"  (talking to or about a specific student, answering a student by name, private matters)
-           For S lines use "question" if the student asks a real content question about the Shahnameh, otherwise "classroom".
+           For [S] lines always use "classroom".
 - "names": true if the line contains a student's or other private person's name (NOT Shahnameh characters or poets/scholars)
 - "story": short Persian name of the Shahnameh story being discussed (e.g. "رستم و سهراب"), or "" if unclear
+- "story_id": one id from this list, or "other": STORY_IDS
+- "reads_verse": true if in this line the teacher reads or recites Shahnameh verse(s)
 - "characters": list of Shahnameh characters mentioned, in Persian
 - "refs": for T lines that explicitly connect to ANOTHER Shahnameh story than the one being discussed
           (e.g. "this is like what happened to Siavash"), the Persian names of those other stories; else []
-- "question": ONLY for S lines labelled "question": the student's question rewritten as one clear, neutral Persian
-              question with no names, e.g. "چرا رستم سهراب را نشناخت؟". Otherwise omit.
 
 Reply with ONLY a JSON array, no other text.
 
 Lines:
 """
+
+
+STORY_IDS = ("kiumars hushang tahmuras jamshid zahhak fereydun zal-simorgh zal-rudabeh haft-khan rostam-sohrab "
+             "siavash kaykhosrow bijan-manijeh rostam-esfandiar death-rostam eskandar ardashir bahram-gur anushirvan "
+             "khosrow-shirin yazdgerd")
+LABEL_PROMPT = LABEL_PROMPT.replace("STORY_IDS", STORY_IDS)
+
+QUESTION_PROMPT = """A student in a Persian class on the Shahnameh said the line below.
+If it is a real question about the Shahnameh's content, reply with that question rewritten as one clear, neutral
+Persian sentence with NO names of people in the class (e.g. "چرا رستم سهراب را نشناخت؟"). Otherwise reply exactly: NONE
+
+Line: """
+
+
+def rewrite_questions(utts, labels, client):
+    """Only the wording of a student line that comes right before her analysis is sent, one line at a time."""
+    for i, u in enumerate(utts):
+        key = str(u["id"])
+        if u["role"] != "S" or labels.get(key, {}).get("checked"):
+            continue
+        nxt = utts[i + 1] if i + 1 < len(utts) else None
+        if not nxt or nxt["role"] != "T" or labels.get(str(nxt["id"]), {}).get("label") != "analysis":
+            labels[key] = {"id": u["id"], "label": "classroom", "checked": True}
+            continue
+        msg = client.messages.create(model=CLAUDE_MODEL, max_tokens=200,
+                                     messages=[{"role": "user", "content": QUESTION_PROMPT + u["text"][:400]}])
+        txt = "".join(b.text for b in msg.content if b.type == "text").strip()
+        labels[key] = {"id": u["id"], "label": "question" if txt != "NONE" else "classroom",
+                       "question": None if txt == "NONE" else txt, "checked": True}
 
 
 def stage_label(utts, work, chunk=100):
@@ -230,7 +277,8 @@ def stage_label(utts, work, chunk=100):
         if client is None:
             client = anthropic.Anthropic()
         log(f"  label lines {i}-{i + len(part) - 1} of {len(utts)}")
-        body = "\n".join(f'{u["id"]} [{u["role"]}] {u["text"]}' for u in part)
+        body = "\n".join(f'{u["id"]} [T] {u["text"]}' if u["role"] == "T" else f'{u["id"]} [S] (student speaks)'
+                         for u in part)
         for attempt in range(4):
             try:
                 msg = client.messages.create(model=CLAUDE_MODEL, max_tokens=16000,
@@ -244,12 +292,17 @@ def stage_label(utts, work, chunk=100):
                 log(f"    retry {attempt + 1}: {ex}")
                 time.sleep(5 * (attempt + 1))
         save_json(out, labels)
+    if client is None:
+        client = anthropic.Anthropic()
+    rewrite_questions(utts, labels, client)
+    save_json(out, labels)
     return labels
 
 # ---------------------------------------------------------------- 5. clips
 
-def keep_intervals(utt_list, pad=0.12, join_gap=0.6):
-    """Teacher-word intervals without fillers; long pauses shrink to nothing."""
+def keep_intervals(utt_list, pad=0.12, join_gap=0.6, keep_pause=0.2):
+    """Teacher-word intervals without fillers. A long pause is shortened, not removed: about
+    0.4 s of it stays (keep_pause on each side), so speech never sounds breathless."""
     iv = []
     for u in utt_list:
         for w in u["words"]:
@@ -259,18 +312,32 @@ def keep_intervals(utt_list, pad=0.12, join_gap=0.6):
             if iv and s - iv[-1][1] <= join_gap:
                 iv[-1][1] = max(iv[-1][1], e)
             else:
+                if iv:
+                    gap = s - iv[-1][1]
+                    iv[-1][1] += min(keep_pause, gap / 2)
+                    s -= min(keep_pause, gap / 2)
                 iv.append([s, e])
     return iv
 
 
 def cut_audio(src_wav, intervals, dst, sr=None, codec="aac"):
     sel = "+".join(f"between(t,{s:.3f},{e:.3f})" for s, e in intervals)
-    af = (f"aselect='{sel}',asetpts=N/SR/TB,afftdn=nf=-25,"
-          f"loudnorm=I=-16:TP=-1.5:LRA=11")
-    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", str(src_wav), "-af", af, "-ac", "1"]
+    base = f"aselect='{sel}',asetpts=N/SR/TB,afftdn=nf=-25"
+    # Two-pass loudness normalisation to -16 LUFS: measure, then apply the measured values.
+    probe = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(src_wav), "-af",
+                            base + ",loudnorm=I=-16:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"],
+                           capture_output=True, text=True).stderr
+    try:
+        m = json.loads(probe[probe.rindex("{"): probe.rindex("}") + 1])
+        norm = (f"loudnorm=I=-16:TP=-1.5:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:"
+                f"measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true")
+    except Exception:
+        norm = "loudnorm=I=-16:TP=-1.5:LRA=11"
+    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", str(src_wav), "-af", base + "," + norm, "-ac", "1"]
     if sr:
         cmd += ["-ar", str(sr)]
-    cmd += (["-c:a", "aac", "-b:a", "64k"] if codec == "aac" else ["-c:a", "pcm_s16le"])
+    # 40 kbps mono AAC: ~18 MB per hour, clear for speech, fine on slow/VPN links.
+    cmd += (["-ar", "24000", "-c:a", "aac", "-b:a", "40k"] if codec == "aac" else ["-c:a", "pcm_s16le"])
     cmd.append(str(dst))
     run(cmd)
 
@@ -308,6 +375,9 @@ def stage_clips(src_name, wav, utts, labels, out_dir, min_len=8, max_len=240):
         cur["story"] = cur["story"] or story
         cur["chars"].update(L.get("characters") or [])
         cur["refs"].update(L.get("refs") or [])
+        if L.get("story_id") and L["story_id"] != "other":
+            cur.setdefault("ids", []).append(L["story_id"])
+        cur["verse"] = cur.get("verse", False) or bool(L.get("reads_verse"))
     if cur:
         groups.append(cur)
 
@@ -325,6 +395,8 @@ def stage_clips(src_name, wav, utts, labels, out_dir, min_len=8, max_len=240):
             "clip": f"clips/{name}", "source": src_name,
             "start": round(g["utts"][0]["s"], 2), "end": round(g["utts"][-1]["e"], 2),
             "duration": round(dur, 1), "kind": g["kind"], "story": g["story"],
+            "story_id": max(set(g.get("ids", [])), key=g.get("ids", []).count) if g.get("ids") else None,
+            "has_verse": g.get("verse", False),
             "characters": sorted(g["chars"]), "refs": sorted(g["refs"] - {g["story"]}),
             "intro_question": g["question"],
             "text": " ".join(w["w"] for u in g["utts"] for w in u["words"]
@@ -364,6 +436,8 @@ def main():
     ap.add_argument("--stop-after", default=None, choices=["transcribe", "diarize", "label"])
     ap.add_argument("--teacher-ref", default=None,
                     help="~2 min audio of ONLY the teacher's voice; strongly recommended")
+    ap.add_argument("--keep-work", action="store_true",
+                    help="keep intermediate files (they contain student data) for debugging")
     ap.add_argument("--tts-dataset", action="store_true",
                     help="also cut a voice-training dataset (only if the agreement covers voice cloning)")
     a = ap.parse_args()
@@ -382,6 +456,10 @@ def main():
         log(f"[{i}/{len(files)}] {src.name}")
         work = out / "work" / safe_name(str(src.relative_to(inp)))
         work.mkdir(parents=True, exist_ok=True)
+        done_file = work / "clips.json"
+        if done_file.exists():  # finished earlier; its student data is already deleted
+            all_clips += load_json(done_file)
+            continue
         try:
             wav = stage_normalize(src, work)
             words = stage_transcribe(wav, work, a.device)
@@ -397,9 +475,15 @@ def main():
             labels = stage_label(utts, work)
             if a.stop_after == "label":
                 continue
-            all_clips += stage_clips(src.name, wav, utts, labels, out)
+            clips = stage_clips(src.name, wav, utts, labels, out)
             if a.tts_dataset:
                 all_tts += stage_tts(src.name, wav, utts, labels, out)
+            save_json(done_file, clips)
+            all_clips += clips
+            if not a.keep_work:
+                # Minimisation: everything that still contains student audio or words goes.
+                for name in ("audio16k.wav", "words.json", "turns.json", "utterances.json", "labels.json"):
+                    (work / name).unlink(missing_ok=True)
         except Exception as ex:
             log(f"  FAILED: {ex}")
 
@@ -418,6 +502,24 @@ def main():
                 if c.get("intro_question"):
                     f.write(f'{c["clip"]}\t{c["intro_question"]}\t{c["source"]}\t{c["start"]}\n')
         (review / "files_without_voice_match.txt").write_text("\n".join(review_files) + "\n", encoding="utf-8")
+        # Gate 0 coverage matrix: what the archive really holds, per story.
+        cov = {}
+        for c in all_clips:
+            key = c.get("story_id") or ("(aside)" if c["kind"] == "aside" else "(unmatched)")
+            r = cov.setdefault(key, {"clips": 0, "minutes": 0.0, "verse": 0, "questions": 0, "links": 0})
+            r["clips"] += 1; r["minutes"] += c["duration"] / 60
+            r["verse"] += c.get("has_verse", False); r["questions"] += bool(c.get("intro_question"))
+            r["links"] += bool(c.get("refs"))
+        with open(review / "coverage.tsv", "w", encoding="utf-8") as f:
+            f.write("story\tclips\tminutes\tverse_clips\tquestion_clips\tclips_with_links\n")
+            for k, r in sorted(cov.items(), key=lambda kv: -kv[1]["minutes"]):
+                f.write(f'{k}\t{r["clips"]}\t{r["minutes"]:.0f}\t{r["verse"]}\t{r["questions"]}\t{r["links"]}\n')
+        raw_h = sum(float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of",
+                                          "csv=p=0", str(f)], capture_output=True, text=True).stdout or 0)
+                    for f in files) / 3600
+        clean_h = sum(c["duration"] for c in all_clips) / 3600
+        (review / "yield.txt").write_text(f"raw hours: {raw_h:.1f}\nclean hours: {clean_h:.1f}\n"
+                                          f"yield: {100 * clean_h / max(raw_h, 0.01):.0f}%\n", encoding="utf-8")
         mins = sum(c["duration"] for c in all_clips) / 60
         asides = sum(1 for c in all_clips if c["kind"] == "aside")
         log(f"done: {len(all_clips)} clips ({mins:.0f} min), {asides} asides, "

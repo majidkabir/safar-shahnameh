@@ -1,6 +1,6 @@
 # Partners (outreach for the public launch and Nowruz)
 
-Owner: Majid. Outreach starts after the public soft launch (15 Jan); target date for every first contact: 15 Feb.
+Owner: Majid. Outreach starts after the public soft launch (24 Jan); target date for every first contact: 15 Feb (after the public soft launch on 24 Jan).
 Ask: share the app/podcast with families or listeners; for schools, offer the free «کلاس زنده» referral and a family listening evening.
 Neutral cultural/educational organisations only: no government-affiliated foundations, no party or opposition media, no religious orders.
 

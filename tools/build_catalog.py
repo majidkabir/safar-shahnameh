@@ -46,10 +46,20 @@ KEYWORDS = [
 FA = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
 
 
+IDS = {sid for sid, _ in KEYWORDS}
+
+
+def has_word(text, word):
+    """Whole-word match: «تور» must not match «توران», nor «سده» match «سده‌ها»."""
+    return re.search(r"(?<![\w\u200c])" + re.escape(word) + r"(?![\w\u200c])", text) is not None
+
+
 def story_of(clip):
+    if clip.get("story_id") in IDS:  # chosen by Claude from the fixed list
+        return clip["story_id"]
     text = " ".join([clip.get("story") or ""] + (clip.get("characters") or []))
     for sid, words in KEYWORDS:
-        if any(w in text for w in words):
+        if any(has_word(text, w) for w in words):
             return sid
     return None
 
@@ -108,7 +118,7 @@ def join_audio(ep, clips_dir, out_dir):
     return dst
 
 
-def write_rss(cat, path, site, audio_dir):
+def write_rss(cat, path, site, audio_dir, author="سفر شاهنامه", email="", artwork=None):
     items = []
     picks = [(s, e) for s in cat["stories"] for e in s["episodes"][:2]] + [(None, e) for e in cat.get("asides", [])]
     for n, (story, ep) in enumerate(picks):
@@ -119,12 +129,16 @@ def write_rss(cat, path, site, audio_dir):
         desc = (story["summary"] if story else "") + ("\n\n" + ep["summaryEn"] if ep.get("summaryEn") else "")
         desc += "\n\nادامهٔ داستان در اپ «سفر شاهنامه»."
         items.append(f"""<item><title>{escape(title)}</title><description>{escape(desc)}</description>
-<guid isPermaLink="false">{ep["id"]}</guid><pubDate>{formatdate(1700000000 + n * 86400)}</pubDate>
+<guid isPermaLink="false">{ep["id"]}</guid><pubDate>{formatdate(f.stat().st_mtime - (len(picks) - n) * 60)}</pubDate>
 <enclosure url="{escape(site.rstrip('/') + '/episodes/' + f.name)}" length="{f.stat().st_size}" type="audio/x-m4a"/>
 <itunes:duration>{int(sum(c['duration'] for c in ep['clips']))}</itunes:duration></item>""")
     path.write_text(f"""<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd"><channel>
 <title>سفر شاهنامه</title><link>{escape(site)}</link><language>fa</language>
+<itunes:author>{escape(author)}</itunes:author>
+<itunes:owner><itunes:name>{escape(author)}</itunes:name><itunes:email>{escape(email)}</itunes:email></itunes:owner>
+<itunes:image href="{escape(artwork or site.rstrip('/') + '/artwork.jpg')}"/>
+<itunes:type>serial</itunes:type>
 <description>شاهنامه، داستان به داستان، با صدای یک آموزگار.</description>
 <itunes:category text="Arts"><itunes:category text="Books"/></itunes:category><itunes:explicit>false</itunes:explicit>
 {chr(10).join(items)}
@@ -144,20 +158,22 @@ def main():
     ap.add_argument("--episode-audio", default=None)
     ap.add_argument("--rss", default=None)
     ap.add_argument("--site", default=None)
+    ap.add_argument("--author", default="سفر شاهنامه", help="credited name (her chosen name)")
+    ap.add_argument("--email", default="", help="podcast owner email (required by Apple Podcasts)")
     a = ap.parse_args()
 
     cat = json.loads(Path(a.catalog).read_text(encoding="utf-8"))
     clips = [json.loads(l) for l in Path(a.clips).read_text(encoding="utf-8").splitlines() if l.strip()]
     clips.sort(key=lambda c: (natural(c["source"]), c["start"]))
 
-    per_story, unmatched, asides = {}, 0, []
+    per_story, unmatched, asides = {}, [], []
     for c in clips:
         if c.get("kind") == "aside":
             asides.append(c)
             continue
         sid = story_of(c)
         if sid is None:
-            unmatched += 1
+            unmatched.append(c)
             continue
         per_story.setdefault(sid, []).append(c)
 
@@ -188,7 +204,7 @@ def main():
         for ep in [e for s in cat["stories"] for e in s["episodes"]] + cat["asides"]:
             join_audio(ep, clips_dir, Path(a.episode_audio))
         if a.rss and a.site:
-            write_rss(cat, Path(a.rss), a.site, Path(a.episode_audio))
+            write_rss(cat, Path(a.rss), a.site, Path(a.episode_audio), a.author, a.email)
 
     cat["audioBase"] = a.audio_base
     cat["version"] = cat.get("version", 1) + 1
@@ -196,7 +212,11 @@ def main():
     for s in cat["stories"]:
         mins = sum(c["duration"] for e in s["episodes"] for c in e["clips"]) / 60
         print(f'{s["title"]:<28} {len(s["episodes"]):>3} episodes {mins:6.0f} min')
-    print(f"{len(asides)} asides, {unmatched} clips not matched to a story")
+    review = Path(a.out).parent / "unmatched_clips.tsv"
+    review.write_text("clip\tstory_tag\tcharacters\tseconds\n" + "".join(
+        f'{c["clip"]}\t{c.get("story", "")}\t{"، ".join(c.get("characters") or [])}\t{c["duration"]}\n'
+        for c in unmatched), encoding="utf-8")
+    print(f"{len(asides)} asides, {len(unmatched)} clips not matched to a story (listed in {review})")
 
 
 if __name__ == "__main__":

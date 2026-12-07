@@ -61,10 +61,25 @@ final class ProgressStore: ObservableObject {
     }
 
     func markCompleted(_ episode: Episode) {
+        if completed.isEmpty && !defaults.bool(forKey: "verse.offered") && !DailyVerse.isOn {
+            defaults.set(true, forKey: "verse.offered")
+            offerVerseReminder = true
+        }
         completed.insert(episode.id)
         positions[episode.id] = 0
         save()
     }
+
+    /// Days with some listening among the last seven (today included).
+    var daysThisWeek: Int {
+        (0..<7).filter { offset in
+            guard let day = Calendar.current.date(byAdding: .day, value: -offset, to: .now) else { return false }
+            return listenDays.contains(Self.dayKey(day))
+        }.count
+    }
+
+    /// Set once, right after the first finished episode: the moment to offer the morning verse.
+    @Published var offerVerseReminder = false
 
     /// Days in a row (ending today or yesterday) with some listening.
     var streak: Int {

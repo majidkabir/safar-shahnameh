@@ -41,7 +41,7 @@ struct JourneyView: View {
             HStack(spacing: 16) {
                 Stat(value: "\(done.fa) از \(stories.count.fa)", label: "داستان")
                 Divider().frame(height: 28)
-                Stat(value: progress.streak.fa, label: "روز پیاپی", icon: "flame.fill")
+                Stat(value: "\(progress.daysThisWeek.fa) از \(7.fa)", label: "روز این هفته", icon: "sun.max.fill")
             }
             .padding(.top, 10)
         }

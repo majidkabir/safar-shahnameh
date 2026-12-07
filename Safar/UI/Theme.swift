@@ -26,8 +26,14 @@ extension Color {
 
 enum Fonts {
     /// iOS ships Noto Nastaliq; falls back to the system font if it is missing.
+    /// Never below 20 pt: Nastaliq gets hard to read when small (docs/ART.md).
     static func nastaliq(_ size: CGFloat, relativeTo style: Font.TextStyle = .title) -> Font {
-        .custom("NotoNastaliqUrdu", size: size, relativeTo: style)
+        .custom("NotoNastaliqUrdu", size: max(size, 20), relativeTo: style)
+    }
+
+    /// The readable alternative for verses; follows Dynamic Type.
+    static func naskhVerse(compact: Bool) -> Font {
+        .system(compact ? .title3 : .title2, design: .serif).weight(.semibold)
     }
 }
 

@@ -112,7 +112,7 @@ struct Medallion: View {
                     .foregroundStyle(done ? Color.lapisDeep : Color.goldLight)
             } else if let letter {
                 Text(letter)
-                    .font(Fonts.nastaliq(size * 0.36))
+                    .font(size * 0.36 >= 20 ? Fonts.nastaliq(size * 0.36) : .system(size: size * 0.4, weight: .bold))
                     .foregroundStyle(done ? Color.lapisDeep : Color.goldLight)
                     .offset(y: -size * 0.04)
             }

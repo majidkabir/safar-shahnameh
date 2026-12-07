@@ -32,6 +32,8 @@ struct RootView: View {
     @State private var tab = 0
     @State private var paths: [[Route]] = [[], [], []]
     @State private var showPlayer = false
+    @EnvironmentObject private var progress: ProgressStore
+    @AppStorage("onboarded") private var onboarded = false
 
     var body: some View {
         TabView(selection: $tab) {
@@ -49,6 +51,16 @@ struct RootView: View {
             Button("باشه", role: .cancel) {}
         } message: {
             Text(player.failure ?? "")
+        }
+        .fullScreenCover(isPresented: Binding(get: { !onboarded && !Demo.isOn || Demo.screen == "welcome" },
+                                              set: { if !$0 { onboarded = true } })) {
+            WelcomeView { onboarded = true }
+        }
+        .alert("بیت روز، هر بامداد؟", isPresented: $progress.offerVerseReminder) {
+            Button("آری، ساعت ۸ صبح") { Task { _ = await DailyVerse.enable() } }
+            Button("نه، سپاس", role: .cancel) {}
+        } message: {
+            Text("هر صبح یک بیت از شاهنامه، با شرح کوتاه.")
         }
         .onAppear(perform: openDemoScreen)
         .onReceive(router.$pending) { route in
