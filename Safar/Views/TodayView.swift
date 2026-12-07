@@ -5,6 +5,12 @@ struct VerseCard: View {
     let verse: Verse
     var compact = false
     var forSharing = false
+    /// Nastaliq is beautiful but hard for some readers; Naskh is one switch away.
+    @AppStorage("verse.naskh") private var naskh = false
+
+    private func verseFont(_ size: CGFloat) -> Font {
+        naskh ? .system(size: size * 0.82, weight: .semibold) : Fonts.nastaliq(size)
+    }
 
     var body: some View {
         VStack(spacing: compact ? 10 : 22) {
@@ -14,10 +20,10 @@ struct VerseCard: View {
                     .foregroundStyle(Color.goldLight.opacity(0.9))
             }
             Text(verse.first)
-                .font(Fonts.nastaliq(compact ? 22 : 30))
+                .font(verseFont(compact ? 22 : 30))
             OrnamentDivider().frame(width: compact ? 120 : 160)
             Text(verse.second)
-                .font(Fonts.nastaliq(compact ? 22 : 30))
+                .font(verseFont(compact ? 22 : 30))
             if !compact || forSharing {
                 Text("فردوسی")
                     .font(.footnote)
@@ -54,6 +60,7 @@ struct TodayView: View {
     @EnvironmentObject private var player: Player
     @State private var shareImage: Image?
     @State private var notify = DailyVerse.isOn
+    @AppStorage("verse.naskh") private var naskh = false
 
     var body: some View {
         ScrollView {
@@ -70,7 +77,14 @@ struct TodayView: View {
                 }
 
                 streak
+                if let asides = catalog.asidesStory { AsidesShelf(story: asides) }
+                if let url = catalog.classURL { ClassCard(url: url) }
                 reminder
+                Toggle(isOn: $naskh) {
+                    Text("بیت‌ها با خط نسخ").font(.headline).foregroundStyle(Color.ink)
+                }
+                .tint(.gold)
+                .card()
             }
             .padding(.horizontal, 18)
             .padding(.bottom, 30)
@@ -150,5 +164,61 @@ struct TodayView: View {
                 .environment(\.layoutDirection, .rightToLeft))
         renderer.scale = 3
         if let ui = renderer.uiImage { shareImage = Image(uiImage: ui) }
+    }
+}
+
+/// «حاشیه‌های استاد»: her personal stories and tangents.
+private struct AsidesShelf: View {
+    let story: Story
+    @EnvironmentObject private var player: Player
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            SectionTitle("حاشیه‌های استاد")
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 12) {
+                    ForEach(story.episodes) { episode in
+                        Button { player.play(episode, of: story) } label: {
+                            VStack(alignment: .leading, spacing: 8) {
+                                Image(systemName: "quote.opening").font(.title3).foregroundStyle(Color.gold)
+                                Text(episode.title).font(.subheadline.weight(.semibold)).foregroundStyle(Color.ink)
+                                    .lineLimit(2).multilineTextAlignment(.leading)
+                                Spacer(minLength: 0)
+                                Label(Format.minutes(episode.duration), systemImage: "play.fill")
+                                    .font(.caption).foregroundStyle(Color.inkSoft)
+                            }
+                            .frame(width: 150, height: 120, alignment: .topLeading)
+                            .card(padding: 12)
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+            }
+        }
+    }
+}
+
+/// Link to her live classes; ?ref=app counts sign-ups without tracking anyone.
+private struct ClassCard: View {
+    let url: URL
+
+    var body: some View {
+        Link(destination: url) {
+            HStack(spacing: 14) {
+                ZStack {
+                    Shamse().fill(Color.turquoise.opacity(0.15))
+                    Image(systemName: "person.wave.2.fill").font(.title3).foregroundStyle(Color.turquoise)
+                }
+                .frame(width: 54, height: 54)
+                VStack(alignment: .leading, spacing: 3) {
+                    Text("کلاس زنده با استاد").font(.headline).foregroundStyle(Color.ink)
+                    Text("شاهنامه را در کلاس آنلاین او، با پرسش و پاسخ، بخوانید.")
+                        .font(.footnote).foregroundStyle(Color.inkSoft)
+                }
+                Spacer(minLength: 0)
+                Image(systemName: "chevron.left").foregroundStyle(Color.inkSoft)
+            }
+            .card()
+        }
     }
 }

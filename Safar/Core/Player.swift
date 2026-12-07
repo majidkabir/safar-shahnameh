@@ -18,6 +18,8 @@ final class Player: ObservableObject {
     @Published private(set) var sleepAt: Date?
     @Published private(set) var sleepAtEnd = false
     @Published var failure: String?
+    /// Set when a story has just been finished: the next story to offer.
+    @Published private(set) var upNext: Story?
 
     private let av = AVPlayer()
     private var timeObserver: Any?
@@ -27,6 +29,11 @@ final class Player: ObservableObject {
 
     var duration: Double { episode?.duration ?? 0 }
     var progress: Double { duration > 0 ? min(max(position / duration, 0), 1) : 0 }
+    /// Stories she links to in the clip playing now.
+    var refs: [String] {
+        guard let clips = episode?.clips, clips.indices.contains(clipIndex) else { return [] }
+        return clips[clipIndex].refs ?? []
+    }
     var question: String? {
         guard let clips = episode?.clips, clips.indices.contains(clipIndex) else { return nil }
         return clips[clipIndex].question
@@ -71,6 +78,7 @@ final class Player: ObservableObject {
 
     func play(_ episode: Episode, of story: Story, from start: Double? = nil) {
         saveProgress(force: true)
+        upNext = nil
         self.story = story
         self.episode = episode
         var sum: Double = 0
@@ -194,6 +202,7 @@ final class Player: ObservableObject {
             isPlaying = false
             av.replaceCurrentItem(with: nil)
             position = 0
+            upNext = Catalog.shared.storyAfter(story.id)
             updateNowPlaying()
         }
     }

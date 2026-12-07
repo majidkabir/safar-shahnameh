@@ -150,6 +150,14 @@ private struct EpisodeRow: View {
                 .frame(width: 36, height: 36)
                 VStack(alignment: .leading, spacing: 4) {
                     Text(episode.title).font(.body.weight(.medium)).foregroundStyle(Color.ink)
+                    if let en = episode.summaryEn {
+                        Text(en)
+                            .font(.caption)
+                            .foregroundStyle(Color.inkSoft)
+                            .lineLimit(2)
+                            .environment(\.layoutDirection, .leftToRight)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                    }
                     HStack(spacing: 8) {
                         Text(Format.minutes(episode.duration)).font(.caption).foregroundStyle(Color.inkSoft)
                         if fraction > 0 && !done {

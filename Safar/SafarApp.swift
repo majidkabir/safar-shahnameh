@@ -5,6 +5,7 @@ struct SafarApp: App {
     @StateObject private var catalog = Catalog.shared
     @StateObject private var progress = ProgressStore.shared
     @StateObject private var player = Player.shared
+    @StateObject private var router = Router.shared
 
     var body: some Scene {
         WindowGroup {
@@ -12,6 +13,7 @@ struct SafarApp: App {
                 .environmentObject(catalog)
                 .environmentObject(progress)
                 .environmentObject(player)
+                .environmentObject(router)
                 .environment(\.layoutDirection, .rightToLeft)
                 .environment(\.locale, Locale(identifier: "fa_IR"))
                 .tint(.gold)
@@ -26,6 +28,7 @@ struct SafarApp: App {
 struct RootView: View {
     @EnvironmentObject private var catalog: Catalog
     @EnvironmentObject private var player: Player
+    @EnvironmentObject private var router: Router
     @State private var tab = 0
     @State private var paths: [[Route]] = [[], [], []]
     @State private var showPlayer = false
@@ -48,6 +51,13 @@ struct RootView: View {
             Text(player.failure ?? "")
         }
         .onAppear(perform: openDemoScreen)
+        .onReceive(router.$pending) { route in
+            guard let route else { return }
+            showPlayer = false
+            tab = 0
+            paths[0].append(route)
+            router.pending = nil
+        }
     }
 
     private func page<Content: View>(_ index: Int, @ViewBuilder _ content: () -> Content) -> some View {

@@ -50,6 +50,8 @@ struct MiniPlayer: View {
 
 struct NowPlayingView: View {
     @EnvironmentObject private var player: Player
+    @EnvironmentObject private var catalog: Catalog
+    @EnvironmentObject private var router: Router
     @State private var scrub: Double?
 
     var body: some View {
@@ -79,6 +81,8 @@ struct NowPlayingView: View {
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .background(.white.opacity(0.08), in: RoundedRectangle(cornerRadius: 14))
                     }
+
+                    if !player.refs.isEmpty { links }
 
                     VStack(spacing: 4) {
                         Slider(value: Binding(get: { scrub ?? player.position },
@@ -121,7 +125,12 @@ struct NowPlayingView: View {
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(Color.goldLight)
 
-                    if let next = player.nextEpisode {
+                    if let up = player.upNext {
+                        Button { player.play(up) } label: {
+                            Label("داستان بعد: \(up.title)", systemImage: "arrow.left.circle.fill")
+                        }
+                        .buttonStyle(GoldButtonStyle())
+                    } else if let next = player.nextEpisode {
                         Text("قسمت بعد: \(next.title)")
                             .font(.footnote)
                             .foregroundStyle(.white.opacity(0.6))
@@ -132,6 +141,30 @@ struct NowPlayingView: View {
             }
         }
         .environment(\.colorScheme, .dark)
+    }
+
+    /// «پیوندها»: the other stories she connects to in this clip.
+    private var links: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("پیوندها").font(.caption.weight(.semibold)).foregroundStyle(Color.goldLight.opacity(0.8))
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 8) {
+                    ForEach(player.refs, id: \.self) { id in
+                        if let story = catalog.story(id) {
+                            Button { router.pending = .story(id) } label: {
+                                Label(story.title, systemImage: "link")
+                                    .font(.footnote.weight(.semibold))
+                                    .padding(.horizontal, 12).padding(.vertical, 7)
+                                    .background(.white.opacity(0.1), in: Capsule())
+                                    .overlay(Capsule().strokeBorder(Color.gold.opacity(0.5)))
+                            }
+                            .foregroundStyle(Color.goldLight)
+                        }
+                    }
+                }
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     private var speedMenu: some View {

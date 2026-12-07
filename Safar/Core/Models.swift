@@ -6,6 +6,8 @@ struct Clip: Codable, Hashable {
     let duration: Double
     /// A student's question, rewritten, that this clip answers. Shown above the player.
     let question: String?
+    /// Other stories she connects to in this clip («پیوندها»).
+    var refs: [String]? = nil
 }
 
 /// A short listening unit (5–10 min) made of consecutive clips about one story.
@@ -13,6 +15,8 @@ struct Episode: Codable, Identifiable, Hashable {
     let id: String
     let title: String
     let clips: [Clip]
+    /// One English sentence for listeners whose Persian is weaker.
+    var summaryEn: String? = nil
     var duration: Double { clips.reduce(0) { $0 + $1.duration } }
 }
 
@@ -63,6 +67,10 @@ struct CatalogData: Codable {
     var stories: [Story]
     var heroes: [Hero]
     var verses: [Verse]
+    /// Her personal stories and tangents, kept as their own shelf.
+    var asides: [Episode]? = nil
+    /// Sign-up page for her live classes (a ?ref= code is added per channel).
+    var classURL: String? = nil
 }
 
 enum Route: Hashable {

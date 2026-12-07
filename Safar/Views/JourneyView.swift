@@ -179,6 +179,7 @@ private struct StoryNode: View {
     let size: CGFloat
     let isCurrent: Bool
     @EnvironmentObject private var progress: ProgressStore
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var pulse = false
 
     var body: some View {
@@ -211,7 +212,7 @@ private struct StoryNode: View {
                 .fixedSize()
                 .offset(y: size + 20)
         }
-        .onAppear { if isCurrent { pulse = true } }
+        .onAppear { if isCurrent && !reduceMotion { pulse = true } }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("\(story.title)، \(Int(fraction * 100).fa) درصد شنیده شده")
     }

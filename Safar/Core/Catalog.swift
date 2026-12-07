@@ -49,7 +49,30 @@ final class Catalog: ObservableObject {
 
     // MARK: Lookups
 
-    func story(_ id: String) -> Story? { data.stories.first { $0.id == id } }
+    func story(_ id: String) -> Story? {
+        id == Catalog.asidesID ? asidesStory : data.stories.first { $0.id == id }
+    }
+
+    static let asidesID = "asides"
+    /// The asides shelf, playable like a story.
+    var asidesStory: Story? {
+        guard let asides = data.asides, !asides.isEmpty else { return nil }
+        return Story(id: Catalog.asidesID, era: "", title: "حاشیه‌های استاد", symbol: "quote.bubble.fill",
+                     characters: [], summary: "", episodes: asides)
+    }
+
+    /// The next story on the journey that has episodes.
+    func storyAfter(_ id: String) -> Story? {
+        let all = journey
+        guard let i = all.firstIndex(where: { $0.id == id }) else { return nil }
+        return all.dropFirst(i + 1).first { !$0.episodes.isEmpty }
+    }
+
+    var classURL: URL? {
+        guard let raw = data.classURL, var parts = URLComponents(string: raw) else { return nil }
+        parts.queryItems = (parts.queryItems ?? []) + [URLQueryItem(name: "ref", value: "app")]
+        return parts.url
+    }
     func hero(_ id: String) -> Hero? { data.heroes.first { $0.id == id } }
     func era(_ id: String) -> Era? { data.eras.first { $0.id == id } }
 
