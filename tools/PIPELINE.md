@@ -1,0 +1,96 @@
+# Shahnameh class recordings → clean clips
+
+Removes students (voices + names), classroom talk, fillers and long pauses, and keeps only
+the teacher's Shahnameh analysis as clean clips, tagged by story and characters.
+It also builds a teacher-only voice dataset for training her TTS voice later.
+
+## Output (in `~/shahname/out`)
+
+| Path | What it is |
+|---|---|
+| `clips/*.m4a` | clean analysis clips |
+| `clips.jsonl` | one line per clip: story, characters, text, rewritten student question (if any), source file + time |
+| `tts_dataset/wavs/*.wav` + `metadata.csv` | 3–15 s teacher-only segments with their text (LJSpeech format) |
+| `work/<file>/` | cached intermediate results, so the pipeline can resume |
+
+## 1. Install (once)
+
+```bash
+scp -r shahname-pipeline you@YOUR_SERVER:~/
+ssh you@YOUR_SERVER
+cd ~/shahname-pipeline && bash setup.sh
+```
+
+## 2. Connect Google Drive (once, read-only)
+
+On the server:
+
+```bash
+rclone config
+```
+
+Answer: `n` → name `gdrive` → storage `drive` → client_id/secret: Enter → scope `2` (drive.readonly)
+→ service account: Enter → advanced config: `n` → **"Use web browser to automatically authenticate?": `n`**.
+
+It prints a command like `rclone authorize "drive" "eyJ..."`. On your Mac run:
+
+```bash
+brew install rclone
+rclone authorize "drive" "eyJ..."      # paste the exact command it printed
+```
+
+Log in in the browser, copy the token it prints back into the server prompt → shared drive: `n` → `y` → `q`.
+
+Then pull the files:
+
+```bash
+mkdir -p ~/shahname/audio
+rclone copy "gdrive:Shahname" ~/shahname/audio --progress
+```
+
+## 3. Keys (once)
+
+1. Hugging Face (for speaker separation):
+   - log in at huggingface.co and click **"Agree and access"** on both
+     https://huggingface.co/pyannote/speaker-diarization-3.1 and
+     https://huggingface.co/pyannote/segmentation-3.0
+   - create a **Read** token at https://huggingface.co/settings/tokens
+2. Anthropic: create an API key at https://console.anthropic.com/settings/keys
+
+```bash
+cat >> ~/.bashrc <<'EOF'
+export HF_TOKEN=hf_xxx
+export ANTHROPIC_API_KEY=sk-ant-xxx
+EOF
+source ~/.bashrc
+```
+
+## 4. Test on ONE file first
+
+```bash
+cd ~/shahname-pipeline && . .venv/bin/activate
+time python pipeline.py --in ~/shahname/audio --out ~/shahname/out --only "۵۳ 4.m4a"
+```
+
+The `time` result tells you how long the full archive will take on this server's CPU.
+Listen to `~/shahname/out/clips/` and send me a couple of clips + `clips.jsonl` to check.
+
+## 5. Run everything
+
+```bash
+tmux new -s shahname
+cd ~/shahname-pipeline && . .venv/bin/activate
+python pipeline.py --in ~/shahname/audio --out ~/shahname/out 2>&1 | tee run.log
+# detach: Ctrl-b then d   ·   come back: tmux attach -t shahname
+```
+
+Safe to stop and restart at any time: finished stages are skipped.
+
+### Too slow on CPU?
+
+Rent one RTX 4090 on RunPod for a few hours, run steps 1–3 there and add `--device cuda`.
+Then copy `out/` back to your server:
+
+```bash
+rsync -av root@RUNPOD_IP:~/shahname/out/ ~/shahname/out/
+```

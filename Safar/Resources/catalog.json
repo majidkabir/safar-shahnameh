@@ -1,0 +1,701 @@
+{
+ "version": 1,
+ "audioBase": null,
+ "eras": [
+  {
+   "id": "myth",
+   "title": "دوران اسطوره‌ای",
+   "subtitle": "از کیومرث تا فریدون؛ آغاز جهان و تمدن",
+   "stories": [
+    "kiumars",
+    "hushang",
+    "tahmuras",
+    "jamshid",
+    "zahhak",
+    "fereydun"
+   ]
+  },
+  {
+   "id": "heroic",
+   "title": "دوران پهلوانی",
+   "subtitle": "روزگار زال و رستم و سیاوش",
+   "stories": [
+    "zal-simorgh",
+    "zal-rudabeh",
+    "haft-khan",
+    "rostam-sohrab",
+    "siavash",
+    "kaykhosrow",
+    "bijan-manijeh",
+    "rostam-esfandiar",
+    "death-rostam"
+   ]
+  },
+  {
+   "id": "historical",
+   "title": "دوران تاریخی",
+   "subtitle": "از اسکندر تا پایان ساسانیان",
+   "stories": [
+    "eskandar",
+    "ardashir",
+    "bahram-gur",
+    "anushirvan",
+    "khosrow-shirin",
+    "yazdgerd"
+   ]
+  }
+ ],
+ "stories": [
+  {
+   "id": "kiumars",
+   "era": "myth",
+   "title": "کیومرث",
+   "symbol": "mountain.2.fill",
+   "characters": [],
+   "summary": "کیومرث نخستین شاه جهان است که در کوه زندگی می‌کند و مردم را گرد می‌آورد. پسرش سیامک به دست دیو سیاه کشته می‌شود و نوه‌اش هوشنگ کین او را می‌گیرد.",
+   "episodes": []
+  },
+  {
+   "id": "hushang",
+   "era": "myth",
+   "title": "هوشنگ",
+   "symbol": "flame.fill",
+   "characters": [],
+   "summary": "هوشنگ با پرتاب سنگ به ماری، آتش را از دل سنگ پدید می‌آورد و جشن سده را بنیان می‌گذارد. آهنگری و کشاورزی نیز از روزگار او آغاز می‌شود.",
+   "episodes": []
+  },
+  {
+   "id": "tahmuras",
+   "era": "myth",
+   "title": "تهمورث دیوبند",
+   "symbol": "scroll.fill",
+   "characters": [],
+   "summary": "تهمورث دیوان را به بند می‌کشد و آنان برای رهایی، نوشتن را به او می‌آموزند.",
+   "episodes": []
+  },
+  {
+   "id": "jamshid",
+   "era": "myth",
+   "title": "جمشید",
+   "symbol": "crown.fill",
+   "characters": [],
+   "summary": "جمشید جهان را سامان می‌دهد و نوروز از روز بر تخت نشستن او آغاز می‌شود؛ اما غرور، فرّهٔ ایزدی را از او دور می‌کند و پادشاهی‌اش فرو می‌ریزد.",
+   "episodes": []
+  },
+  {
+   "id": "zahhak",
+   "era": "myth",
+   "title": "ضحاک و کاوهٔ آهنگر",
+   "symbol": "hammer.fill",
+   "characters": [
+    "zahhak",
+    "kaveh",
+    "fereydun"
+   ],
+   "summary": "ابلیس ضحاک را می‌فریبد و از بوسه‌اش دو مار بر دوش او می‌روید که خوراکشان مغز جوانان است. کاوهٔ آهنگر چرم آهنگری را درفش می‌کند و مردم را به شورش فرامی‌خواند.",
+   "episodes": []
+  },
+  {
+   "id": "fereydun",
+   "era": "myth",
+   "title": "فریدون و پسرانش",
+   "symbol": "shield.fill",
+   "characters": [
+    "fereydun",
+    "zahhak"
+   ],
+   "summary": "فریدون ضحاک را در کوه دماوند به بند می‌کشد و جهان را میان سه پسرش، سلم و تور و ایرج، بخش می‌کند. رشک برادران به کشته شدن ایرج می‌انجامد و منوچهر کین او را می‌گیرد.",
+   "episodes": []
+  },
+  {
+   "id": "zal-simorgh",
+   "era": "heroic",
+   "title": "زال و سیمرغ",
+   "symbol": "bird.fill",
+   "characters": [
+    "zal",
+    "simorgh"
+   ],
+   "summary": "زال سپیدموی زاده می‌شود و پدرش سام او را در کوه البرز رها می‌کند. سیمرغ او را در آشیانهٔ خود می‌پرورد و هنگام بازگشت، پری از خود به او می‌دهد.",
+   "episodes": []
+  },
+  {
+   "id": "zal-rudabeh",
+   "era": "heroic",
+   "title": "زال و رودابه",
+   "symbol": "heart.fill",
+   "characters": [
+    "zal",
+    "rudabeh",
+    "simorgh",
+    "rostam"
+   ],
+   "summary": "زال و رودابه، دختر مهراب کابلی، به هم دل می‌بندند و با همهٔ مخالفت‌ها به هم می‌رسند. زادن رستم با یاری پر سیمرغ ممکن می‌شود.",
+   "episodes": []
+  },
+  {
+   "id": "haft-khan",
+   "era": "heroic",
+   "title": "هفت‌خوان رستم",
+   "symbol": "7.circle.fill",
+   "characters": [
+    "rostam",
+    "rakhsh",
+    "kavus"
+   ],
+   "summary": "رستم برای رهاندن کاووس از بند دیوان مازندران، از هفت خوان پرخطر می‌گذرد و در پایان دیو سپید را از پای درمی‌آورد.",
+   "episodes": []
+  },
+  {
+   "id": "rostam-sohrab",
+   "era": "heroic",
+   "title": "رستم و سهراب",
+   "symbol": "drop.fill",
+   "characters": [
+    "rostam",
+    "sohrab",
+    "tahmineh",
+    "rakhsh"
+   ],
+   "summary": "سهراب، پسر رستم و تهمینه، در توران بزرگ می‌شود و برای یافتن پدر به ایران لشکر می‌کشد. پدر و پسر یکدیگر را نمی‌شناسند و سهراب به دست رستم کشته می‌شود.",
+   "episodes": []
+  },
+  {
+   "id": "siavash",
+   "era": "heroic",
+   "title": "سیاوش",
+   "symbol": "leaf.fill",
+   "characters": [
+    "siavash",
+    "kavus",
+    "sudabeh",
+    "afrasiab",
+    "farangis"
+   ],
+   "summary": "سیاوش برای اثبات بی‌گناهی خود در برابر تهمت سودابه از کوه آتش می‌گذرد. سپس به توران پناه می‌برد و سرانجام به فرمان افراسیاب بی‌گناه کشته می‌شود.",
+   "episodes": []
+  },
+  {
+   "id": "kaykhosrow",
+   "era": "heroic",
+   "title": "کیخسرو و کین سیاوش",
+   "symbol": "sun.max.fill",
+   "characters": [
+    "kaykhosrow",
+    "farangis",
+    "afrasiab",
+    "rostam"
+   ],
+   "summary": "کیخسرو، پسر سیاوش، با یاری گیو به ایران می‌آید و به پادشاهی می‌رسد. او کین پدر را از افراسیاب می‌گیرد و در اوج شکوه از جهان کناره می‌گیرد.",
+   "episodes": []
+  },
+  {
+   "id": "bijan-manijeh",
+   "era": "heroic",
+   "title": "بیژن و منیژه",
+   "symbol": "moon.stars.fill",
+   "characters": [
+    "bijan",
+    "manijeh",
+    "rostam",
+    "afrasiab"
+   ],
+   "summary": "بیژن دل به منیژه، دختر افراسیاب، می‌بندد و به فرمان افراسیاب در چاهی زندانی می‌شود. رستم در جامهٔ بازرگانان به توران می‌رود و او را از چاه بیرون می‌آورد.",
+   "episodes": []
+  },
+  {
+   "id": "rostam-esfandiar",
+   "era": "heroic",
+   "title": "رستم و اسفندیار",
+   "symbol": "bolt.fill",
+   "characters": [
+    "rostam",
+    "esfandiar",
+    "goshtasp",
+    "zal",
+    "simorgh"
+   ],
+   "summary": "گشتاسب از پسرش اسفندیار رویین‌تن می‌خواهد که رستم را دست‌بسته به دربار بیاورد. رستم بند را نمی‌پذیرد و با راهنمایی سیمرغ، اسفندیار را با تیری از چوب گز از پای درمی‌آورد.",
+   "episodes": []
+  },
+  {
+   "id": "death-rostam",
+   "era": "heroic",
+   "title": "مرگ رستم",
+   "symbol": "cloud.moon.fill",
+   "characters": [
+    "rostam",
+    "rakhsh",
+    "zal"
+   ],
+   "summary": "شغاد، برادر ناتنی رستم، با شاه کابل همدست می‌شود و رستم و رخش را به چاهی پر از نیزه و شمشیر می‌اندازد. رستم پیش از مرگ، شغاد را با تیری به درختی می‌دوزد.",
+   "episodes": []
+  },
+  {
+   "id": "eskandar",
+   "era": "historical",
+   "title": "اسکندر",
+   "symbol": "globe.asia.australia.fill",
+   "characters": [],
+   "summary": "اسکندر بر دارا پیروز می‌شود و به جست‌وجوی آب حیات تا سرزمین تاریکی می‌رود؛ داستانی دربارهٔ قدرت، مرگ و ناپایداری جهان.",
+   "episodes": []
+  },
+  {
+   "id": "ardashir",
+   "era": "historical",
+   "title": "اردشیر بابکان",
+   "symbol": "building.columns.fill",
+   "characters": [],
+   "summary": "اردشیر بابکان در برابر اردوان اشکانی برمی‌خیزد و پادشاهی ساسانیان را بنیان می‌گذارد.",
+   "episodes": []
+  },
+  {
+   "id": "bahram-gur",
+   "era": "historical",
+   "title": "بهرام گور",
+   "symbol": "pawprint.fill",
+   "characters": [],
+   "summary": "بهرام گور، شاه شکارچی و بزم‌دوست، تاج را از میان دو شیر برمی‌دارد و پادشاهی را به دست می‌آورد.",
+   "episodes": []
+  },
+  {
+   "id": "anushirvan",
+   "era": "historical",
+   "title": "انوشیروان و بزرگمهر",
+   "symbol": "checkerboard.rectangle",
+   "characters": [],
+   "summary": "انوشیروان دادگر با وزیر خردمندش بزرگمهر کشور را اداره می‌کند. شطرنج از هند می‌رسد و بزرگمهر بازی نرد را در پاسخ می‌سازد.",
+   "episodes": []
+  },
+  {
+   "id": "khosrow-shirin",
+   "era": "historical",
+   "title": "خسرو و شیرین",
+   "symbol": "sparkles",
+   "characters": [],
+   "summary": "خسرو پرویز پس از فراز و فرودهای بسیار به پادشاهی می‌رسد و با شیرین پیوند می‌بندد؛ اما پایان کار او در زندان رقم می‌خورد.",
+   "episodes": []
+  },
+  {
+   "id": "yazdgerd",
+   "era": "historical",
+   "title": "یزدگرد و پایان ساسانیان",
+   "symbol": "hourglass",
+   "characters": [],
+   "summary": "با یورش تازیان، رستم فرخزاد در قادسیه کشته می‌شود و یزدگرد سوم، واپسین شاه ساسانی، در آسیابی در مرو جان می‌سپارد؛ شاهنامه با این پایان تلخ به سر می‌رسد.",
+   "episodes": []
+  }
+ ],
+ "heroes": [
+  {
+   "id": "rostam",
+   "name": "رستم",
+   "epithet": "تهمتن، جهان‌پهلوان",
+   "about": "بزرگ‌ترین پهلوان شاهنامه که سال‌ها نگهبان ایران است. از هفت خوان می‌گذرد و سرنوشتش با تراژدی سهراب و اسفندیار گره خورده است.",
+   "relations": [
+    {
+     "label": "پدر",
+     "id": "zal"
+    },
+    {
+     "label": "مادر",
+     "id": "rudabeh"
+    },
+    {
+     "label": "همسر",
+     "id": "tahmineh"
+    },
+    {
+     "label": "فرزند",
+     "id": "sohrab"
+    },
+    {
+     "label": "اسب",
+     "id": "rakhsh"
+    }
+   ]
+  },
+  {
+   "id": "zal",
+   "name": "زال",
+   "epithet": "دستان",
+   "about": "پسر سام که سپیدموی زاده شد و سیمرغ او را پرورد؛ پهلوانی خردمند و رایزن شاهان.",
+   "relations": [
+    {
+     "label": "پرورنده",
+     "id": "simorgh"
+    },
+    {
+     "label": "همسر",
+     "id": "rudabeh"
+    },
+    {
+     "label": "فرزند",
+     "id": "rostam"
+    }
+   ]
+  },
+  {
+   "id": "rudabeh",
+   "name": "رودابه",
+   "epithet": "دختر مهراب کابلی",
+   "about": "شاهزادهٔ کابل که دلدادهٔ زال می‌شود و مادر رستم است.",
+   "relations": [
+    {
+     "label": "همسر",
+     "id": "zal"
+    },
+    {
+     "label": "فرزند",
+     "id": "rostam"
+    }
+   ]
+  },
+  {
+   "id": "simorgh",
+   "name": "سیمرغ",
+   "epithet": "مرغ رازآمیز",
+   "about": "پرنده‌ای خردمند که زال را می‌پرورد و در زادن رستم و نبرد با اسفندیار راه را نشان می‌دهد.",
+   "relations": [
+    {
+     "label": "پرورده",
+     "id": "zal"
+    }
+   ]
+  },
+  {
+   "id": "sohrab",
+   "name": "سهراب",
+   "epithet": "پسر رستم",
+   "about": "پهلوان جوانی که در سمنگان زاده شد و در جست‌وجوی پدر، ناشناخته به دست او کشته شد.",
+   "relations": [
+    {
+     "label": "پدر",
+     "id": "rostam"
+    },
+    {
+     "label": "مادر",
+     "id": "tahmineh"
+    }
+   ]
+  },
+  {
+   "id": "tahmineh",
+   "name": "تهمینه",
+   "epithet": "دختر شاه سمنگان",
+   "about": "همسر رستم و مادر سهراب که نشان پدر را به پسر سپرد.",
+   "relations": [
+    {
+     "label": "همسر",
+     "id": "rostam"
+    },
+    {
+     "label": "فرزند",
+     "id": "sohrab"
+    }
+   ]
+  },
+  {
+   "id": "rakhsh",
+   "name": "رخش",
+   "epithet": "اسب رستم",
+   "about": "اسب وفادار رستم که در هفت خوان همراه اوست و تا واپسین دم با او می‌ماند.",
+   "relations": [
+    {
+     "label": "سوار",
+     "id": "rostam"
+    }
+   ]
+  },
+  {
+   "id": "siavash",
+   "name": "سیاوش",
+   "epithet": "شاهزادهٔ پاک",
+   "about": "پسر کاووس که برای اثبات پاکی از آتش گذشت و بی‌گناه در توران کشته شد؛ خون او آغاز کین‌خواهی‌های بزرگ است.",
+   "relations": [
+    {
+     "label": "پدر",
+     "id": "kavus"
+    },
+    {
+     "label": "همسر",
+     "id": "farangis"
+    },
+    {
+     "label": "فرزند",
+     "id": "kaykhosrow"
+    }
+   ]
+  },
+  {
+   "id": "kavus",
+   "name": "کاووس",
+   "epithet": "شاه ایران",
+   "about": "شاه تندخو و بلندپروازی که بارها ایران را به خطر می‌اندازد و رستم او را از بند دیوان مازندران می‌رهاند.",
+   "relations": [
+    {
+     "label": "همسر",
+     "id": "sudabeh"
+    },
+    {
+     "label": "فرزند",
+     "id": "siavash"
+    }
+   ]
+  },
+  {
+   "id": "sudabeh",
+   "name": "سودابه",
+   "epithet": "شاهبانوی هاماوران",
+   "about": "همسر کاووس که دل به سیاوش می‌بندد و چون پاسخی نمی‌شنود، بر او تهمت می‌زند.",
+   "relations": [
+    {
+     "label": "همسر",
+     "id": "kavus"
+    }
+   ]
+  },
+  {
+   "id": "afrasiab",
+   "name": "افراسیاب",
+   "epithet": "شاه توران",
+   "about": "دشمن دیرین ایران و کشندهٔ سیاوش که سرانجام به دست کیخسرو کشته می‌شود.",
+   "relations": [
+    {
+     "label": "دختر",
+     "id": "farangis"
+    },
+    {
+     "label": "دختر",
+     "id": "manijeh"
+    },
+    {
+     "label": "نوه",
+     "id": "kaykhosrow"
+    }
+   ]
+  },
+  {
+   "id": "farangis",
+   "name": "فرنگیس",
+   "epithet": "دختر افراسیاب",
+   "about": "همسر سیاوش و مادر کیخسرو.",
+   "relations": [
+    {
+     "label": "پدر",
+     "id": "afrasiab"
+    },
+    {
+     "label": "همسر",
+     "id": "siavash"
+    },
+    {
+     "label": "فرزند",
+     "id": "kaykhosrow"
+    }
+   ]
+  },
+  {
+   "id": "kaykhosrow",
+   "name": "کیخسرو",
+   "epithet": "شاه آرمانی",
+   "about": "پسر سیاوش و نوهٔ افراسیاب که کین پدر را گرفت و در اوج پادشاهی از جهان کناره گرفت.",
+   "relations": [
+    {
+     "label": "پدر",
+     "id": "siavash"
+    },
+    {
+     "label": "مادر",
+     "id": "farangis"
+    },
+    {
+     "label": "پدربزرگ",
+     "id": "afrasiab"
+    }
+   ]
+  },
+  {
+   "id": "bijan",
+   "name": "بیژن",
+   "epithet": "پسر گیو",
+   "about": "پهلوان جوانی که دلدادهٔ منیژه شد و رستم او را از چاه افراسیاب رهاند.",
+   "relations": [
+    {
+     "label": "دلدار",
+     "id": "manijeh"
+    },
+    {
+     "label": "رهاننده",
+     "id": "rostam"
+    }
+   ]
+  },
+  {
+   "id": "manijeh",
+   "name": "منیژه",
+   "epithet": "دختر افراسیاب",
+   "about": "شاهزادهٔ تورانی که برای بیژن از همه‌چیز گذشت.",
+   "relations": [
+    {
+     "label": "دلدار",
+     "id": "bijan"
+    },
+    {
+     "label": "پدر",
+     "id": "afrasiab"
+    }
+   ]
+  },
+  {
+   "id": "esfandiar",
+   "name": "اسفندیار",
+   "epithet": "رویین‌تن",
+   "about": "پسر گشتاسب که تنش جز چشمانش آسیب‌ناپذیر بود و در نبرد با رستم کشته شد.",
+   "relations": [
+    {
+     "label": "پدر",
+     "id": "goshtasp"
+    },
+    {
+     "label": "هماورد",
+     "id": "rostam"
+    }
+   ]
+  },
+  {
+   "id": "goshtasp",
+   "name": "گشتاسب",
+   "epithet": "شاه ایران",
+   "about": "شاهی که برای نگه داشتن تخت، پسرش اسفندیار را به جنگ رستم فرستاد.",
+   "relations": [
+    {
+     "label": "فرزند",
+     "id": "esfandiar"
+    }
+   ]
+  },
+  {
+   "id": "zahhak",
+   "name": "ضحاک",
+   "epithet": "ماردوش",
+   "about": "شاه ستمگری که با فریب ابلیس دو مار بر دوشش رویید و هزار سال بر جهان فرمان راند.",
+   "relations": [
+    {
+     "label": "دشمن",
+     "id": "kaveh"
+    },
+    {
+     "label": "دشمن",
+     "id": "fereydun"
+    }
+   ]
+  },
+  {
+   "id": "kaveh",
+   "name": "کاوه",
+   "epithet": "آهنگر",
+   "about": "آهنگری که پسرانش قربانی مارهای ضحاک شدند؛ چرم آهنگری‌اش درفش کاویانی شد.",
+   "relations": [
+    {
+     "label": "دشمن",
+     "id": "zahhak"
+    },
+    {
+     "label": "همراه",
+     "id": "fereydun"
+    }
+   ]
+  },
+  {
+   "id": "fereydun",
+   "name": "فریدون",
+   "epithet": "شاه دادگر",
+   "about": "پسر آبتین و فرانک که با گرز گاوسر ضحاک را شکست داد و جهان را میان پسرانش بخش کرد.",
+   "relations": [
+    {
+     "label": "دشمن",
+     "id": "zahhak"
+    },
+    {
+     "label": "همراه",
+     "id": "kaveh"
+    }
+   ]
+  }
+ ],
+ "verses": [
+  {
+   "id": "v1",
+   "first": "به نام خداوند جان و خرد",
+   "second": "کزین برتر اندیشه برنگذرد",
+   "story": null
+  },
+  {
+   "id": "v2",
+   "first": "توانا بود هر که دانا بود",
+   "second": "ز دانش دل پیر برنا بود",
+   "story": null
+  },
+  {
+   "id": "v3",
+   "first": "خرد رهنمای و خرد دلگشای",
+   "second": "خرد دست گیرد به هر دو سرای",
+   "story": null
+  },
+  {
+   "id": "v4",
+   "first": "یکی داستان است پر آب چشم",
+   "second": "دل نازک از رستم آید به خشم",
+   "story": "rostam-sohrab"
+  },
+  {
+   "id": "v5",
+   "first": "اگر تندبادی برآید ز کنج",
+   "second": "به خاک افکند نارسیده ترنج",
+   "story": "rostam-sohrab"
+  },
+  {
+   "id": "v6",
+   "first": "اگر مرگ داد است بیداد چیست",
+   "second": "ز داد این همه بانگ و فریاد چیست",
+   "story": "rostam-sohrab"
+  },
+  {
+   "id": "v7",
+   "first": "پی افکندم از نظم کاخی بلند",
+   "second": "که از باد و باران نیابد گزند",
+   "story": null
+  },
+  {
+   "id": "v8",
+   "first": "بسی رنج بردم در این سال سی",
+   "second": "عجم زنده کردم بدین پارسی",
+   "story": null
+  },
+  {
+   "id": "v9",
+   "first": "از او هر چه اندر خورد با خرد",
+   "second": "دگر بر ره رمز معنی برد",
+   "story": null
+  },
+  {
+   "id": "v10",
+   "first": "که گفتت برو دست رستم ببند",
+   "second": "نبندد مرا دست چرخ بلند",
+   "story": "rostam-esfandiar"
+  },
+  {
+   "id": "v11",
+   "first": "چو ایران نباشد تن من مباد",
+   "second": "بدین بوم و بر زنده یک تن مباد",
+   "story": null
+  },
+  {
+   "id": "v12",
+   "first": "جهان یادگار است و ما رفتنی",
+   "second": "به گیتی نماند به جز مردمی",
+   "story": null
+  }
+ ]
+}

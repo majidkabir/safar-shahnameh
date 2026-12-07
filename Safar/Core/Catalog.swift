@@ -1,0 +1,82 @@
+import Foundation
+
+/// All content: eras, stories with their episodes, characters and verses.
+/// Ships inside the app (Resources/catalog.json); a newer copy can come from `remoteURL`.
+@MainActor
+final class Catalog: ObservableObject {
+    static let shared = Catalog()
+
+    /// Where the published catalog lives once the clips are on the server. nil = bundled only.
+    static let remoteURL: URL? = nil
+
+    @Published private(set) var data: CatalogData
+
+    private static var cacheFile: URL {
+        FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+            .appendingPathComponent("catalog.json")
+    }
+
+    private init() {
+        var loaded = Catalog.bundled()
+        if !Demo.isOn, let cached = try? Data(contentsOf: Catalog.cacheFile),
+           let remote = try? JSONDecoder().decode(CatalogData.self, from: cached),
+           remote.version >= loaded.version {
+            loaded = remote
+        }
+        if Demo.isOn { loaded = Demo.fill(loaded) }
+        data = loaded
+    }
+
+    private static func bundled() -> CatalogData {
+        guard let url = Bundle.main.url(forResource: "catalog", withExtension: "json"),
+              let raw = try? Data(contentsOf: url),
+              let decoded = try? JSONDecoder().decode(CatalogData.self, from: raw) else {
+            return CatalogData(version: 0, audioBase: nil, eras: [], stories: [], heroes: [], verses: [])
+        }
+        return decoded
+    }
+
+    func refresh() async {
+        guard !Demo.isOn, let url = Catalog.remoteURL,
+              let (raw, response) = try? await URLSession.shared.data(from: url),
+              (response as? HTTPURLResponse)?.statusCode == 200,
+              let remote = try? JSONDecoder().decode(CatalogData.self, from: raw) else { return }
+        try? FileManager.default.createDirectory(at: Catalog.cacheFile.deletingLastPathComponent(),
+                                                 withIntermediateDirectories: true)
+        try? raw.write(to: Catalog.cacheFile)
+        data = remote
+    }
+
+    // MARK: Lookups
+
+    func story(_ id: String) -> Story? { data.stories.first { $0.id == id } }
+    func hero(_ id: String) -> Hero? { data.heroes.first { $0.id == id } }
+    func era(_ id: String) -> Era? { data.eras.first { $0.id == id } }
+
+    func stories(in era: Era) -> [Story] { era.stories.compactMap(story) }
+    func stories(with heroID: String) -> [Story] { data.stories.filter { $0.characters.contains(heroID) } }
+    func verses(of storyID: String) -> [Verse] { data.verses.filter { $0.story == storyID } }
+
+    /// Stories in reading order, across all eras.
+    var journey: [Story] { data.eras.flatMap(stories(in:)) }
+
+    func episode(_ id: String) -> (Story, Episode)? {
+        for story in data.stories {
+            if let episode = story.episodes.first(where: { $0.id == id }) { return (story, episode) }
+        }
+        return nil
+    }
+
+    func url(for clip: Clip) -> URL? {
+        if clip.file.hasPrefix("http") { return URL(string: clip.file) }
+        guard let base = data.audioBase, let root = URL(string: base) else { return nil }
+        return root.appendingPathComponent(clip.file)
+    }
+
+    /// Same verse for everyone on a given day, cycling through all verses.
+    func verseOfDay(_ date: Date = .now) -> Verse? {
+        guard !data.verses.isEmpty else { return nil }
+        let day = Calendar(identifier: .gregorian).ordinality(of: .day, in: .era, for: date) ?? 0
+        return data.verses[day % data.verses.count]
+    }
+}

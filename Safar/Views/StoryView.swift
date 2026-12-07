@@ -1,0 +1,171 @@
+import SwiftUI
+
+struct StoryView: View {
+    let story: Story
+    @EnvironmentObject private var catalog: Catalog
+    @EnvironmentObject private var progress: ProgressStore
+    @EnvironmentObject private var player: Player
+
+    var body: some View {
+        ScrollView {
+            VStack(spacing: 20) {
+                hero
+                VStack(spacing: 20) {
+                    Text(story.summary)
+                        .font(.body)
+                        .lineSpacing(6)
+                        .foregroundStyle(Color.ink)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .card()
+                    if let verse = catalog.verses(of: story.id).first { VerseCard(verse: verse, compact: true) }
+                    if !story.characters.isEmpty { characters }
+                    episodes
+                }
+                .padding(.horizontal, 18)
+            }
+            .padding(.bottom, 30)
+        }
+        .background(Color.parchment.ignoresSafeArea())
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbarBackground(.hidden, for: .navigationBar)
+    }
+
+    private var hero: some View {
+        let era = catalog.era(story.era)
+        return VStack(spacing: 10) {
+            Medallion(symbol: story.symbol, size: 92, done: progress.isDone(story))
+            Text(story.title)
+                .font(Fonts.nastaliq(34))
+                .foregroundStyle(Color.goldLight)
+                .multilineTextAlignment(.center)
+            if let era { Text(era.title).font(.subheadline).foregroundStyle(.white.opacity(0.75)) }
+            if !story.episodes.isEmpty {
+                Text("\(story.episodes.count.fa) قسمت · \(Format.minutes(story.duration))")
+                    .font(.footnote.weight(.medium))
+                    .foregroundStyle(.white.opacity(0.75))
+                Button {
+                    player.play(story)
+                } label: {
+                    Label(progress.fraction(of: story) > 0 ? "ادامهٔ داستان" : "شروع داستان", systemImage: "play.fill")
+                }
+                .buttonStyle(GoldButtonStyle())
+                .frame(maxWidth: 260)
+                .padding(.top, 6)
+            }
+        }
+        .padding(.top, 70)
+        .padding(.bottom, 28)
+        .frame(maxWidth: .infinity)
+        .background {
+            ZStack {
+                LinearGradient(colors: [.lapis, .lapisDeep], startPoint: .top, endPoint: .bottom)
+                ManuscriptBackground(tint: .goldLight, opacity: 0.12)
+            }
+            .ignoresSafeArea(edges: .top)
+        }
+    }
+
+    private var characters: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            SectionTitle("شخصیت‌ها")
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 14) {
+                    ForEach(story.characters.compactMap(catalog.hero)) { hero in
+                        NavigationLink(value: Route.hero(hero.id)) {
+                            VStack(spacing: 6) {
+                                Medallion(letter: String(hero.name.prefix(1)), size: 58)
+                                Text(hero.name).font(.footnote.weight(.semibold)).foregroundStyle(Color.ink)
+                            }
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+                .padding(.vertical, 2)
+            }
+        }
+    }
+
+    private var episodes: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            SectionTitle("قسمت‌ها")
+            if story.episodes.isEmpty {
+                VStack(spacing: 8) {
+                    Image(systemName: "hourglass").font(.title2).foregroundStyle(Color.gold)
+                    Text("تحلیل‌های این داستان به‌زودی اضافه می‌شود.")
+                        .font(.subheadline).foregroundStyle(Color.inkSoft)
+                }
+                .frame(maxWidth: .infinity)
+                .card(padding: 24)
+            } else {
+                VStack(spacing: 0) {
+                    ForEach(Array(story.episodes.enumerated()), id: \.element.id) { i, episode in
+                        EpisodeRow(number: i + 1, episode: episode, story: story)
+                        if i < story.episodes.count - 1 { Divider().padding(.leading, 56) }
+                    }
+                }
+                .card(padding: 6)
+            }
+        }
+    }
+}
+
+struct SectionTitle: View {
+    let text: String
+    init(_ text: String) { self.text = text }
+
+    var body: some View {
+        HStack(spacing: 8) {
+            Shamse().fill(Color.gold).frame(width: 11, height: 11)
+            Text(text).font(.title3.weight(.bold)).foregroundStyle(Color.ink)
+            Spacer()
+        }
+    }
+}
+
+private struct EpisodeRow: View {
+    let number: Int
+    let episode: Episode
+    let story: Story
+    @EnvironmentObject private var player: Player
+    @EnvironmentObject private var progress: ProgressStore
+
+    var body: some View {
+        let playing = player.episode == episode
+        let done = progress.completed.contains(episode.id)
+        let fraction = progress.fraction(of: episode)
+        Button {
+            if playing { player.toggle() } else { player.play(episode, of: story) }
+        } label: {
+            HStack(spacing: 12) {
+                ZStack {
+                    Circle().fill(done ? Color.gold : (playing ? Color.vermilion : Color.lapis.opacity(0.1)))
+                    if playing && player.isPlaying {
+                        Image(systemName: "waveform").foregroundStyle(.white)
+                    } else if done {
+                        Image(systemName: "checkmark").font(.footnote.weight(.bold)).foregroundStyle(Color.lapisDeep)
+                    } else {
+                        Text(number.fa).font(.subheadline.weight(.bold)).foregroundStyle(playing ? .white : Color.lapis)
+                    }
+                }
+                .frame(width: 36, height: 36)
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(episode.title).font(.body.weight(.medium)).foregroundStyle(Color.ink)
+                    HStack(spacing: 8) {
+                        Text(Format.minutes(episode.duration)).font(.caption).foregroundStyle(Color.inkSoft)
+                        if fraction > 0 && !done {
+                            ProgressView(value: fraction).tint(.vermilion).frame(width: 60)
+                        }
+                    }
+                }
+                Spacer()
+                Image(systemName: playing && player.isPlaying ? "pause.circle.fill" : "play.circle.fill")
+                    .font(.title2)
+                    .foregroundStyle(Color.gold)
+            }
+            .padding(.horizontal, 10)
+            .padding(.vertical, 10)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+    }
+}

@@ -1,0 +1,181 @@
+import SwiftUI
+
+/// Bar above the tab bar while something is loaded.
+struct MiniPlayer: View {
+    @EnvironmentObject private var player: Player
+    var open: () -> Void
+
+    var body: some View {
+        if let episode = player.episode, let story = player.story {
+            HStack(spacing: 12) {
+                Medallion(symbol: story.symbol, size: 42)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(episode.title).font(.subheadline.weight(.semibold)).foregroundStyle(.white).lineLimit(1)
+                    Text(story.title).font(.caption).foregroundStyle(Color.goldLight.opacity(0.85)).lineLimit(1)
+                }
+                Spacer(minLength: 0)
+                Button { player.skip(by: -15) } label: {
+                    Image(systemName: "gobackward.15").font(.title3)
+                }
+                .accessibilityLabel("۱۵ ثانیه عقب")
+                Button { player.toggle() } label: {
+                    Image(systemName: player.isPlaying ? "pause.fill" : "play.fill").font(.title2)
+                        .frame(width: 36)
+                }
+                .accessibilityLabel(player.isPlaying ? "توقف" : "پخش")
+            }
+            .foregroundStyle(Color.goldLight)
+            .padding(.horizontal, 14)
+            .padding(.vertical, 10)
+            .background {
+                ZStack(alignment: .bottomLeading) {
+                    RoundedRectangle(cornerRadius: 18, style: .continuous).fill(Color.lapisDeep)
+                    GeometryReader { geo in
+                        Capsule().fill(Color.gold)
+                            .frame(width: geo.size.width * player.progress, height: 3)
+                            .frame(maxHeight: .infinity, alignment: .bottom)
+                    }
+                    .padding(.horizontal, 14)
+                }
+            }
+            .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(Color.gold.opacity(0.5)))
+            .shadow(color: .black.opacity(0.2), radius: 10, y: 4)
+            .padding(.horizontal, 10)
+            .padding(.bottom, 4)
+            .contentShape(Rectangle())
+            .onTapGesture(perform: open)
+        }
+    }
+}
+
+struct NowPlayingView: View {
+    @EnvironmentObject private var player: Player
+    @State private var scrub: Double?
+
+    var body: some View {
+        ZStack {
+            LinearGradient(colors: [.lapis, .lapisDeep], startPoint: .top, endPoint: .bottom).ignoresSafeArea()
+            ManuscriptBackground(tint: .goldLight, opacity: 0.10).ignoresSafeArea()
+            if let episode = player.episode, let story = player.story {
+                VStack(spacing: 22) {
+                    Spacer(minLength: 10)
+                    ZStack {
+                        Shamse(points: 16, inner: 0.86).fill(Color.gold.opacity(0.18)).frame(width: 260, height: 260)
+                        Medallion(symbol: story.symbol, size: 190)
+                    }
+                    VStack(spacing: 6) {
+                        Text(story.title).font(Fonts.nastaliq(30)).foregroundStyle(Color.goldLight)
+                        Text(episode.title).font(.title3.weight(.semibold)).foregroundStyle(.white)
+                    }
+                    .multilineTextAlignment(.center)
+
+                    if let question = player.question {
+                        HStack(alignment: .top, spacing: 8) {
+                            Image(systemName: "questionmark.bubble.fill").foregroundStyle(Color.gold)
+                            Text(question).foregroundStyle(.white)
+                        }
+                        .font(.subheadline)
+                        .padding(12)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .background(.white.opacity(0.08), in: RoundedRectangle(cornerRadius: 14))
+                    }
+
+                    VStack(spacing: 4) {
+                        Slider(value: Binding(get: { scrub ?? player.position },
+                                              set: { scrub = $0 }),
+                               in: 0...max(player.duration, 1),
+                               onEditingChanged: { editing in
+                                   if !editing, let s = scrub { player.seek(to: s); scrub = nil }
+                               })
+                        .tint(.gold)
+                        HStack {
+                            Text(Format.clock(scrub ?? player.position))
+                            Spacer()
+                            Text("−" + Format.clock(player.duration - (scrub ?? player.position)))
+                        }
+                        .font(.caption.monospacedDigit())
+                        .foregroundStyle(.white.opacity(0.7))
+                    }
+
+                    HStack(spacing: 44) {
+                        Button { player.skip(by: -15) } label: { Image(systemName: "gobackward.15").font(.system(size: 30)) }
+                            .accessibilityLabel("۱۵ ثانیه عقب")
+                        Button { player.toggle() } label: {
+                            Image(systemName: player.isPlaying ? "pause.fill" : "play.fill")
+                                .font(.system(size: 34))
+                                .foregroundStyle(Color.lapisDeep)
+                                .frame(width: 82, height: 82)
+                                .background(LinearGradient(colors: [.goldLight, .gold], startPoint: .top, endPoint: .bottom), in: Circle())
+                        }
+                        .accessibilityLabel(player.isPlaying ? "توقف" : "پخش")
+                        Button { player.skip(by: 15) } label: { Image(systemName: "goforward.15").font(.system(size: 30)) }
+                            .accessibilityLabel("۱۵ ثانیه جلو")
+                    }
+                    .foregroundStyle(Color.goldLight)
+
+                    HStack {
+                        speedMenu
+                        Spacer()
+                        sleepMenu
+                    }
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(Color.goldLight)
+
+                    if let next = player.nextEpisode {
+                        Text("قسمت بعد: \(next.title)")
+                            .font(.footnote)
+                            .foregroundStyle(.white.opacity(0.6))
+                    }
+                    Spacer(minLength: 10)
+                }
+                .padding(.horizontal, 28)
+            }
+        }
+        .environment(\.colorScheme, .dark)
+    }
+
+    private var speedMenu: some View {
+        Menu {
+            ForEach(Player.speeds, id: \.self) { s in
+                Button { player.setRate(s) } label: {
+                    if s == player.rate { Label(speedText(s), systemImage: "checkmark") } else { Text(speedText(s)) }
+                }
+            }
+        } label: {
+            Label(speedText(player.rate), systemImage: "gauge.with.dots.needle.50percent")
+                .padding(.horizontal, 14).padding(.vertical, 8)
+                .background(.white.opacity(0.08), in: Capsule())
+        }
+    }
+
+    private var sleepMenu: some View {
+        Menu {
+            Button("پایان همین قسمت") { player.sleepAtEndOfEpisode() }
+            ForEach([15, 30, 45, 60], id: \.self) { m in
+                Button("\(m.fa) دقیقه") { player.sleep(minutes: m) }
+            }
+            if player.sleepAt != nil || player.sleepAtEnd {
+                Button("خاموش", role: .destructive) { player.sleep(minutes: nil) }
+            }
+        } label: {
+            Group {
+                if let at = player.sleepAt {
+                    Label { Text(at, style: .timer) } icon: { Image(systemName: "moon.zzz.fill") }
+                } else if player.sleepAtEnd {
+                    Label("پایان قسمت", systemImage: "moon.zzz.fill")
+                } else {
+                    Label("زمان‌سنج خواب", systemImage: "moon.zzz")
+                }
+            }
+            .padding(.horizontal, 14).padding(.vertical, 8)
+            .background(.white.opacity(0.08), in: Capsule())
+        }
+    }
+
+    private func speedText(_ s: Float) -> String {
+        let f = NumberFormatter()
+        f.locale = Locale(identifier: "fa_IR")
+        f.maximumFractionDigits = 2
+        return "\(f.string(from: NSNumber(value: s)) ?? "\(s)")×"
+    }
+}

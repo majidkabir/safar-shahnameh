@@ -1,0 +1,71 @@
+import Foundation
+
+/// One cleaned clip of the teacher's analysis (made by the pipeline in tools/).
+struct Clip: Codable, Hashable {
+    let file: String
+    let duration: Double
+    /// A student's question, rewritten, that this clip answers. Shown above the player.
+    let question: String?
+}
+
+/// A short listening unit (5–10 min) made of consecutive clips about one story.
+struct Episode: Codable, Identifiable, Hashable {
+    let id: String
+    let title: String
+    let clips: [Clip]
+    var duration: Double { clips.reduce(0) { $0 + $1.duration } }
+}
+
+struct Story: Codable, Identifiable, Hashable {
+    let id: String
+    let era: String
+    let title: String
+    let symbol: String
+    let characters: [String]
+    let summary: String
+    var episodes: [Episode]
+    var duration: Double { episodes.reduce(0) { $0 + $1.duration } }
+}
+
+struct Era: Codable, Identifiable, Hashable {
+    let id: String
+    let title: String
+    let subtitle: String
+    let stories: [String]
+}
+
+struct Relation: Codable, Hashable {
+    let label: String
+    let id: String
+}
+
+/// A Shahnameh character ("Character" is taken by Swift).
+struct Hero: Codable, Identifiable, Hashable {
+    let id: String
+    let name: String
+    let epithet: String
+    let about: String
+    let relations: [Relation]
+}
+
+struct Verse: Codable, Identifiable, Hashable {
+    let id: String
+    let first: String
+    let second: String
+    let story: String?
+    var clip: Clip? = nil
+}
+
+struct CatalogData: Codable {
+    var version: Int
+    var audioBase: String?
+    var eras: [Era]
+    var stories: [Story]
+    var heroes: [Hero]
+    var verses: [Verse]
+}
+
+enum Route: Hashable {
+    case story(String)
+    case hero(String)
+}
