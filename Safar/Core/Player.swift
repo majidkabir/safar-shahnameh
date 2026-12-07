@@ -20,6 +20,8 @@ final class Player: ObservableObject {
     @Published var failure: String?
     /// Set when a story has just been finished: the next story to offer.
     @Published private(set) var upNext: Story?
+    /// The story just completed (for the seal moment).
+    @Published private(set) var finishedStory: Story?
 
     private let av = AVPlayer()
     private var timeObserver: Any?
@@ -80,6 +82,7 @@ final class Player: ObservableObject {
     func play(_ episode: Episode, of story: Story, from start: Double? = nil) {
         saveProgress(force: true)
         upNext = nil
+        finishedStory = nil
         self.story = story
         self.episode = episode
         var sum: Double = 0
@@ -222,6 +225,7 @@ final class Player: ObservableObject {
             av.replaceCurrentItem(with: nil)
             position = 0
             upNext = Catalog.shared.storyAfter(story.id)
+            if ProgressStore.shared.isDone(story) { finishedStory = story }
             updateNowPlaying()
         }
     }

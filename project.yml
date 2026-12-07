@@ -32,7 +32,6 @@ targets:
           - UIInterfaceOrientationLandscapeLeft
           - UIInterfaceOrientationLandscapeRight
         UIBackgroundModes: [audio]
-        UIAppFonts: [IranNastaliq.ttf]
         ITSAppUsesNonExemptEncryption: false
     settings:
       base:

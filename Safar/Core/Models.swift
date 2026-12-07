@@ -85,6 +85,9 @@ struct CatalogData: Codable {
     var classURL: String? = nil
     /// Public web address shown on share cards (web player).
     var siteURL: String? = nil
+    /// Credit as she has chosen it (full name, first name or pen name).
+    var narrator: String? = nil
+    var narratorTitle: String? = nil
 }
 
 enum Route: Hashable {

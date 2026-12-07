@@ -3,7 +3,7 @@
 Posts today's verse (same choice as the app) with her explanation clip to a Telegram channel.
 For listeners inside Iran, Telegram (used via VPN) is where they already are.
 
-  TELEGRAM_BOT_TOKEN=... python tools/post_verse.py --catalog ~/site/catalog.json --channel @channel --clips ~/site/clips
+  TELEGRAM_BOT_TOKEN=... python tools/post_verse.py --catalog ~/site/catalog.json --channel @channel --site-dir ~/site
 Cron (08:00 Tehran time, every day): 30 4 * * *  (UTC)
 """
 import argparse, datetime, json, os, urllib.request, uuid
@@ -35,7 +35,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--catalog", required=True)
     ap.add_argument("--channel", required=True)
-    ap.add_argument("--clips", required=True)
+    ap.add_argument("--site-dir", required=True, help="folder served as the site root (holds clips/ and episodes/)")
     a = ap.parse_args()
     cat = json.loads(Path(a.catalog).read_text(encoding="utf-8"))
     tehran = datetime.timezone(datetime.timedelta(hours=3, minutes=30))  # Iran has no DST since 2022
@@ -43,9 +43,9 @@ def main():
     text = f"بیت روز\n\n{v['first']}\n{v['second']}\n\nفردوسی · سفر شاهنامه"
     token = os.environ["TELEGRAM_BOT_TOKEN"]
     clip = v.get("clip")
-    if clip and (Path(a.clips) / clip["file"]).exists():
-        post(token, "sendAudio", {"chat_id": a.channel, "caption": text, "title": "بیت روز"},
-             "audio", Path(a.clips) / clip["file"])
+    audio = Path(a.site_dir) / clip["file"] if clip else None  # catalog paths are relative to the site root
+    if audio and audio.exists():
+        post(token, "sendAudio", {"chat_id": a.channel, "caption": text, "title": "بیت روز"}, "audio", audio)
     else:
         post(token, "sendMessage", {"chat_id": a.channel, "text": text})
 

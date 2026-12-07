@@ -7,6 +7,7 @@
 4. Teacher reviews on the review page (approve titles / flag clips).
 5. `python build_catalog.py --clips ~/shahname/out/clips.jsonl --catalog ../Safar/Resources/catalog.json --audio-base https://HOST/clips/ --out ~/site/catalog.json`
 6. Copy clips: `rsync -a ~/shahname/out/clips/ ~/site/clips/`. Caddy serves `~/site`.
+7. Verse of the day to Telegram (cron, 08:00 Tehran): `python tools/post_verse.py --catalog ~/site/catalog.json --channel @CHANNEL --site-dir ~/site`
 
 ## App release
 - Push to `main`: CI builds. Push `ui/*`: screenshots on the `screenshots` branch.

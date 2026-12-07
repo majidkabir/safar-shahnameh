@@ -26,11 +26,17 @@ struct WelcomeView: View {
                 Text("کزین برتر اندیشه برنگذرد")
                     .font(Fonts.nastaliq(32))
                     .opacity(step >= 3 ? 1 : 0)
-                Text("شاهنامه، داستان به داستان، با صدای یک آموزگار")
-                    .font(.body)
-                    .foregroundStyle(.white.opacity(0.8))
-                    .opacity(step >= 4 ? 1 : 0)
-                    .padding(.top, 10)
+                VStack(spacing: 6) {
+                    Text("شاهنامه، داستان به داستان")
+                        .font(.body)
+                        .foregroundStyle(.white.opacity(0.85))
+                    if !Narrator.name.isEmpty {
+                        Text("با صدای \(Narrator.name)").font(.headline).foregroundStyle(Color.goldLight)
+                        Text(Narrator.title).font(.footnote).foregroundStyle(.white.opacity(0.7))
+                    }
+                }
+                .opacity(step >= 4 ? 1 : 0)
+                .padding(.top, 10)
                 Spacer()
                 Button {
                     audio?.stop()

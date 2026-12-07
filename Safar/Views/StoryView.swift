@@ -20,6 +20,7 @@ struct StoryView: View {
                     if let verse = catalog.verses(of: story.id).first { VerseCard(verse: verse, compact: true) }
                     if !story.characters.isEmpty { characters }
                     episodes
+                    if !questions.isEmpty { questionIndex }
                 }
                 .padding(.horizontal, 18)
             }
@@ -41,11 +42,10 @@ struct StoryView: View {
                 .font(Fonts.nastaliq(34))
                 .foregroundStyle(Color.goldLight)
                 .multilineTextAlignment(.center)
-                .lineLimit(2)
-                .minimumScaleFactor(0.6)
+                .lineLimit(3)
             if let era { Text(era.title).font(.subheadline).foregroundStyle(.white.opacity(0.75)) }
             if !story.episodes.isEmpty {
-                Text("\(story.episodes.count.fa) قسمت · \(Format.minutes(story.duration))")
+                Text("\(story.episodes.count.fa) قسمت، \(Format.minutes(story.duration))")
                     .font(.footnote.weight(.medium))
                     .foregroundStyle(.white.opacity(0.75))
                 Button {
@@ -135,6 +135,43 @@ struct StoryView: View {
                 }
                 .card(padding: 6)
             }
+        }
+    }
+}
+
+extension StoryView {
+    /// Every rewritten student question in this story, with where her answer starts.
+    var questions: [(question: String, episode: Episode, start: Double)] {
+        story.episodes.flatMap { ep -> [(question: String, episode: Episode, start: Double)] in
+            var t = 0.0
+            return ep.clips.compactMap { clip in
+                defer { t += clip.duration }
+                return clip.question.map { ($0, ep, t) }
+            }
+        }
+    }
+
+    var questionIndex: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            SectionTitle("پرسش‌ها")
+            VStack(spacing: 0) {
+                ForEach(Array(questions.enumerated()), id: \.offset) { i, q in
+                    Button { player.play(q.episode, of: story, from: q.start) } label: {
+                        HStack(alignment: .top, spacing: 10) {
+                            Image(systemName: "questionmark.bubble.fill").foregroundStyle(Color.gold)
+                            Text(q.question).foregroundStyle(Color.ink).multilineTextAlignment(.leading)
+                            Spacer(minLength: 0)
+                            Image(systemName: "play.circle").foregroundStyle(Color.gold)
+                        }
+                        .padding(12)
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityHint("پاسخ استاد را پخش می‌کند")
+                    if i < questions.count - 1 { Divider() }
+                }
+            }
+            .card(padding: 4)
         }
     }
 }

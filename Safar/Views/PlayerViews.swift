@@ -59,6 +59,7 @@ struct NowPlayingView: View {
             LinearGradient(colors: [.lapis, .lapisDeep], startPoint: .top, endPoint: .bottom).ignoresSafeArea()
             ManuscriptBackground(tint: .goldLight, opacity: 0.10).ignoresSafeArea()
             if let episode = player.episode, let story = player.story {
+                ScrollView {
                 VStack(spacing: 22) {
                     Spacer(minLength: 10)
                     if let painting = Paintings.image(for: story) {
@@ -78,6 +79,13 @@ struct NowPlayingView: View {
                     VStack(spacing: 6) {
                         Text(story.title).font(Fonts.nastaliq(30)).foregroundStyle(Color.goldLight)
                         Text(episode.title).font(.title3.weight(.semibold)).foregroundStyle(.white)
+                        if !Narrator.name.isEmpty {
+                            Text("راوی: \(Narrator.name)").font(.footnote).foregroundStyle(.white.opacity(0.65))
+                        }
+                        if let en = episode.summaryEn {
+                            Text(en).font(.footnote).foregroundStyle(.white.opacity(0.65))
+                                .environment(\.layoutDirection, .leftToRight)
+                        }
                     }
                     .multilineTextAlignment(.center)
 
@@ -114,7 +122,9 @@ struct NowPlayingView: View {
                     }
 
                     HStack(spacing: 44) {
-                        Button { player.skip(by: -15) } label: { Image(systemName: "gobackward.15").font(.system(size: 30)) }
+                        Button { player.skip(by: -15) } label: {
+                            Image(systemName: "gobackward.15").font(.system(size: 30)).flipsForRightToLeftLayoutDirection(false)
+                        }
                             .accessibilityLabel("۱۵ ثانیه عقب")
                         Button { player.toggle() } label: {
                             Image(systemName: player.isPlaying ? "pause.fill" : "play.fill")
@@ -124,7 +134,9 @@ struct NowPlayingView: View {
                                 .background(LinearGradient(colors: [.goldLight, .gold], startPoint: .top, endPoint: .bottom), in: Circle())
                         }
                         .accessibilityLabel(player.isPlaying ? "توقف" : "پخش")
-                        Button { player.skip(by: 15) } label: { Image(systemName: "goforward.15").font(.system(size: 30)) }
+                        Button { player.skip(by: 15) } label: {
+                            Image(systemName: "goforward.15").font(.system(size: 30)).flipsForRightToLeftLayoutDirection(false)
+                        }
                             .accessibilityLabel("۱۵ ثانیه جلو")
                     }
                     .foregroundStyle(Color.goldLight)
@@ -137,6 +149,20 @@ struct NowPlayingView: View {
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(Color.goldLight)
 
+                    if let finished = player.finishedStory {
+                        VStack(spacing: 8) {
+                            ZStack {
+                                Shamse().fill(Color.vermilion)
+                                Shamse().stroke(Color.goldLight, lineWidth: 2).padding(6)
+                                Image(systemName: "checkmark").font(.title2.weight(.bold)).foregroundStyle(Color.goldLight)
+                            }
+                            .frame(width: 84, height: 84)
+                            Text("مُهر «\(finished.title)»").font(.headline).foregroundStyle(Color.goldLight)
+                            Text("این داستان را به پایان بردی.").font(.footnote).foregroundStyle(.white.opacity(0.7))
+                        }
+                        .sensoryFeedback(.success, trigger: finished.id)
+                        .accessibilityElement(children: .combine)
+                    }
                     if let up = player.upNext {
                         Button { player.play(up) } label: {
                             Label("داستان بعد: \(up.title)", systemImage: "arrow.left.circle.fill")
@@ -150,6 +176,8 @@ struct NowPlayingView: View {
                     Spacer(minLength: 10)
                 }
                 .padding(.horizontal, 28)
+                .padding(.top, 24)
+                }
             }
         }
         .environment(\.colorScheme, .dark)

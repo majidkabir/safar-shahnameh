@@ -39,6 +39,7 @@ enum Demo {
                     clips: [Clip(file: "demo.m4a", duration: 310, question: nil)]),
         ]
         data.classURL = "https://example.org/class"
+        data.siteURL = "https://safar-shahnameh.example"
         return data
     }
 

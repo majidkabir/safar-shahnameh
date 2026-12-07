@@ -34,6 +34,11 @@ struct VerseCard: View {
                     .font(Fonts.nastaliq(20))
                     .foregroundStyle(Color.goldLight.opacity(0.85))
                     .padding(.top, 6)
+                if !Narrator.name.isEmpty {
+                    Text("با صدای \(Narrator.name)")
+                        .font(.caption)
+                        .foregroundStyle(Color.goldLight.opacity(0.8))
+                }
                 if let site = Catalog.shared.siteURL {
                     Text(site.host() ?? site.absoluteString)
                         .font(.caption.weight(.semibold))
@@ -44,7 +49,6 @@ struct VerseCard: View {
         }
         .foregroundStyle(.white)
         .multilineTextAlignment(.center)
-        .minimumScaleFactor(0.6)
         .padding(.horizontal, 24)
         .padding(.vertical, compact ? 26 : 42)
         .frame(maxWidth: .infinity)

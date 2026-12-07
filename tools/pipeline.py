@@ -515,7 +515,7 @@ def main():
         except Exception as ex:
             log(f"  FAILED: {ex}")
             if not a.keep_work:  # a failed file must not leave student data behind either
-                for name in ("words.json", "turns.json", "utterances.json", "labels.json"):
+                for name in ("audio16k.wav", "words.json", "turns.json", "utterances.json", "labels.json"):
                     (work / name).unlink(missing_ok=True)
 
     if all_clips:

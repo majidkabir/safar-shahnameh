@@ -15,9 +15,13 @@
 - **How students are removed:** the teacher is identified by matching her voice to a 2-minute reference clip
   (not by talk time); every other speaker is cut. Files without a confident voice match, and **every clip that
   answers a student question**, are listed for a human check (`review/` output) before publishing.
-- **Minimisation:** speaker embeddings, student audio segments and student transcript lines are deleted when
-  a file finishes processing, **and also when processing of a file fails**. Only the wording of a student question is sent to Claude (Anthropic, as
-  processor under its commercial terms) to rewrite it neutrally; names are removed.
+- **What goes to Claude (Anthropic, as processor under its commercial API terms, which exclude training on
+  API data):** (a) the teacher's own transcript lines, in batches, for labelling; these can contain a student's
+  name when she addresses someone, and such lines are labelled "personal" and never published; (b) one at a
+  time, the wording of a student line that precedes her analysis, to rewrite it as an anonymous question.
+  Student lines are never sent in bulk.
+- **Minimisation:** the 16 kHz working audio, speaker embeddings, transcripts and labels are deleted when a file
+  finishes processing, **and also when processing fails** (`pipeline.py`, unless `--keep-work` is set for debugging).
 - **Retention of raw recordings:** working copies on the server are **deleted 30 days after the teacher has
   approved that file's clips**. The originals stay where they already are, in the teacher's own Telegram
   channel, under her control. No other archive is kept.

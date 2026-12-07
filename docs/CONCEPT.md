@@ -1,11 +1,11 @@
-# سفر شاهنامه — Product concept (v6)
+# سفر شاهنامه — Product concept (v7)
 
 Status legend: **[built]** exists in the repo today (the app compiles in CI) · **[next]** scheduled in §12 · **[later]** after launch.
 
 ## 1. The idea
 A calm, beautiful companion that walks you through the Shahnameh **story by story, in one teacher's
 voice**: her class analyses, cleaned and re-cut into short episodes, on an illuminated journey map of
-**real 16th-century Shahnameh paintings**, with a weekday verse ritual.
+**real 16th-century Shahnameh paintings**, with a daily verse ritual.
 
 **Goals, in order:** (1) reach: her teaching heard by many more people; (2) new students for her live
 classes; (3) cover costs. **The app is entirely free**, with optional tips (§7).
@@ -36,13 +36,16 @@ hall), short structured episodes, real student questions answered, and the same 
 | **Primary:** her class & Telegram audience | "When I can't attend, I want her teaching organised so I can follow it story by story." | Your class, organised and continued |
 | Persian-literate diaspora adults | "When I commute or cook, I want ten calm minutes that reconnect me with the stories I grew up with." | The great stories, her way, ten minutes a day |
 
-**Validated by behaviour, not opinions:** the Yalda preview is a test with **go/no-go numbers**: ≥ 20 testers;
+**Validated by behaviour, not opinions:** the Yalda preview is a test with **go/no-go numbers**: ≥ 20 testers,
+at least 10 of them **outside the family**, from her Telegram channel;
 ≥ 50 % finish 3 episodes within a week; median "would you listen tomorrow?" ≥ 4/5. If it misses, phase 2 changes
 before any public launch. Plus a 5-person A/B listen: one of her episodes vs. a famous scholar's lecture on the same
-scene ("which would you continue?"), which shows whether her voice is the product.
+scene ("which would you continue?") with **≥ 15 people**, blind, which shows whether her voice is the product.
+**Backup Yalda story:** Zal & Rudabeh (also a night-and-love story, painting verified), used if the Bijan
+classes contain student questions before the notice window closes.
 
 **Listeners inside Iran** get, from the public launch: a **free web player**, the **podcast feed**, and
-**the verse of the day with her audio posted to Telegram every weekday** by `tools/post_verse.py` [built],
+**the verse of the day with her audio posted to Telegram every morning** by `tools/post_verse.py` [built],
 which is where they already are. Second-generation listeners get an **English one-line summary per
 episode** [built in app; written by Claude, sample-checked by her] from launch. Full English and native
 Android are [later].
@@ -56,12 +59,17 @@ line by line → «آغاز سفر» → the map. The morning-verse question com
 episode** [built]. The tombak sting comes with episode assembly [next].
 
 ### 4.2 Journey map [built]
-- Gilded road through three books; each stop shows **a real painting** in its medallion. Five stories already
+- Gilded road through **three parts (eras)**; each stop shows **a real painting** in its medallion. Five stories already
   have verified public-domain folios from the *Shahnameh of Shah Tahmasp* at The Met, including
   **Bijan & Manijeh for the Yalda preview** (`docs/IMAGES.md`, checked via The Met API, re-checked on every build).
   More come from The Met, Cleveland, Smithsonian NMAA and LACMA open access [next]. A stop without a
   painting shows an ornamented medallion, never a blank.
 - Progress rings, "you are here" (static under Reduce Motion [built]); seals with a haptic [next].
+
+**Narrator credit** [built]: «با صدای دکتر فاطمه غفوری»; «استاد زبان و ادبیات فارسی» on the welcome screen,
+journey header, player and share card (the final public form of her name is hers to confirm, §9).
+A professor of Persian literature teaching in her own voice is also the answer to "why her and not a famous
+lecture online".
 
 ### 4.3 Episodes [built]
 5–10 min, **broken at topic changes**, not at a fixed length, and each opening on a whole thought: clips that
@@ -76,7 +84,7 @@ speech); cuts fall inside pauses with **15 ms fades** (no clicks); **two-pass** 
 Files without a confident voice match go to review [built]. Episode assembly [next]: a 1.5 s tombak sting
 (CC0 or recorded by a musician friend) and a soft end tone.
 
-### 4.5 بیت روز, the morning ritual
+### 4.5 بیت روز, the **daily** morning ritual
 08:00 notification [built] with 9 carefully checked couplets bundled today; the **same verse** is posted to her
 Telegram channel by `post_verse.py` [built, same selection rule as the app]. **Growth of the verse pool:** the
 pipeline marks clips where she reads verses (`has_verse`) [built]; turning those into verse-of-day entries with
@@ -97,8 +105,10 @@ Gilded share image [built]; a daily 60 s short from the same image plus audio [n
 - **New seasons** from her future classes (her mic only, students in chat), same pipeline.
 
 ## 5. Art direction (`docs/ART.md`)
-Lapis/gold/vermilion/turquoise on parchment; **IranNastaliq** (Iranian letterforms, OFL 1.1, bundled) [built]
-only for titles and verses, with a **Naskh switch**
+Lapis/gold/vermilion/turquoise on parchment; Nastaliq (Noto Nastaliq, OFL, part of iOS) [built] only for titles and
+verses, **never shrunk below 20 pt** [built]. An Iranian-style Nastaliq (e.g. IranNastaliq) is used **only after
+written permission** from its rights holder (scict.ir / the designer), because its own font file says "All Rights
+Reserved" [next: request], with a **Naskh switch**
 [built]; body SF Arabic ≥ 17 pt; real paintings never recoloured; ≤ 400 ms ease-out, one motion at a
 time; Reduce Motion honoured [built]; gold only for lines and accents; non-political imagery only.
 
@@ -134,8 +144,10 @@ ships on the pipeline's word. **Veto = takedown on request within 24 h**, not pr
 
 ## 8. Growth
 1. Her Telegram channel and «شب شاهنامه» evenings.
-2. **Podcast feed** (`build_catalog.py --rss` [built]: episodes 1–2 of every story plus asides) and **YouTube**
-   (one weekday 60 s verse short; a monthly full episode).
+2. **Podcast feed** (`build_catalog.py --rss` [built]: episodes 1–2 of every story plus asides), **Instagram**
+   (the main Persian social network inside and outside Iran: 30–60 s reels of her voice over a painting detail,
+   3 a week) and **YouTube** (the same reels as Shorts; a monthly full episode) [next].
+   **Clip sharing:** any 30 s of an episode can be shared from the player as audio + painting with a deep link [next].
 3. **Neutral cultural partners only** (`docs/PARTNERS.md`: 10 schools/programs/associations, 6 podcasters,
    each with a target): heritage schools, university Persian programs, literature podcasters. **No political
    or state-affiliated media**, consistent with her safety (§9).
@@ -180,7 +192,7 @@ Telegram export → Drive → Hetzner (CPU)
                           (analysis / aside / classroom / personal, links, questions) → mastered clips + review lists
   build_catalog.py [built] episodes, asides, links → catalog.json; --title (Claude titles + English line);
                           --episode-audio + --rss (podcast)
-  post_verse.py [built]   weekday verse + audio to Telegram
+  post_verse.py [built]   daily verse + audio to Telegram
   review page [next]      approve titles/links, sample checks, takedown
 Caddy static files on Hetzner (+ CDN only if needed). Never ArvanCloud (OFAC-sanctioned).
 iOS [built]: bundled catalog, AVPlayer clip queue, verse notifications, share image, links, asides, welcome,
@@ -197,11 +209,11 @@ if the server is throttled, audio moves to the CDN or podcast host.
 ## 12. Roadmap (6 h/week from Majid; Christmas at 3 h/week; code is written mostly by the AI assistant)
 | Phase | Dates | Work | Hours |
 |---|---|---|---|
-| 0 | 8–14 Dec | Agreement (by 12 Dec), name, student notice (10 Dec), reference clip, Gate 0 (machine time + 1 h), Telegram numbers | 6 |
+| 0 | 8–14 Dec | Agreement (by 12 Dec), name, student notice (10 Dec), reference clip; **8 Dec: time Whisper on one file** (if > 1.5× real time on CPU, rent one GPU on RunPod for the night of Gate 0); **calibrate the voice-match threshold on 30 hand-labelled minutes: student leak must be 0**; Gate 0; Telegram numbers | 6 |
 | 1 — Yalda preview (private) | 15–18 Dec (Yalda night is 21 Dec) | Bijan & Manijeh, 3 episodes from classes without student questions; TestFlight for family/inner circle | 6 |
 | Buffer | 22 Dec–4 Jan | Christmas; fixes | 6 |
 | 2 — Public soft launch | 5–24 Jan | Web player (day 1), cleared stories, downloads, podcast, Telegram bot live, Iran test. Review = TSV + an HTML page of audio links. Transcripts of openings, opt-in ping and seals move to phase 3 | 18 |
-| 3 — App Store + Nowruz | 25 Jan–27 Feb (submit) → 20 Mar | More paintings, seals, tips, simple mode, sting, shorts script, partners, store page | 30 |
+| 3 — App Store + Nowruz | 25 Jan–27 Feb (submit) → 20 Mar | Paintings on **all 21 stops** (no SF Symbols left), tips, simple mode, sting, reels/Shorts script, clip sharing, store page. **Partner outreach starts 10 Jan** (schools plan Nowruz events early) | 30 |
 | Kill gate | 15 May (Ferdowsi Day, ~8 weeks after release) | < 300 weekly listeners → keep only podcast + Telegram + web | — |
 
 ## 13. Risks
@@ -216,7 +228,9 @@ if the server is throttled, audio moves to the CDN or podcast host.
 | Student rights | Notice + window + removal + deletion; preview excludes question classes |
 | Sanctions / payments | Free; tips only via Apple outside Iran; no Iranian providers; no sanctioned CDN |
 | Filtering in Iran | Telegram + podcast + web; Gate 1 test; small files |
-| App Store review | Consumable tips only; no external payment links; submit 3 weeks early |
+| App Store review | Consumable tips only; external link only where the storefront allows; submit 3 weeks early |
+| Font licensing | System Noto Nastaliq until written permission for an Iranian Nastaliq exists |
+| Instagram reach / account limits | Reels also posted to YouTube Shorts and Telegram; nothing depends on one network |
 | Background music/noise | Flagged in Gate 0; worst clips dropped |
 
 ## 14. Success metrics (all measurable as designed)

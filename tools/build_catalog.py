@@ -154,7 +154,8 @@ def main():
     ap.add_argument("--catalog", required=True)
     ap.add_argument("--audio-base", required=True)
     ap.add_argument("--out", required=True)
-    ap.add_argument("--minutes", type=float, default=8)
+    ap.add_argument("--minutes", type=float, default=12, help="hard maximum episode length")
+    ap.add_argument("--min-minutes", type=float, default=5, help="after this, end the episode at the next new topic")
     ap.add_argument("--title", action="store_true")
     ap.add_argument("--clips-dir", default=None, help="folder with the clip files (for --episode-audio)")
     ap.add_argument("--episode-audio", default=None)
@@ -180,7 +181,7 @@ def main():
         per_story.setdefault(sid, []).append(c)
 
     limit = a.minutes * 60
-    soft = limit / 2  # after half the target, break at the next new topic
+    soft = a.min_minutes * 60  # episodes end at a topic change between 5 and 12 minutes
     texts = {}
     for story in cat["stories"]:
         groups, cur, total = [], [], 0.0

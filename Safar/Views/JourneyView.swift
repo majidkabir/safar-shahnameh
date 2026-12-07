@@ -35,9 +35,12 @@ struct JourneyView: View {
                 .font(Fonts.nastaliq(40))
                 .foregroundStyle(Color.ink)
                 .padding(.top, 8)
-            Text("هزار سال داستان، با صدای یک راوی")
-                .font(.subheadline)
+            Text(Narrator.name.isEmpty ? "هزار سال داستان، با صدای یک راوی" : "با صدای \(Narrator.name)")
+                .font(.subheadline.weight(.semibold))
                 .foregroundStyle(Color.inkSoft)
+            if !Narrator.title.isEmpty {
+                Text(Narrator.title).font(.caption).foregroundStyle(Color.inkSoft)
+            }
             HStack(spacing: 16) {
                 Stat(value: "\(done.fa) از \(stories.count.fa)", label: "داستان")
                 Divider().frame(height: 28)
@@ -116,8 +119,7 @@ private struct EraBanner: View {
                 .foregroundStyle(Color.goldLight.opacity(0.85))
             Text(era.title)
                 .font(Fonts.nastaliq(30))
-                .lineLimit(1)
-                .minimumScaleFactor(0.6)
+                .multilineTextAlignment(.center)
                 .foregroundStyle(Color.goldLight)
             Text(era.subtitle)
                 .font(.footnote)
@@ -190,9 +192,10 @@ private struct StoryNode: View {
         ZStack {
             if isCurrent {
                 Circle()
-                    .stroke(Color.vermilion.opacity(pulse ? 0 : 0.6), lineWidth: 3)
-                    .frame(width: size + (pulse ? 34 : 10), height: size + (pulse ? 34 : 10))
-                    .animation(.easeOut(duration: 1.6).repeatForever(autoreverses: false), value: pulse)
+                    .stroke(Color.vermilion.opacity(0.7), lineWidth: 3)
+                    .frame(width: size + 24, height: size + 24)
+                    .opacity(pulse ? 1 : 0)
+                    .animation(reduceMotion ? nil : .easeOut(duration: 0.4), value: pulse)
             }
             Circle().stroke(Color.line, lineWidth: 5).frame(width: size + 12, height: size + 12)
             Circle()
@@ -214,7 +217,7 @@ private struct StoryNode: View {
                 .fixedSize()
                 .offset(y: size + 20)
         }
-        .onAppear { if isCurrent && !reduceMotion { pulse = true } }
+        .onAppear { if isCurrent { pulse = true } }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("\(story.title)، \(Int(fraction * 100).fa) درصد شنیده شده")
     }

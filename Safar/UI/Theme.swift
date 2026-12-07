@@ -25,16 +25,23 @@ extension Color {
 }
 
 enum Fonts {
-    /// IranNastaliq (OFL 1.1, Iranian letterforms, bundled in Resources/Fonts).
+    /// Noto Nastaliq (OFL, ships with iOS). An Iranian-style Nastaliq needs a licence first (docs/ART.md).
     /// Never below 20 pt: Nastaliq gets hard to read when small (docs/ART.md).
     static func nastaliq(_ size: CGFloat, relativeTo style: Font.TextStyle = .title) -> Font {
-        .custom("IranNastaliq-Web", size: max(size, 20), relativeTo: style)
+        .custom("NotoNastaliqUrdu", size: max(size, 20), relativeTo: style)
     }
 
     /// The readable alternative for verses; follows Dynamic Type.
     static func naskhVerse(compact: Bool) -> Font {
         .system(compact ? .title3 : .title2, design: .serif).weight(.semibold)
     }
+}
+
+/// Who is speaking: shown on the welcome screen, journey header, player and share cards.
+@MainActor
+enum Narrator {
+    static var name: String { Catalog.shared.data.narrator ?? "" }
+    static var title: String { Catalog.shared.data.narratorTitle ?? "" }
 }
 
 extension Int {
