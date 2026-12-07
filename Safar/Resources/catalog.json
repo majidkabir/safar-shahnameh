@@ -71,7 +71,12 @@
    "symbol": "scroll.fill",
    "characters": [],
    "summary": "تهمورث دیوان را به بند می‌کشد و آنان برای رهایی، نوشتن را به او می‌آموزند.",
-   "episodes": []
+   "episodes": [],
+   "painting": {
+    "file": "tahmuras",
+    "credit": "Tahmuras Defeats the Divs, Shahnama of Shah Tahmasp, ca. 1525. The Met, public domain",
+    "url": "https://www.metmuseum.org/art/collection/search/452112"
+   }
   },
   {
    "id": "jamshid",
@@ -93,7 +98,12 @@
     "fereydun"
    ],
    "summary": "ابلیس ضحاک را می‌فریبد و از بوسه‌اش دو مار بر دوش او می‌روید که خوراکشان مغز جوانان است. کاوهٔ آهنگر چرم آهنگری را درفش می‌کند و مردم را به شورش فرامی‌خواند.",
-   "episodes": []
+   "episodes": [],
+   "painting": {
+    "file": "zahhak",
+    "credit": "Zahhak is Told His Fate, Shahnama of Shah Tahmasp, ca. 1524. The Met, public domain",
+    "url": "https://www.metmuseum.org/art/collection/search/452113"
+   }
   },
   {
    "id": "fereydun",
@@ -131,7 +141,12 @@
     "rostam"
    ],
    "summary": "زال و رودابه، دختر مهراب کابلی، به هم دل می‌بندند و با همهٔ مخالفت‌ها به هم می‌رسند. زادن رستم با یاری پر سیمرغ ممکن می‌شود.",
-   "episodes": []
+   "episodes": [],
+   "painting": {
+    "file": "zal-rudabeh",
+    "credit": "Manuchihr Welcomes Sam, Shahnama of Shah Tahmasp, ca. 1525. The Met, public domain",
+    "url": "https://www.metmuseum.org/art/collection/search/452118"
+   }
   },
   {
    "id": "haft-khan",
@@ -201,7 +216,12 @@
     "afrasiab"
    ],
    "summary": "بیژن دل به منیژه، دختر افراسیاب، می‌بندد و به فرمان افراسیاب در چاهی زندانی می‌شود. رستم در جامهٔ بازرگانان به توران می‌رود و او را از چاه بیرون می‌آورد.",
-   "episodes": []
+   "episodes": [],
+   "painting": {
+    "file": "bijan-manijeh",
+    "credit": "Bizhan Receives an Invitation through Manizha's Nurse, Shahnama of Shah Tahmasp. The Met, public domain",
+    "url": "https://www.metmuseum.org/art/collection/search/452151"
+   }
   },
   {
    "id": "rostam-esfandiar",
@@ -256,7 +276,12 @@
    "symbol": "pawprint.fill",
    "characters": [],
    "summary": "بهرام گور، شاه شکارچی و بزم‌دوست، تاج را از میان دو شیر برمی‌دارد و پادشاهی را به دست می‌آورد.",
-   "episodes": []
+   "episodes": [],
+   "painting": {
+    "file": "bahram-gur",
+    "credit": "Bahram Gur Pins the Coupling Onagers, Shahnama of Shah Tahmasp, ca. 1530–35. The Met, public domain",
+    "url": "https://www.metmuseum.org/art/collection/search/452171"
+   }
   },
   {
    "id": "anushirvan",

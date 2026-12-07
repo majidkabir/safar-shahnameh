@@ -32,8 +32,11 @@ struct StoryView: View {
 
     private var hero: some View {
         let era = catalog.era(story.era)
+        let painting = Paintings.image(for: story)
         return VStack(spacing: 10) {
-            Medallion(symbol: story.symbol, size: 92, done: progress.isDone(story))
+            if painting == nil {
+                Medallion(symbol: story.symbol, size: 92, done: progress.isDone(story))
+            }
             Text(story.title)
                 .font(Fonts.nastaliq(34))
                 .foregroundStyle(Color.goldLight)
@@ -53,15 +56,40 @@ struct StoryView: View {
                 .padding(.top, 6)
             }
         }
-        .padding(.top, 70)
+        .padding(.top, painting == nil ? 70 : 250)
         .padding(.bottom, 28)
         .frame(maxWidth: .infinity)
         .background {
-            ZStack {
+            ZStack(alignment: .top) {
                 LinearGradient(colors: [.lapis, .lapisDeep], startPoint: .top, endPoint: .bottom)
                 ManuscriptBackground(tint: .goldLight, opacity: 0.12)
+                if let painting {
+                    Image(uiImage: painting)
+                        .resizable()
+                        .scaledToFill()
+                        .frame(height: 380)
+                        .clipped()
+                        .overlay {
+                            LinearGradient(colors: [.clear, .clear, Color.lapisDeep.opacity(0.85), .lapisDeep],
+                                           startPoint: .top, endPoint: .bottom)
+                        }
+                        .accessibilityHidden(true)
+                }
             }
             .ignoresSafeArea(edges: .top)
+        }
+        .overlay(alignment: .bottom) {
+            if let credit = story.painting, painting != nil, let url = URL(string: credit.url) {
+                Link(destination: url) {
+                    Text(credit.credit)
+                        .font(.caption2)
+                        .foregroundStyle(.white.opacity(0.55))
+                        .lineLimit(1)
+                        .environment(\.layoutDirection, .leftToRight)
+                }
+                .padding(.horizontal, 18)
+                .padding(.bottom, 6)
+            }
         }
     }
 

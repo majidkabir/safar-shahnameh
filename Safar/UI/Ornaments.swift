@@ -87,6 +87,7 @@ struct OrnamentDivider: View {
 struct Medallion: View {
     var symbol: String? = nil
     var letter: String? = nil
+    var image: UIImage? = nil
     var size: CGFloat = 76
     var done = false
 
@@ -98,7 +99,14 @@ struct Medallion: View {
             Shamse()
                 .stroke(done ? Color.lapisDeep.opacity(0.35) : Color.gold.opacity(0.55), lineWidth: 1.2)
                 .padding(size * 0.12)
-            if let symbol {
+            if let image {
+                Image(uiImage: image)
+                    .resizable()
+                    .scaledToFill()
+                    .frame(width: size - 6, height: size - 6)
+                    .clipShape(Circle())
+                    .opacity(done ? 1 : 0.92)
+            } else if let symbol {
                 Image(systemName: symbol)
                     .font(.system(size: size * 0.30, weight: .semibold))
                     .foregroundStyle(done ? Color.lapisDeep : Color.goldLight)

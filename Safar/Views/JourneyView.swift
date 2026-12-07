@@ -198,7 +198,7 @@ private struct StoryNode: View {
                 .stroke(done ? Color.gold : Color.vermilion, style: StrokeStyle(lineWidth: 5, lineCap: .round))
                 .rotationEffect(.degrees(-90))
                 .frame(width: size + 12, height: size + 12)
-            Medallion(symbol: story.symbol, size: size, done: done)
+            Medallion(symbol: story.symbol, image: Paintings.image(for: story), size: size, done: done)
         }
         .frame(width: size + 12, height: size + 12)
         .overlay(alignment: .top) {

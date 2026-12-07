@@ -20,6 +20,13 @@ struct Episode: Codable, Identifiable, Hashable {
     var duration: Double { clips.reduce(0) { $0 + $1.duration } }
 }
 
+/// A public-domain manuscript painting for a story (see docs/IMAGES.md).
+struct Painting: Codable, Hashable {
+    let file: String
+    let credit: String
+    let url: String
+}
+
 struct Story: Codable, Identifiable, Hashable {
     let id: String
     let era: String
@@ -28,6 +35,7 @@ struct Story: Codable, Identifiable, Hashable {
     let characters: [String]
     let summary: String
     var episodes: [Episode]
+    var painting: Painting? = nil
     var duration: Double { episodes.reduce(0) { $0 + $1.duration } }
 }
 

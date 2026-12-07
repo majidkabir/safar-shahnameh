@@ -6,3 +6,4 @@ build/
 *.ipa
 Safar/Info.plist
 __pycache__/
+Safar/Resources/Paintings/
