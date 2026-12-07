@@ -4,7 +4,7 @@ Posts today's verse (same choice as the app) with her explanation clip to a Tele
 For listeners inside Iran, Telegram (used via VPN) is where they already are.
 
   TELEGRAM_BOT_TOKEN=... python tools/post_verse.py --catalog ~/site/catalog.json --channel @channel --clips ~/site/clips
-Cron (08:00 Tehran time, weekdays): 30 4 * * 1-5  (UTC)
+Cron (08:00 Tehran time, every day): 30 4 * * *  (UTC)
 """
 import argparse, datetime, json, os, urllib.request, uuid
 from pathlib import Path
