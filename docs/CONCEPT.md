@@ -1,4 +1,4 @@
-# سفر شاهنامه — Product concept (v4)
+# سفر شاهنامه — Product concept (v5)
 
 Status legend: **[built]** exists in the repo today (the app compiles in CI) · **[next]** scheduled in §12 · **[later]** after launch.
 
@@ -36,7 +36,7 @@ hall), short structured episodes, real student questions answered, and the same 
 | Her class & Telegram audience | "When I can't attend, I want her teaching organised so I can follow it story by story." | Your class, organised and continued |
 | Persian-literate diaspora adults | "When I commute or cook, I want ten calm minutes that reconnect me with the stories I grew up with." | The great stories, her way, ten minutes a day |
 
-**Validated before 21 Dec:** 5 short interviews with class members (she runs them) and 5 with diaspora
+**Validated by 14 Dec (end of phase 0):** 5 short interviews with class members (she runs them) and 5 with diaspora
 parents (Majid runs them), with three questions: when would you listen, what would make you come back,
 what would you share.
 
@@ -50,8 +50,9 @@ The promise is "**N stories, her way**". N is the number of stories Gate 0 shows
 
 ## 4. The experience
 ### 4.1 First 60 seconds (no sign-up)
-Tombak sting → her 20 s welcome → «به نام خداوند جان و خرد» line by line as she reads it → the map unrolls
-to the first stop → «آغاز سفر». The notification question comes only after the first finished episode.
+**[built]** Her 20 s welcome (plays `welcome.m4a` once she records it) → «به نام خداوند جان و خرد» appears
+line by line → «آغاز سفر» → the map. The morning-verse question comes **only after the first finished
+episode** [built]. The tombak sting comes with episode assembly [next].
 
 ### 4.2 Journey map [built]
 - Gilded road through three books; each stop shows **a real painting** in its medallion. Five stories already
@@ -62,26 +63,29 @@ to the first stop → «آغاز سفر». The notification question comes only 
 - Progress rings, "you are here" (static under Reduce Motion [built]); seals with a haptic [next].
 
 ### 4.3 Episodes [built]
-5–10 min, verse at the start, rewritten student questions as cards, «پیوندها» chips, English line,
-speed, sleep timer, lock screen; when a story ends, **the next story is offered** with one tap [built].
-Downloads and transcripts are [next].
+5–10 min; rewritten student questions as cards, «پیوندها» chips, English line, speed, sleep timer, lock
+screen; when a story ends, **the next story is offered** with one tap [built]. Opening each episode on the
+verse it discusses, downloads and transcripts are [next].
 
 ### 4.4 Sound: making class audio feel like a product
-Pipeline [built]: denoise, filler and long-pause removal, loudness normalisation to −16 LUFS.
-Episode assembly [next]: a 1.5 s tombak sting (CC0, or recorded by a musician friend) at the start, and a
-soft end tone. Files without a confident voice match, or with music/noise, go to review.
+Pipeline [built]: denoise; fillers removed; **long pauses shortened to ~0.5 s, never deleted** (no breathless
+speech); cuts fall inside pauses; **two-pass** loudness normalisation to −16 LUFS; 40 kbps mono AAC.
+Files without a confident voice match go to review [built]. Episode assembly [next]: a 1.5 s tombak sting
+(CC0 or recorded by a musician friend) and a soft end tone.
 
-### 4.5 بیت روز, a weekday ritual [built]
-08:00 notification; the same verse goes to her Telegram channel. Weekend: «شاه‌بیت هفته». Supply: 260/year
-from her verse clips (Gate 0 counts them), plus "verse + 20 s excerpt" cut automatically, which is enough
-for 2+ years. Gilded share image [built]; a 60 s YouTube/Instagram short per weekday from the same image
-plus audio, made by an ffmpeg script [next].
+### 4.5 بیت روز, the morning ritual
+08:00 notification [built] with 9 carefully checked couplets bundled today; the **same verse** is posted to her
+Telegram channel by `post_verse.py` [built, same selection rule as the app]. **Growth of the verse pool:** the
+pipeline marks clips where she reads verses (`has_verse`) [built]; turning those into verse-of-day entries with
+her audio is [next]. Gate 0 counts them; 1 verse/day needs 365, filled from her readings plus 20 s excerpts.
+Gilded share image [built]; a daily 60 s short from the same image plus audio [next].
 
 ### 4.6 Characters [built]
 20 characters, relations, appearances; the tappable family tree is [later].
 
 ### 4.7 Why people stay
-- **Story finished → next story trailer** [built]; seals [next].
+- **Story finished → next story offered** [built]; a calm **"days this week" (0–7)** instead of a
+  break-the-chain streak [built]; seals [next].
 - **Thematic journeys** («زنان شاهنامه», «پدران و پسران», «سرنوشت و اختیار») re-cut from existing clips [later].
 - **«شب شاهنامه»:** a monthly live listening evening with her in the Telegram voice chat: one story,
   then questions [next]. This is also her class funnel.
@@ -95,9 +99,10 @@ Lapis/gold/vermilion/turquoise on parchment; Nastaliq only for titles and verses
 time; Reduce Motion honoured [built]; gold only for lines and accents; non-political imagery only.
 
 ## 6. Content: measured (Gate 0, by 14 Dec)
-The pipeline [built] runs on 10 h with her **2-minute reference clip** and produces a coverage matrix
-(story × clean minutes × verse clips × asides × links × questions), clean minutes per raw hour, and files
-flagged for review.
+The pipeline [built] runs on 10 h with her **2-minute reference clip** and writes `review/coverage.tsv`
+(story × clips × minutes × verse clips × question clips × clips with links), `review/yield.txt`
+(raw h → clean h), `question_clips.tsv` and `files_without_voice_match.txt` [all built]. Stories are assigned
+by Claude from the fixed list of story ids; unmatched clips go to `unmatched_clips.tsv`, never silently dropped [built].
 - **Planning assumption:** 35–55 % usable → 35–55 h; 100–200 verse clips.
 - **Contingency if the full archive projects to < 25 h:** the map shows only stories with ≥ 20 min
   ("selected stories"), others as «به‌زودی»; thematic journeys become the main second loop.
@@ -116,7 +121,10 @@ ships on the pipeline's word. **Veto = takedown on request within 24 h**, not pr
   targets are set from that rate, not guessed.
 - **Costs ≈ $0–10/month:** existing Hetzner server (traffic allowance far above the ~200 GB/year expected at
   32 kbps); CDN only if the Iran test needs it (Bunny ≈ $10/TB EU/NA, more for the Middle East).
-- **Tip split:** in the agreement; proposed 100 % to her after costs.
+- **Tip split and routing:** in the agreement: Apple pays Majid (developer account); he transfers to her
+  quarterly, and each declares their own income where they live. Proposed 100 % to her after costs.
+- **Outside the App Store** (web, Telegram, podcast): a «حمایت» link to her own support page; no Iranian
+  payment providers.
 
 ## 8. Growth
 1. Her Telegram channel and «شب شاهنامه» evenings.
@@ -130,23 +138,28 @@ ships on the pipeline's word. **Veto = takedown on request within 24 h**, not pr
    Persian epic, Persian poetry, Rostam, audiobook.
 
 ## 9. Trust, ethics, safety (gates)
-1. **Signed agreement with her** before the Yalda preview: scope (app, podcast, web, Telegram); cloned voice
+1. **Signed agreement with her** before the Yalda preview (18 Dec): scope (app, podcast, web, Telegram); cloned voice
    **not used and no voice dataset made** unless a later amendment allows it (the pipeline only makes one with
    `--tts-dataset`); takedown within 24 h; credit; tip split; exit terms.
 2. **Name decided** (full name, first name or pen name) before anything leaves the family.
 3. **Former students:** notice on **10 Dec** in the class Telegram and every other class channel; window to
    **9 Jan**. Until then, the Yalda preview uses **only classes without student questions**. Public launch on
    **24 Jan**.
+   Student lines are **never sent to Claude in bulk**: the labelling call sees only her lines; a student line
+   that precedes her analysis is sent alone, once, to be rewritten without names [built]. Everything containing
+   student audio or words is deleted when a file finishes [built].
 4. **Lawful basis** as in `docs/PRIVACY.md`: consent (teacher), legitimate interest (students, processed only
    to remove them); working copies deleted 30 days after approval; originals stay in her own channel.
-5. **Student removal** by voice match to her reference clip, plus human checks (§6).
+5. **Student removal** by voice match to her reference clip, **per speaking turn** (not only per cluster)
+   [built], plus human checks (§6).
 6. App: no account, no ads, no SDKs; an **opt-in** anonymous weekly ping (install week + this week + episodes
    finished, no identifier) gives cohort retention.
 
 ## 10. Accessibility
 Transcripts for **every launch story** (Whisper text, she spot-fixes the episode openings) [next]; English
-line per episode [built]; Naskh switch [built]; VoiceOver reads verses as text; Reduce Motion [built];
-**simple mode** (large text, one play button) [next]; 32 kbps files and offline [next].
+line per episode [built]; Naskh switch that follows Dynamic Type [built]; Nastaliq never below 20 pt [built];
+VoiceOver reads verses as text; Reduce Motion [built]; **simple mode** [next]; 40 kbps files [built] and
+offline downloads [next]; the web player covers Android and Iran [next].
 
 ## 11. Architecture
 ```
@@ -158,8 +171,10 @@ Telegram export → Drive → Hetzner (CPU)
   post_verse.py [built]   weekday verse + audio to Telegram
   review page [next]      approve titles/links, sample checks, takedown
 Caddy static files on Hetzner (+ CDN only if needed). Never ArvanCloud (OFAC-sanctioned).
-iOS [built]: bundled → remote catalog, AVPlayer clip queue, verse notifications, share image, links, asides,
-  paintings (fetched in CI after a public-domain check). Downloads, transcripts, tips, opt-in ping [next].
+iOS [built]: bundled catalog, AVPlayer clip queue, verse notifications, share image, links, asides, welcome,
+  paintings (fetched in CI after a public-domain check; CI still builds if The Met is down).
+  [next]: remote catalog URL (set when the server is live), downloads, transcripts, tips, opt-in ping.
+CI [built]: build on every push, screenshots on ui/* branches, TestFlight workflow (needs the four ASC secrets).
 Web player [next]: same JSON, one static HTML page.
 ```
 Verse numbering follows the Khaleghi-Motlagh critical edition; wording as she reads it.
@@ -171,7 +186,7 @@ if the server is throttled, audio moves to the CDN or podcast host.
 | Phase | Dates | Work | Hours |
 |---|---|---|---|
 | 0 | 8–14 Dec | Gate 0 (machine time + 1 h), reference clip, agreement, name, student notice (10 Dec), interviews | 6 |
-| 1 — Yalda preview (private) | 15–21 Dec | Bijan & Manijeh, 3 episodes from classes without student questions; TestFlight for family/inner circle | 6 |
+| 1 — Yalda preview (private) | 15–18 Dec (Yalda night is 21 Dec) | Bijan & Manijeh, 3 episodes from classes without student questions; TestFlight for family/inner circle | 6 |
 | Buffer | 22 Dec–4 Jan | Christmas; fixes | 6 |
 | 2 — Public soft launch | 5–24 Jan | N stories, downloads, transcripts, web player, review page, Telegram bot live, podcast, opt-in ping, Iran test | 18 |
 | 3 — App Store + Nowruz | 25 Jan–27 Feb (submit) → 20 Mar | More paintings, seals, tips, simple mode, sting, shorts script, partners, store page | 30 |
