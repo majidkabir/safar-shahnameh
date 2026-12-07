@@ -28,16 +28,36 @@ enum Fonts {
     /// Noto Nastaliq (OFL, ships with iOS). An Iranian-style Nastaliq needs a licence first (docs/ART.md).
     /// Never below 20 pt: Nastaliq gets hard to read when small (docs/ART.md).
     static func nastaliq(_ size: CGFloat, relativeTo style: Font.TextStyle = .title) -> Font {
-        .custom("NotoNastaliqUrdu", size: max(size, 20), relativeTo: style)
+        // Scale with Dynamic Type, but never below 20 pt (small text sizes would otherwise shrink it).
+        let scaled = UIFontMetrics(forTextStyle: style.uiStyle).scaledValue(for: size)
+        return .custom("NotoNastaliqUrdu", fixedSize: max(scaled, 20))
     }
 
-    /// The readable alternative for verses; follows Dynamic Type.
+    /// Geeza Pro: the Naskh-style Arabic-script face that ships with iOS; follows Dynamic Type.
     static func naskhVerse(compact: Bool) -> Font {
-        .system(compact ? .title3 : .title2, design: .serif).weight(.semibold)
+        .custom("GeezaPro-Bold", size: compact ? 20 : 24, relativeTo: compact ? .title3 : .title2)
     }
 }
 
 /// Who is speaking: shown on the welcome screen, journey header, player and share cards.
+extension Font.TextStyle {
+    var uiStyle: UIFont.TextStyle {
+        switch self {
+        case .largeTitle: return .largeTitle
+        case .title: return .title1
+        case .title2: return .title2
+        case .title3: return .title3
+        case .headline: return .headline
+        case .subheadline: return .subheadline
+        case .callout: return .callout
+        case .footnote: return .footnote
+        case .caption: return .caption1
+        case .caption2: return .caption2
+        default: return .body
+        }
+    }
+}
+
 @MainActor
 enum Narrator {
     static var name: String { Catalog.shared.data.narrator ?? "" }

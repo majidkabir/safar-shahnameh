@@ -37,6 +37,11 @@ final class Player: ObservableObject {
         guard let clips = episode?.clips, clips.indices.contains(clipIndex) else { return [] }
         return clips[clipIndex].refs ?? []
     }
+    /// Automatic transcript of the clip playing now.
+    var clipText: String? {
+        guard let clips = episode?.clips, clips.indices.contains(clipIndex) else { return nil }
+        return clips[clipIndex].text
+    }
     var question: String? {
         guard let clips = episode?.clips, clips.indices.contains(clipIndex) else { return nil }
         return clips[clipIndex].question
@@ -264,13 +269,18 @@ final class Player: ObservableObject {
             MPNowPlayingInfoCenter.default().nowPlayingInfo = nil
             return
         }
-        MPNowPlayingInfoCenter.default().nowPlayingInfo = [
+        var info: [String: Any] = [
             MPMediaItemPropertyTitle: episode.title,
             MPMediaItemPropertyAlbumTitle: story.title,
-            MPMediaItemPropertyArtist: "سفر شاهنامه",
+            MPMediaItemPropertyArtist: Narrator.name.isEmpty ? "سفر شاهنامه" : Narrator.name,
             MPMediaItemPropertyPlaybackDuration: episode.duration,
             MPNowPlayingInfoPropertyElapsedPlaybackTime: position,
             MPNowPlayingInfoPropertyPlaybackRate: isPlaying ? Double(rate) : 0,
         ]
+        // The story's painting on the lock screen and in Control Center.
+        if let image = Paintings.image(for: story) {
+            info[MPMediaItemPropertyArtwork] = MPMediaItemArtwork(boundsSize: image.size) { _ in image }
+        }
+        MPNowPlayingInfoCenter.default().nowPlayingInfo = info
     }
 }

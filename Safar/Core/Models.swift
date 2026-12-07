@@ -8,6 +8,8 @@ struct Clip: Codable, Hashable {
     let question: String?
     /// Other stories she connects to in this clip («پیوندها»).
     var refs: [String]? = nil
+    /// Automatic transcript of the clip (Whisper), shown labelled as automatic.
+    var text: String? = nil
 }
 
 /// A short listening unit (5–10 min) made of consecutive clips about one story.

@@ -29,7 +29,8 @@ import time
 from pathlib import Path
 
 AUDIO_EXT = {".m4a", ".ogg", ".oga", ".opus", ".mp3", ".wav", ".aac", ".flac", ".webm", ".mp4"}
-FILLERS = {"اِ", "اه", "ام", "اوم", "ممم", "مم", "هوم", "اِم", "آه"}
+# Hesitation sounds only. «آه»/«اه» are left alone: they appear in verse ("آه" as a sigh) and readings.
+FILLERS = {"اِ", "ام", "اوم", "ممم", "مم", "هوم", "اِم"}
 CLAUDE_MODEL = os.environ.get("CLAUDE_MODEL", "claude-sonnet-5-5")
 
 # ---------------------------------------------------------------- helpers
@@ -97,6 +98,8 @@ def stage_transcribe(wav, work, device):
 
 # ---------------------------------------------------------------- 3. diarize
 
+# Voice-match threshold; calibrate on hand-labelled audio with --teacher-threshold (student leak must be 0).
+TEACHER_THRESHOLD = 0.45
 _diar = None
 _ref_emb = None
 _turn_inf = None
@@ -125,7 +128,7 @@ def load_reference(ref_path, work_root, device):
     return _ref_emb
 
 
-def stage_diarize(wav, work, device, ref_emb=None, min_sim=0.45):
+def stage_diarize(wav, work, device, ref_emb=None, min_sim=None):
     """Who speaks when, and which speaker is the teacher.
     With a reference clip the teacher is the speaker whose voice matches it best; without one
     (or if no speaker matches) it falls back to most talk time and flags the file for review."""
@@ -149,6 +152,7 @@ def stage_diarize(wav, work, device, ref_emb=None, min_sim=0.45):
     for t in turns:
         talk[t["spk"]] = talk.get(t["spk"], 0) + t["e"] - t["s"]
     teacher, how, sim = (max(talk, key=talk.get) if talk else None), "talk-time", None
+    min_sim = TEACHER_THRESHOLD if min_sim is None else min_sim
     if ref_emb is not None and talk:
         sims = {label: _cos(embeddings[i], ref_emb) for i, label in enumerate(d.labels())}
         best = max(sims, key=sims.get)
@@ -174,7 +178,7 @@ def stage_diarize(wav, work, device, ref_emb=None, min_sim=0.45):
 def build_utterances(words, diar):
     """Give every word a speaker, then group words into utterances (T = teacher, S = anyone else)."""
     turns, teacher = diar["turns"], diar["teacher"]
-    TEACHER_SIM = 0.45
+    TEACHER_SIM = TEACHER_THRESHOLD
 
     def is_teacher(turn):
         if "sim" in turn:
@@ -464,12 +468,16 @@ def main():
     ap.add_argument("--stop-after", default=None, choices=["transcribe", "diarize", "label"])
     ap.add_argument("--teacher-ref", default=None,
                     help="~2 min audio of ONLY the teacher's voice; strongly recommended")
+    ap.add_argument("--teacher-threshold", type=float, default=0.45,
+                    help="voice-match similarity needed to count a turn as the teacher (calibrate it)")
     ap.add_argument("--keep-work", action="store_true",
                     help="keep intermediate files (they contain student data) for debugging")
     ap.add_argument("--tts-dataset", action="store_true",
                     help="also cut a voice-training dataset (only if the agreement covers voice cloning)")
     a = ap.parse_args()
 
+    global TEACHER_THRESHOLD
+    TEACHER_THRESHOLD = a.teacher_threshold
     inp, out = Path(a.inp).expanduser(), Path(a.out).expanduser()
     files = sorted(p for p in inp.rglob("*") if p.suffix.lower() in AUDIO_EXT)
     if a.only:

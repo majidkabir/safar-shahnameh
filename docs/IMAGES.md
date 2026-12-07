@@ -17,5 +17,5 @@ Credited on the story page with a link to the museum record.
 | death-rostam | "Rustam Avenges His Own Impending Death", folio 472r | 452165 | 1970.301.56 | yes |
 
 Next candidates (to check the same way): "The Feast of Sada" (hushang), "The Iranians Mourn Farud and Jarira"
-(kaykhosrow), "Rustam Avenges His Own Impending Death" (death-rostam), "Buzurjmihr Appears at Nushirvan's
+(kaykhosrow), "Sam Seals His Pact with Sindukht" (folio 85v, for zal-rudabeh), "Buzurjmihr Appears at Nushirvan's
 Fifth Assembly" (anushirvan); then Cleveland Museum of Art, Smithsonian NMAA and LACMA open-access records.

@@ -23,7 +23,8 @@ enum Demo {
                 let clips = (0..<3).map { k in
                     Clip(file: "demo.m4a", duration: Double(120 + (n * 37 + k * 53) % 160),
                          question: story.id == "rostam-sohrab" && k == 0 ? questions[n % questions.count] : nil,
-                         refs: story.id == "rostam-sohrab" ? ["siavash", "rostam-esfandiar"] : nil)
+                         refs: story.id == "rostam-sohrab" ? ["siavash", "rostam-esfandiar"] : nil,
+                         text: story.id == "rostam-sohrab" ? "(نمونهٔ متن خودکار) در این بخش می‌بینیم که رستم چرا نشانِ پسر را نمی‌شناسد…" : nil)
                 }
                 return Episode(id: "\(story.id).\(n + 1)", title: titles[n % titles.count], clips: clips,
                                summaryEn: story.id == "rostam-sohrab" && n == 1

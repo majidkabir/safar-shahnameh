@@ -80,7 +80,7 @@ struct NowPlayingView: View {
                         Text(story.title).font(Fonts.nastaliq(30)).foregroundStyle(Color.goldLight)
                         Text(episode.title).font(.title3.weight(.semibold)).foregroundStyle(.white)
                         if !Narrator.name.isEmpty {
-                            Text("راوی: \(Narrator.name)").font(.footnote).foregroundStyle(.white.opacity(0.65))
+                            Text("راوی: \(Narrator.name)، \(Narrator.title)").font(.footnote).foregroundStyle(.white.opacity(0.65))
                         }
                         if let en = episode.summaryEn {
                             Text(en).font(.footnote).foregroundStyle(.white.opacity(0.65))
@@ -101,6 +101,16 @@ struct NowPlayingView: View {
                     }
 
                     if !player.refs.isEmpty { links }
+                    if let text = player.clipText, !text.isEmpty {
+                        DisclosureGroup {
+                            Text(text).font(.callout).foregroundStyle(.white.opacity(0.85))
+                                .frame(maxWidth: .infinity, alignment: .leading).padding(.top, 6)
+                        } label: {
+                            Label("متن (خودکار؛ ممکن است خطا داشته باشد)", systemImage: "text.alignright")
+                                .font(.footnote.weight(.semibold)).foregroundStyle(Color.goldLight.opacity(0.85))
+                        }
+                        .tint(Color.goldLight)
+                    }
 
                     VStack(spacing: 4) {
                         Slider(value: Binding(get: { scrub ?? player.position },

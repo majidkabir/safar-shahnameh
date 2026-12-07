@@ -82,7 +82,8 @@ def stories_in(names, own):
 
 def clip_entry(c, own):
     return {"file": "clips/" + Path(c["clip"]).name, "duration": c["duration"],
-            "question": c.get("intro_question"), "refs": stories_in(c.get("refs") or [], own)}
+            "question": c.get("intro_question"), "refs": stories_in(c.get("refs") or [], own),
+            "text": c.get("text")}  # automatic transcript, shown with an "automatic" label
 
 
 def title_episodes(cat, texts):
@@ -114,15 +115,16 @@ def join_audio(ep, clips_dir, out_dir):
         return dst
     lst = out_dir / f'{ep["id"]}.txt'
     lst.write_text("".join(f"file '{(clips_dir / Path(c['file']).name).resolve()}'\n" for c in ep["clips"]))
+    # Re-encode (not -c copy): copying keeps each clip's AAC priming padding, which is an audible gap.
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst),
-                    "-c", "copy", str(dst)], check=True)
+                    "-ac", "1", "-ar", "24000", "-c:a", "aac", "-b:a", "40k", str(dst)], check=True)
     lst.unlink()
     return dst
 
 
 def write_rss(cat, path, site, audio_dir, author="سفر شاهنامه", email="", artwork=None):
     items = []
-    picks = [(s, e) for s in cat["stories"] for e in s["episodes"][:2]] + [(None, e) for e in cat.get("asides", [])]
+    picks = [(s, e) for s in cat["stories"] for e in s["episodes"][:3]] + [(None, e) for e in cat.get("asides", [])]
     for n, (story, ep) in enumerate(picks):
         f = audio_dir / f'{ep["id"]}.m4a'
         if not f.exists():

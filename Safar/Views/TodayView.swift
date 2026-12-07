@@ -35,7 +35,7 @@ struct VerseCard: View {
                     .foregroundStyle(Color.goldLight.opacity(0.85))
                     .padding(.top, 6)
                 if !Narrator.name.isEmpty {
-                    Text("با صدای \(Narrator.name)")
+                    Text("با صدای \(Narrator.name)، \(Narrator.title)")
                         .font(.caption)
                         .foregroundStyle(Color.goldLight.opacity(0.8))
                 }
