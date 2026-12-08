@@ -28,8 +28,10 @@ export RCLONE_CONFIG_GDRIVE_TYPE=drive RCLONE_CONFIG_GDRIVE_SCOPE=drive RCLONE_C
        RCLONE_CONFIG_GDRIVE_CLIENT_ID="$RCLONE_CLIENT_ID" RCLONE_CONFIG_GDRIVE_CLIENT_SECRET="$RCLONE_CLIENT_SECRET"
 
 pip install -q --upgrade pip
-pip install -q "torch==2.5.1" "torchaudio==2.5.1" --index-url https://download.pytorch.org/whl/cu124
+pip install -q "torch==2.5.1" "torchaudio==2.5.1" "torchvision==0.20.1" --index-url https://download.pytorch.org/whl/cu124
 pip install -q "faster-whisper==1.2.1" "pyannote.audio==3.3.2" anthropic
+# Fail in minutes, not hours, if the stack does not import.
+python -c "import torch, torchaudio, torchvision, faster_whisper, anthropic; from pyannote.audio import Pipeline; assert torch.cuda.is_available(); print('imports ok', torch.__version__, torchvision.__version__)"
 # faster-whisper (CTranslate2) needs the cuDNN that came with torch on its library path.
 export LD_LIBRARY_PATH="$(python -c 'import os, nvidia.cudnn, nvidia.cublas; print(os.path.dirname(nvidia.cudnn.__file__)+"/lib:"+os.path.dirname(nvidia.cublas.__file__)+"/lib")'):${LD_LIBRARY_PATH:-}"
 
