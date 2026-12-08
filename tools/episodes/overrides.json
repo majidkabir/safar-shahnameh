@@ -1,0 +1,31 @@
+{
+ "_doc": "Corrections to the pipeline's story matching. move: episode -> story. pos: couplet index (0-based, Ganjoor order) for episodes where she reads too few verses to locate them automatically.",
+ "move": {
+  "zal-simorgh.1": "death-rostam",
+  "zal-simorgh.2": "death-rostam",
+  "zal-rudabeh.1": "death-rostam",
+  "rostam-esfandiar.1": "death-rostam",
+  "rostam-esfandiar.2": "death-rostam",
+  "siavash.19": "kaykhosrow",
+  "siavash.20": "kaykhosrow",
+  "siavash.21": "kaykhosrow"
+ },
+ "pos": {
+  "zal-simorgh.2": 28060,
+  "zal-rudabeh.1": 28070,
+  "siavash.5": 9330,
+  "siavash.10": 8800,
+  "siavash.12": 9150,
+  "siavash.15": 8790,
+  "siavash.22": 9560,
+  "kaykhosrow.15": 11900,
+  "kaykhosrow.21": 13760,
+  "kaykhosrow.32": 10300,
+  "kaykhosrow.39": 13700,
+  "kaykhosrow.36": 13290,
+  "eskandar.4": 29685,
+  "eskandar.36": 29990,
+  "bahram-gur.1": 34000,
+  "siavash.7": 8700
+ }
+}
