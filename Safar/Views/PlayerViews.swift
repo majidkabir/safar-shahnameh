@@ -34,11 +34,13 @@ struct LegacyMiniPlayerInset: ViewModifier {
 private struct AccessoryMiniPlayer: View {
     @EnvironmentObject private var player: Player
     @Environment(\.tabViewBottomAccessoryPlacement) private var placement
+    @Environment(\.dynamicTypeSize) private var typeSize
     var open: () -> Void
 
     var body: some View {
         if let episode = player.episode, let story = player.story {
-            let compact = placement == .inline
+            // The accessory has a fixed height: one line at large text sizes, like Music and Podcasts.
+            let compact = placement == .inline || typeSize.isAccessibilitySize
             HStack(spacing: 10) {
                 Medallion(symbol: story.symbol, image: Paintings.image(for: story), size: compact ? 26 : 32)
                 VStack(alignment: .leading, spacing: 0) {
@@ -67,6 +69,7 @@ private struct AccessoryMiniPlayer: View {
             .accessibilityElement(children: .contain)
             .accessibilityLabel("در حال پخش: \(episode.title)، \(story.title)")
             .accessibilityAction(named: "باز کردن پخش‌کننده", open)
+            .dynamicTypeSize(...DynamicTypeSize.xxLarge)
         }
     }
 }
