@@ -15,6 +15,8 @@ extension Color {
     static let ink = dynamic(light: (0.18, 0.13, 0.09), dark: (0.94, 0.90, 0.81))
     static let inkSoft = dynamic(light: (0.42, 0.35, 0.28), dark: (0.70, 0.66, 0.58))
     static let line = dynamic(light: (0.85, 0.78, 0.62), dark: (0.24, 0.27, 0.40))
+    /// Lapis on parchment, pale gold on the night-blue of dark mode (lapis there is unreadable).
+    static let accentInk = dynamic(light: (0.11, 0.20, 0.45), dark: (0.95, 0.84, 0.55))
 
     private static func dynamic(light: (Double, Double, Double), dark: (Double, Double, Double)) -> Color {
         Color(uiColor: UIColor { trait in

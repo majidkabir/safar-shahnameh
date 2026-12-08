@@ -1,6 +1,77 @@
 import SwiftUI
 
-/// Bar above the tab bar while something is loaded.
+/// iOS 26+: the mini player lives in the tab bar's accessory slot (like Music and Podcasts), so it never
+/// covers content, and the tab bar shrinks while scrolling.
+struct PlayerAccessory: ViewModifier {
+    @EnvironmentObject private var player: Player
+    var open: () -> Void
+
+    func body(content: Content) -> some View {
+        if #available(iOS 26.1, *) {
+            content
+                .tabViewBottomAccessory(isEnabled: player.episode != nil) { AccessoryMiniPlayer(open: open) }
+                .tabBarMinimizeBehavior(.onScrollDown)
+        } else {
+            content
+        }
+    }
+}
+
+/// Before iOS 26.1: the floating bar above the tab bar.
+struct LegacyMiniPlayerInset: ViewModifier {
+    var open: () -> Void
+
+    func body(content: Content) -> some View {
+        if #available(iOS 26.1, *) {
+            content
+        } else {
+            content.safeAreaInset(edge: .bottom) { MiniPlayer(open: open) }
+        }
+    }
+}
+
+@available(iOS 26.1, *)
+private struct AccessoryMiniPlayer: View {
+    @EnvironmentObject private var player: Player
+    @Environment(\.tabViewBottomAccessoryPlacement) private var placement
+    var open: () -> Void
+
+    var body: some View {
+        if let episode = player.episode, let story = player.story {
+            let compact = placement == .inline
+            HStack(spacing: 10) {
+                Medallion(symbol: story.symbol, image: Paintings.image(for: story), size: compact ? 26 : 32)
+                VStack(alignment: .leading, spacing: 0) {
+                    Text(episode.title).font(.subheadline.weight(.semibold)).foregroundStyle(Color.ink).lineLimit(1)
+                    if !compact {
+                        Text(story.title).font(.caption).foregroundStyle(Color.inkSoft).lineLimit(1)
+                    }
+                }
+                Spacer(minLength: 0)
+                if !compact {
+                    Button { player.skip(by: -15) } label: {
+                        Image(systemName: "gobackward.15").font(.body.weight(.semibold))
+                    }
+                    .accessibilityLabel("۱۵ ثانیه عقب")
+                }
+                Button { player.toggle() } label: {
+                    Image(systemName: player.isPlaying ? "pause.fill" : "play.fill").font(.title3)
+                        .frame(width: 30)
+                }
+                .accessibilityLabel(player.isPlaying ? "توقف" : "پخش")
+            }
+            .foregroundStyle(Color.accentInk)
+            .padding(.horizontal, 14)
+            .contentShape(Rectangle())
+            .onTapGesture(perform: open)
+            .accessibilityElement(children: .contain)
+            .accessibilityLabel("در حال پخش: \(episode.title)، \(story.title)")
+            .accessibilityAction(named: "باز کردن پخش‌کننده", open)
+        }
+    }
+}
+
+/// Bar above the tab bar while something is loaded (before iOS 26.1).
 struct MiniPlayer: View {
     @EnvironmentObject private var player: Player
     var open: () -> Void
@@ -52,6 +123,7 @@ struct NowPlayingView: View {
     @EnvironmentObject private var player: Player
     @EnvironmentObject private var catalog: Catalog
     @EnvironmentObject private var router: Router
+    @AppStorage("show.english") private var showEnglish = false
     @State private var scrub: Double?
 
     var body: some View {
@@ -82,7 +154,7 @@ struct NowPlayingView: View {
                         if !Narrator.name.isEmpty {
                             Text("راوی: \(Narrator.name)، \(Narrator.title)").font(.footnote).foregroundStyle(.white.opacity(0.65))
                         }
-                        if let en = episode.summaryEn {
+                        if showEnglish, let en = episode.summaryEn {
                             Text(en).font(.footnote).foregroundStyle(.white.opacity(0.65))
                                 .environment(\.layoutDirection, .leftToRight)
                         }

@@ -9,7 +9,7 @@ struct HeroesView: View {
         ScrollView {
             VStack(spacing: 18) {
                 VStack(spacing: 4) {
-                    Text("چهره‌ها").font(Fonts.nastaliq(36)).foregroundStyle(Color.ink)
+                    Text("چهره‌ها").font(Fonts.nastaliq(36)).foregroundStyle(Color.ink).accessibilityAddTraits(.isHeader)
                     Text("شاهان، پهلوانان، دلدادگان و دیگر چهره‌های شاهنامه").font(.subheadline).foregroundStyle(Color.inkSoft)
                 }
                 .padding(.top, 8)
@@ -46,6 +46,7 @@ private struct HeroCard: View {
         }
         .frame(maxWidth: .infinity)
         .card(padding: 14)
+        .accessibilityElement(children: .combine)
     }
 }
 
@@ -58,7 +59,7 @@ struct HeroView: View {
             VStack(spacing: 20) {
                 VStack(spacing: 8) {
                     Medallion(letter: String(hero.name.prefix(1)), size: 96)
-                    Text(hero.name).font(Fonts.nastaliq(38)).foregroundStyle(Color.ink)
+                    Text(hero.name).font(Fonts.nastaliq(38)).foregroundStyle(Color.ink).accessibilityAddTraits(.isHeader)
                     Text(hero.epithet).font(.subheadline).foregroundStyle(Color.inkSoft)
                 }
                 .padding(.top, 12)
@@ -82,13 +83,15 @@ struct HeroView: View {
                                             Spacer()
                                             Text(relation.label)
                                                 .font(.footnote.weight(.semibold))
-                                                .foregroundStyle(Color.lapis)
+                                                .foregroundStyle(Color.accentInk)
                                                 .padding(.horizontal, 10).padding(.vertical, 4)
-                                                .background(Color.lapis.opacity(0.08), in: Capsule())
+                                                .background(Color.accentInk.opacity(0.12), in: Capsule())
                                             Image(systemName: "chevron.left").font(.caption).foregroundStyle(Color.inkSoft)
                                         }
                                         .padding(10)
                                         .contentShape(Rectangle())
+                                        .accessibilityElement(children: .ignore)
+                                        .accessibilityLabel("\(other.name)، \(relation.label)")
                                     }
                                     .buttonStyle(.plain)
                                     if i < hero.relations.count - 1 { Divider().padding(.leading, 62) }
@@ -115,6 +118,7 @@ struct HeroView: View {
                                     Image(systemName: "chevron.left").font(.caption).foregroundStyle(Color.inkSoft)
                                 }
                                 .card(padding: 10)
+                                .accessibilityElement(children: .combine)
                             }
                             .buttonStyle(.plain)
                         }

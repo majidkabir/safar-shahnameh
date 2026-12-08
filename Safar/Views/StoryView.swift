@@ -43,6 +43,7 @@ struct StoryView: View {
                 .foregroundStyle(Color.goldLight)
                 .multilineTextAlignment(.center)
                 .lineLimit(3)
+                .accessibilityAddTraits(.isHeader)
             if let era { Text(era.title).font(.subheadline).foregroundStyle(.white.opacity(0.75)) }
             if !story.episodes.isEmpty {
                 Text("\(story.episodes.count.fa) قسمت، \(Format.minutes(story.duration))")
@@ -56,6 +57,7 @@ struct StoryView: View {
                 .buttonStyle(GoldButtonStyle())
                 .frame(maxWidth: 260)
                 .padding(.top, 6)
+                DownloadButton(story: story)
             }
         }
         .padding(.top, painting == nil ? 70 : 250)
@@ -83,12 +85,12 @@ struct StoryView: View {
         .overlay(alignment: .bottom) {
             if let credit = story.painting, painting != nil, let url = URL(string: credit.url) {
                 Link(destination: url) {
-                    Text(credit.credit)
+                    Text(Paintings.creditFa(credit))
                         .font(.caption2)
-                        .foregroundStyle(.white.opacity(0.55))
+                        .foregroundStyle(.white.opacity(0.6))
                         .lineLimit(1)
-                        .environment(\.layoutDirection, .leftToRight)
                 }
+                .accessibilityLabel("دربارهٔ این نگاره در وب‌سایت موزه")
                 .padding(.horizontal, 18)
                 .padding(.bottom, 6)
             }
@@ -186,6 +188,8 @@ struct SectionTitle: View {
             Text(text).font(.title3.weight(.bold)).foregroundStyle(Color.ink)
             Spacer()
         }
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isHeader)
     }
 }
 
@@ -195,6 +199,7 @@ private struct EpisodeRow: View {
     let story: Story
     @EnvironmentObject private var player: Player
     @EnvironmentObject private var progress: ProgressStore
+    @AppStorage("show.english") private var showEnglish = false
 
     var body: some View {
         let playing = player.episode == episode
@@ -205,19 +210,19 @@ private struct EpisodeRow: View {
         } label: {
             HStack(spacing: 12) {
                 ZStack {
-                    Circle().fill(done ? Color.gold : (playing ? Color.vermilion : Color.lapis.opacity(0.1)))
+                    Circle().fill(done ? Color.gold : (playing ? Color.vermilion : Color.accentInk.opacity(0.12)))
                     if playing && player.isPlaying {
                         Image(systemName: "waveform").foregroundStyle(.white)
                     } else if done {
                         Image(systemName: "checkmark").font(.footnote.weight(.bold)).foregroundStyle(Color.lapisDeep)
                     } else {
-                        Text(number.fa).font(.subheadline.weight(.bold)).foregroundStyle(playing ? .white : Color.lapis)
+                        Text(number.fa).font(.subheadline.weight(.bold)).foregroundStyle(playing ? .white : Color.accentInk)
                     }
                 }
                 .frame(width: 36, height: 36)
                 VStack(alignment: .leading, spacing: 4) {
                     Text(episode.title).font(.body.weight(.medium)).foregroundStyle(Color.ink)
-                    if let en = episode.summaryEn {
+                    if showEnglish, let en = episode.summaryEn {
                         Text(en)
                             .font(.caption)
                             .foregroundStyle(Color.inkSoft)
@@ -242,5 +247,60 @@ private struct EpisodeRow: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("قسمت \(number.fa)، \(episode.title)، \(Format.minutes(episode.duration))"
+                            + (done ? "، شنیده شده" : fraction > 0 ? "، \(Int(fraction * 100).fa) درصد شنیده شده" : ""))
+        .accessibilityHint(playing && player.isPlaying ? "توقف" : "پخش")
+        .accessibilityAddTraits(.isButton)
+    }
+}
+
+/// «برای شنیدن بی‌اینترنت»: keeps the story's audio on the phone.
+struct DownloadButton: View {
+    let story: Story
+    @EnvironmentObject private var downloads: Downloads
+    @State private var confirmRemove = false
+
+    var body: some View {
+        let state = downloads.state(of: story)
+        Button {
+            switch state {
+            case .none: downloads.download(story)
+            case .downloading: downloads.cancel(story)
+            case .done: confirmRemove = true
+            }
+        } label: {
+            HStack(spacing: 8) {
+                switch state {
+                case .none:
+                    Image(systemName: "arrow.down.circle")
+                    Text("دانلود برای شنیدن بی‌اینترنت")
+                case .downloading(let f):
+                    ProgressView(value: f).tint(Color.goldLight).frame(width: 60)
+                    Text("در حال دانلود… \(Int(f * 100).fa)٪")
+                case .done:
+                    Image(systemName: "checkmark.circle.fill")
+                    Text("روی این دستگاه ذخیره شده")
+                }
+            }
+            .font(.footnote.weight(.semibold))
+            .foregroundStyle(Color.goldLight)
+            .padding(.horizontal, 14).padding(.vertical, 8)
+            .background(.white.opacity(0.1), in: Capsule())
+            .overlay(Capsule().strokeBorder(Color.gold.opacity(0.45)))
+        }
+        .buttonStyle(.plain)
+        .accessibilityHint({
+            switch state {
+            case .none: return "صدای همهٔ قسمت‌ها را روی گوشی نگه می‌دارد"
+            case .downloading: return "برای لغو دانلود بزنید"
+            case .done: return "برای حذف از دستگاه بزنید"
+            }
+        }())
+        .confirmationDialog("«\(story.title)» از این دستگاه حذف شود؟", isPresented: $confirmRemove, titleVisibility: .visible) {
+            Button("حذف از دستگاه", role: .destructive) { downloads.remove(story) }
+        } message: {
+            Text("هر وقت خواستید، با اینترنت دوباره قابل شنیدن است.")
+        }
     }
 }

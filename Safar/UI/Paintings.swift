@@ -12,4 +12,12 @@ enum Paintings {
         cache[painting.file] = image
         return image
     }
+
+    /// The credit line in Persian. All current paintings are from the Shah Tahmasp Shahnameh at the Met.
+    static func creditFa(_ painting: Painting) -> String {
+        if painting.credit.contains("Tahmasp") && painting.credit.contains("Met") {
+            return "نگاره از شاهنامهٔ شاه‌طهماسبی · موزهٔ متروپولیتن · مالکیت عمومی"
+        }
+        return painting.credit
+    }
 }

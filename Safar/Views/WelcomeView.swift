@@ -19,13 +19,18 @@ struct WelcomeView: View {
                     .fill(Color.gold.opacity(0.85))
                     .frame(width: 70, height: 70)
                     .opacity(step >= 1 ? 1 : 0)
-                Text("به نام خداوند جان و خرد")
-                    .font(Fonts.nastaliq(32))
-                    .opacity(step >= 2 ? 1 : 0)
-                OrnamentDivider().frame(width: 150).opacity(step >= 3 ? 1 : 0)
-                Text("کزین برتر اندیشه برنگذرد")
-                    .font(Fonts.nastaliq(32))
-                    .opacity(step >= 3 ? 1 : 0)
+                    .accessibilityHidden(true)
+                VStack(spacing: 26) {
+                    Text("به نام خداوند جان و خرد")
+                        .font(Fonts.nastaliq(32))
+                        .opacity(step >= 2 ? 1 : 0)
+                    OrnamentDivider().frame(width: 150).opacity(step >= 3 ? 1 : 0)
+                    Text("کزین برتر اندیشه برنگذرد")
+                        .font(Fonts.nastaliq(32))
+                        .opacity(step >= 3 ? 1 : 0)
+                }
+                .accessibilityElement(children: .combine)
+                .accessibilityLabel("به نام خداوند جان و خرد، کزین برتر اندیشه برنگذرد. فردوسی")
                 VStack(spacing: 6) {
                     Text("شاهنامه، داستان به داستان")
                         .font(.body)
@@ -37,6 +42,7 @@ struct WelcomeView: View {
                 }
                 .opacity(step >= 4 ? 1 : 0)
                 .padding(.top, 10)
+                .accessibilityElement(children: .combine)
                 Spacer()
                 Button {
                     audio?.stop()

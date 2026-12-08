@@ -35,18 +35,26 @@ struct JourneyView: View {
                 .font(Fonts.nastaliq(40))
                 .foregroundStyle(Color.ink)
                 .padding(.top, 8)
+                .accessibilityAddTraits(.isHeader)
             Text(Narrator.name.isEmpty ? "هزار سال داستان، با صدای یک راوی" : "با صدای \(Narrator.name)")
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(Color.inkSoft)
             if !Narrator.title.isEmpty {
                 Text(Narrator.title).font(.caption).foregroundStyle(Color.inkSoft)
             }
-            HStack(spacing: 16) {
-                Stat(value: "\(done.fa) از \(stories.count.fa)", label: "داستان")
-                Divider().frame(height: 28)
-                Stat(value: "\(progress.daysThisWeek.fa) از \(7.fa)", label: "روز این هفته", icon: "sun.max.fill")
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 16) {
+                    Stat(value: "\(done.fa) از \(stories.count.fa)", label: "داستان")
+                    Divider().frame(height: 28)
+                    Stat(value: "\(progress.daysThisWeek.fa) از \(7.fa)", label: "روز این هفته", icon: "sun.max.fill")
+                }
+                VStack(spacing: 6) {
+                    Stat(value: "\(done.fa) از \(stories.count.fa)", label: "داستان")
+                    Stat(value: "\(progress.daysThisWeek.fa) از \(7.fa)", label: "روز این هفته", icon: "sun.max.fill")
+                }
             }
             .padding(.top, 10)
+            .accessibilityElement(children: .combine)
         }
         .frame(maxWidth: .infinity)
     }
@@ -73,6 +81,7 @@ private struct Stat: View {
             Text(value).font(.headline.monospacedDigit()).foregroundStyle(Color.ink)
             Text(label).font(.subheadline).foregroundStyle(Color.inkSoft)
         }
+        .fixedSize()
     }
 }
 
@@ -82,27 +91,43 @@ struct ContinueCard: View {
     @EnvironmentObject private var player: Player
     @EnvironmentObject private var progress: ProgressStore
 
+    @Environment(\.dynamicTypeSize) private var typeSize
+
     var body: some View {
         let isCurrent = player.episode == episode
-        HStack(spacing: 14) {
-            Medallion(symbol: story.symbol, size: 58)
-            VStack(alignment: .leading, spacing: 4) {
-                Text("ادامهٔ سفر").font(.caption.weight(.semibold)).foregroundStyle(Color.vermilion)
-                Text(story.title).font(.headline).foregroundStyle(Color.ink)
-                Text(episode.title).font(.subheadline).foregroundStyle(Color.inkSoft).lineLimit(1)
-                ProgressView(value: progress.fraction(of: episode)).tint(.gold)
+        let info = VStack(alignment: .leading, spacing: 4) {
+            Text("ادامهٔ سفر").font(.caption.weight(.semibold)).foregroundStyle(Color.vermilion)
+            Text(story.title).font(.headline).foregroundStyle(Color.ink)
+            Text(episode.title).font(.subheadline).foregroundStyle(Color.inkSoft)
+                .lineLimit(typeSize.isAccessibilitySize ? 3 : 1)
+            ProgressView(value: progress.fraction(of: episode)).tint(.gold)
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("ادامهٔ سفر: \(story.title)، \(episode.title)، \(Int(progress.fraction(of: episode) * 100).fa) درصد")
+        let button = Button {
+            if isCurrent { player.toggle() } else { player.play(episode, of: story) }
+        } label: {
+            Image(systemName: isCurrent && player.isPlaying ? "pause.fill" : "play.fill")
+                .font(.title2)
+                .foregroundStyle(Color.lapisDeep)
+                .frame(width: 52, height: 52)
+                .background(LinearGradient(colors: [.goldLight, .gold], startPoint: .top, endPoint: .bottom), in: Circle())
+        }
+        .accessibilityLabel(isCurrent && player.isPlaying ? "توقف" : "پخش")
+        Group {
+            if typeSize.isAccessibilitySize {
+                VStack(alignment: .leading, spacing: 12) {
+                    HStack(spacing: 12) { Medallion(symbol: story.symbol, size: 44); Spacer(minLength: 0); button }
+                    info
+                }
+            } else {
+                HStack(spacing: 14) {
+                    Medallion(symbol: story.symbol, size: 58)
+                    info
+                    Spacer(minLength: 0)
+                    button
+                }
             }
-            Spacer(minLength: 0)
-            Button {
-                if isCurrent { player.toggle() } else { player.play(episode, of: story) }
-            } label: {
-                Image(systemName: isCurrent && player.isPlaying ? "pause.fill" : "play.fill")
-                    .font(.title2)
-                    .foregroundStyle(Color.lapisDeep)
-                    .frame(width: 52, height: 52)
-                    .background(LinearGradient(colors: [.goldLight, .gold], startPoint: .top, endPoint: .bottom), in: Circle())
-            }
-            .accessibilityLabel(isCurrent && player.isPlaying ? "توقف" : "پخش")
         }
         .card()
     }
@@ -135,6 +160,8 @@ private struct EraBanner: View {
             .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
         }
         .overlay(GoldFrame())
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isHeader)
     }
 }
 

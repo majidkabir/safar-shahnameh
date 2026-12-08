@@ -71,12 +71,15 @@ struct TodayView: View {
     @State private var shareImage: Image?
     @State private var notify = DailyVerse.isOn
     @AppStorage("verse.naskh") private var naskh = false
+    @AppStorage("show.english") private var showEnglish = false
+    @EnvironmentObject private var downloads: Downloads
+    @State private var confirmClear = false
 
     var body: some View {
         ScrollView {
             VStack(spacing: 20) {
                 VStack(spacing: 4) {
-                    Text("امروز").font(Fonts.nastaliq(36)).foregroundStyle(Color.ink)
+                    Text("امروز").font(Fonts.nastaliq(36)).foregroundStyle(Color.ink).accessibilityAddTraits(.isHeader)
                     Text(Format.persianDate()).font(.subheadline).foregroundStyle(Color.inkSoft)
                 }
                 .padding(.top, 8)
@@ -89,12 +92,12 @@ struct TodayView: View {
                 streak
                 if let asides = catalog.asidesStory { AsidesShelf(story: asides) }
                 if let url = catalog.classURL { ClassCard(url: url) }
+                SectionTitle("تنظیمات").padding(.top, 6)
                 reminder
-                Toggle(isOn: $naskh) {
-                    Text("بیت‌ها با خط نسخ").font(.headline).foregroundStyle(Color.ink)
-                }
-                .tint(.gold)
-                .card()
+                setting("بیت‌ها با خط نسخ", detail: "نستعلیق زیباست؛ نسخ برای بعضی خواناتر است.", isOn: $naskh)
+                setting("خلاصهٔ انگلیسی قسمت‌ها", detail: "یک جملهٔ انگلیسی زیر نام هر قسمت، برای کسانی که فارسی‌شان ضعیف‌تر است.",
+                        isOn: $showEnglish)
+                storage
             }
             .padding(.horizontal, 18)
             .padding(.bottom, 30)
@@ -119,7 +122,7 @@ struct TodayView: View {
                 NavigationLink(value: Route.story(id)) {
                     Label(story.title, systemImage: "book.fill")
                         .font(.headline)
-                        .foregroundStyle(Color.lapis)
+                        .foregroundStyle(Color.accentInk)
                         .padding(.vertical, 13)
                         .frame(maxWidth: .infinity)
                         .background(Color.card, in: Capsule())
@@ -151,6 +154,39 @@ struct TodayView: View {
         }
         .card()
         .accessibilityElement(children: .combine)
+    }
+
+    private func setting(_ title: String, detail: String, isOn: Binding<Bool>) -> some View {
+        Toggle(isOn: isOn) {
+            VStack(alignment: .leading, spacing: 3) {
+                Text(title).font(.headline).foregroundStyle(Color.ink)
+                Text(detail).font(.footnote).foregroundStyle(Color.inkSoft)
+            }
+        }
+        .tint(.gold)
+        .card()
+    }
+
+    /// Downloaded audio: how much space it takes, and a way to free it.
+    private var storage: some View {
+        let bytes = downloads.bytesOnDisk
+        return HStack(spacing: 12) {
+            VStack(alignment: .leading, spacing: 3) {
+                Text("صدای ذخیره‌شده روی دستگاه").font(.headline).foregroundStyle(Color.ink)
+                Text(bytes > 0 ? bytes.faBytes : "هنوز داستانی دانلود نشده. از صفحهٔ هر داستان دانلود کنید.")
+                    .font(.footnote).foregroundStyle(Color.inkSoft)
+            }
+            Spacer(minLength: 0)
+            if bytes > 0 {
+                Button("حذف همه", role: .destructive) { confirmClear = true }
+                    .font(.subheadline.weight(.semibold))
+            }
+        }
+        .card()
+        .accessibilityElement(children: .combine)
+        .confirmationDialog("همهٔ صداهای دانلودشده حذف شود؟", isPresented: $confirmClear, titleVisibility: .visible) {
+            Button("حذف همه", role: .destructive) { downloads.removeAll() }
+        }
     }
 
     private var reminder: some View {

@@ -6,6 +6,7 @@ struct SafarApp: App {
     @StateObject private var progress = ProgressStore.shared
     @StateObject private var player = Player.shared
     @StateObject private var router = Router.shared
+    @StateObject private var downloads = Downloads.shared
 
     var body: some Scene {
         WindowGroup {
@@ -14,6 +15,7 @@ struct SafarApp: App {
                 .environmentObject(progress)
                 .environmentObject(player)
                 .environmentObject(router)
+                .environmentObject(downloads)
                 .environment(\.layoutDirection, .rightToLeft)
                 .environment(\.locale, Locale(identifier: "fa_IR"))
                 .tint(.gold)
@@ -29,6 +31,7 @@ struct RootView: View {
     @EnvironmentObject private var catalog: Catalog
     @EnvironmentObject private var player: Player
     @EnvironmentObject private var router: Router
+    @EnvironmentObject private var downloads: Downloads
     @State private var tab = 0
     @State private var paths: [[Route]] = [[], [], []]
     @State private var showPlayer = false
@@ -44,6 +47,7 @@ struct RootView: View {
             page(2) { HeroesView() }
                 .tabItem { Label("چهره‌ها", systemImage: "person.3.fill") }.tag(2)
         }
+        .modifier(PlayerAccessory { showPlayer = true })
         .sheet(isPresented: $showPlayer) {
             NowPlayingView().presentationDragIndicator(.visible)
         }
@@ -51,6 +55,11 @@ struct RootView: View {
             Button("باشه", role: .cancel) {}
         } message: {
             Text(player.failure ?? "")
+        }
+        .alert("دانلود کامل نشد", isPresented: Binding(get: { downloads.failure != nil }, set: { if !$0 { downloads.failure = nil } })) {
+            Button("باشه", role: .cancel) {}
+        } message: {
+            Text(downloads.failure ?? "")
         }
         .fullScreenCover(isPresented: Binding(get: { !onboarded && !Demo.isOn || Demo.screen == "welcome" },
                                               set: { if !$0 { onboarded = true } })) {
@@ -82,7 +91,7 @@ struct RootView: View {
                     }
                 }
         }
-        .safeAreaInset(edge: .bottom) { MiniPlayer { showPlayer = true } }
+        .modifier(LegacyMiniPlayerInset { showPlayer = true })
     }
 
     /// Screenshot mode: `-demo YES -screen journey|story|player|today|heroes|hero`.

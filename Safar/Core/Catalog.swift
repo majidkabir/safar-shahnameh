@@ -92,7 +92,12 @@ final class Catalog: ObservableObject {
 
     func url(for clip: Clip) -> URL? { url(forPath: clip.file) }
 
+    /// Where to play a file from: the downloaded copy if there is one, else the server.
     func url(forPath path: String) -> URL? {
+        Downloads.localURL(forPath: path) ?? remoteURL(forPath: path)
+    }
+
+    func remoteURL(forPath path: String) -> URL? {
         if path.hasPrefix("http") { return URL(string: path) }
         guard let base = data.audioBase, let root = URL(string: base) else { return nil }
         return root.appendingPathComponent(path)
