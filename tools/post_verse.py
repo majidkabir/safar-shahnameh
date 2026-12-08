@@ -10,10 +10,24 @@ import argparse, datetime, json, os, urllib.request, uuid
 from pathlib import Path
 
 
+def persian_day_of_year(day):
+    """1 on 1 Farvardin ... 365/366 on the last day of Esfand (33-year arithmetic calendar, as iOS uses)."""
+    g_d_m = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334]
+    gy, gm, gd = day.year, day.month, day.day
+    gy2 = gy + 1 if gm > 2 else gy
+    days = 355666 + 365 * gy + (gy2 + 3) // 4 - (gy2 + 99) // 100 + (gy2 + 399) // 400 + gd + g_d_m[gm - 1]
+    days %= 12053
+    days %= 1461
+    if days > 365:
+        days = (days - 1) % 365
+    return days + 1
+
+
 def verse_of_day(cat, day):
     verses = cat["verses"]
-    # Same rule as the app: days since 1 Jan 2000, modulo the verse count.
-    return verses[(day - datetime.date(2000, 1, 1)).days % len(verses)]
+    # Same rule as the app: one verse per day of the Persian year, in the poem's order.
+    # The leap day (Esfand 30) repeats the last verse rather than starting the year early.
+    return verses[min(persian_day_of_year(day), len(verses)) - 1]
 
 
 def post(token, method, fields, file_field=None, file_path=None):

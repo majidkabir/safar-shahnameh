@@ -72,6 +72,10 @@ struct Verse: Codable, Identifiable, Hashable {
     let second: String
     let story: String?
     var clip: Clip? = nil
+    /// The story's signature verse, shown on its page.
+    var featured: Bool? = nil
+    /// Couplet number in the Ganjoor text, so every verse can be checked against the source.
+    var ref: Int? = nil
 }
 
 struct CatalogData: Codable {

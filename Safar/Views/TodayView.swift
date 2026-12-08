@@ -15,7 +15,8 @@ struct VerseCard: View {
     var body: some View {
         VStack(spacing: compact ? 10 : 22) {
             if !compact {
-                Text("بیت روز")
+                // The year's journey through the poem: «بیت روز · ۲۶۲ از ۳۶۵».
+                Text("بیت روز · \(Catalog.persianDayOfYear(.now).fa) از \(365.fa)")
                     .font(.footnote.weight(.semibold))
                     .foregroundStyle(Color.goldLight.opacity(0.9))
             }

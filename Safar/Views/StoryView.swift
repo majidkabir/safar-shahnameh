@@ -17,7 +17,7 @@ struct StoryView: View {
                         .foregroundStyle(Color.ink)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .card()
-                    if let verse = catalog.verses(of: story.id).first { VerseCard(verse: verse, compact: true) }
+                    if let verse = catalog.featuredVerse(of: story.id) { VerseCard(verse: verse, compact: true) }
                     if !story.characters.isEmpty { characters }
                     episodes
                     if !questions.isEmpty { questionIndex }

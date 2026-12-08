@@ -106,14 +106,25 @@ final class Catalog: ObservableObject {
     var siteURL: URL? { data.siteURL.flatMap(URL.init(string:)) }
 
     /// Same verse for everyone on a given day, cycling through all verses.
+    /// One verse per day of the Persian year, in the poem's own order: Nowruz opens with «به نام خداوند جان و خرد»,
+    /// Esfand ends with the fall of the Sasanians. Tehran's calendar day, so everyone everywhere (and the Telegram
+    /// post by tools/post_verse.py) gets the same verse on the same day.
     func verseOfDay(_ date: Date = .now) -> Verse? {
         guard !data.verses.isEmpty else { return nil }
-        // Days since 1 Jan 2000 on the Tehran calendar day, so everyone everywhere (and the Telegram post
-        // by tools/post_verse.py) gets the same verse on the same day.
-        var cal = Calendar(identifier: .gregorian)
+        // The leap day (Esfand 30) repeats the last verse rather than starting the year early.
+        return data.verses[min(Catalog.persianDayOfYear(date), data.verses.count) - 1]
+    }
+
+    /// 1 on 1 Farvardin … 365 (366 in a leap year) on the last day of Esfand, in Tehran.
+    static func persianDayOfYear(_ date: Date) -> Int {
+        var cal = Calendar(identifier: .persian)
         cal.timeZone = TimeZone(identifier: "Asia/Tehran") ?? .current
-        let start = cal.date(from: DateComponents(year: 2000, month: 1, day: 1)) ?? .distantPast
-        let day = cal.dateComponents([.day], from: start, to: cal.startOfDay(for: date)).day ?? 0
-        return data.verses[((day % data.verses.count) + data.verses.count) % data.verses.count]
+        return max(1, cal.ordinality(of: .day, in: .year, for: date) ?? 1)
+    }
+
+    /// The verse a story page shows: the line the story is known by, else its first.
+    func featuredVerse(of storyID: String) -> Verse? {
+        let all = verses(of: storyID)
+        return all.first { $0.featured == true } ?? all.first
     }
 }
