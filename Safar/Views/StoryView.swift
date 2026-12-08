@@ -26,6 +26,7 @@ struct StoryView: View {
             }
             .padding(.bottom, 30)
         }
+        .firmBottomEdge()
         // The lapis header runs up under the status bar instead of leaving a parchment band above it.
         .ignoresSafeArea(edges: .top)
         .background(Color.parchment.ignoresSafeArea())

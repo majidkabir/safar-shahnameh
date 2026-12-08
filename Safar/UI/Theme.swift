@@ -128,3 +128,14 @@ struct GoldButtonStyle: ButtonStyle {
             .animation(.easeOut(duration: 0.15), value: configuration.isPressed)
     }
 }
+
+extension View {
+    /// iOS 26+: a firmer blur where text scrolls under the glass tab bar, so nothing bleeds through at large sizes.
+    @ViewBuilder func firmBottomEdge() -> some View {
+        if #available(iOS 26.0, *) {
+            self.scrollEdgeEffectStyle(.hard, for: .bottom)
+        } else {
+            self
+        }
+    }
+}

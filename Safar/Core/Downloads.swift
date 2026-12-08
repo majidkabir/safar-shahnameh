@@ -19,6 +19,7 @@ final class Downloads: ObservableObject {
     @Published var failure: String?
 
     private var tasks: [String: Task<Void, Never>] = [:]
+    @Published private var allTask: Task<Void, Never>?
 
     nonisolated private static var root: URL {
         FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
@@ -74,6 +75,32 @@ final class Downloads: ObservableObject {
         }
     }
 
+    /// Every story that has audio, one after another (for listeners on weak connections).
+    func downloadAll(_ stories: [Story]) {
+        guard allTask == nil else { return }
+        let todo = stories.filter { !$0.episodes.isEmpty && state(of: $0) == .none }
+        guard !todo.isEmpty else { return }
+        allTask = Task { [weak self] in
+            for story in todo {
+                guard let self, !Task.isCancelled else { break }
+                self.download(story)
+                await self.tasks[story.id]?.value
+                if self.failure != nil { break }
+            }
+            self?.allTask = nil
+        }
+    }
+
+    var isDownloadingAll: Bool { allTask != nil }
+
+    func cancelAll() {
+        allTask?.cancel()
+        allTask = nil
+        for (id, task) in tasks { task.cancel(); running[id] = nil }
+        tasks = [:]
+        revision += 1
+    }
+
     func cancel(_ story: Story) {
         tasks[story.id]?.cancel()
         stop(story, failed: false)
@@ -88,6 +115,8 @@ final class Downloads: ObservableObject {
     }
 
     func removeAll() {
+        allTask?.cancel()
+        allTask = nil
         for task in tasks.values { task.cancel() }
         tasks = [:]
         running = [:]

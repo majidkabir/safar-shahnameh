@@ -23,6 +23,7 @@ struct JourneyView: View {
             }
             .padding(.horizontal, 18)
         }
+        .firmBottomEdge()
         .background { Color.parchment.ignoresSafeArea(); ManuscriptBackground().ignoresSafeArea() }
         .toolbar(.hidden, for: .navigationBar)
     }

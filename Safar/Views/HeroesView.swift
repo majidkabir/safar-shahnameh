@@ -23,6 +23,7 @@ struct HeroesView: View {
             .padding(.horizontal, 18)
             .padding(.bottom, 30)
         }
+        .firmBottomEdge()
         .background { Color.parchment.ignoresSafeArea(); ManuscriptBackground().ignoresSafeArea() }
         .toolbar(.hidden, for: .navigationBar)
     }
@@ -128,6 +129,7 @@ struct HeroView: View {
             .padding(.horizontal, 18)
             .padding(.bottom, 30)
         }
+        .firmBottomEdge()
         .background(Color.parchment.ignoresSafeArea())
         .navigationBarTitleDisplayMode(.inline)
     }

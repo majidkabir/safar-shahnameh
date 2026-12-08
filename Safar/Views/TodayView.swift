@@ -102,6 +102,7 @@ struct TodayView: View {
             .padding(.horizontal, 18)
             .padding(.bottom, 30)
         }
+        .firmBottomEdge()
         .background { Color.parchment.ignoresSafeArea(); ManuscriptBackground().ignoresSafeArea() }
         .toolbar(.hidden, for: .navigationBar)
         .task { renderShareImage() }
@@ -167,20 +168,33 @@ struct TodayView: View {
     /// Downloaded audio: how much space it takes, and a way to free it.
     private var storage: some View {
         let bytes = downloads.bytesOnDisk
-        return HStack(spacing: 12) {
+        return VStack(alignment: .leading, spacing: 12) {
             VStack(alignment: .leading, spacing: 3) {
                 Text("صدای ذخیره‌شده روی دستگاه").font(.headline).foregroundStyle(Color.ink)
-                Text(bytes > 0 ? bytes.faBytes : "هنوز داستانی دانلود نشده. از صفحهٔ هر داستان دانلود کنید.")
+                Text(bytes > 0 ? bytes.faBytes : "هنوز چیزی دانلود نشده. با دانلود، بی‌اینترنت هم می‌شنوید.")
                     .font(.footnote).foregroundStyle(Color.inkSoft)
             }
-            Spacer(minLength: 0)
-            if bytes > 0 {
-                Button("حذف همه", role: .destructive) { confirmClear = true }
-                    .font(.subheadline.weight(.semibold))
+            .accessibilityElement(children: .combine)
+            HStack(spacing: 10) {
+                if downloads.isDownloadingAll {
+                    Button { downloads.cancelAll() } label: {
+                        Label("در حال دانلود… لغو", systemImage: "stop.circle")
+                    }
+                } else {
+                    Button { downloads.downloadAll(catalog.journey) } label: {
+                        Label("دانلود همهٔ داستان‌ها", systemImage: "arrow.down.circle")
+                    }
+                }
+                Spacer(minLength: 0)
+                if bytes > 0 {
+                    Button("حذف همه", role: .destructive) { confirmClear = true }
+                }
             }
+            .font(.subheadline.weight(.semibold))
+            .tint(Color.accentInk)
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
         .card()
-        .accessibilityElement(children: .combine)
         .confirmationDialog("همهٔ صداهای دانلودشده حذف شود؟", isPresented: $confirmClear, titleVisibility: .visible) {
             Button("حذف همه", role: .destructive) { downloads.removeAll() }
         }
