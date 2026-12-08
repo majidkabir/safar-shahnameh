@@ -132,20 +132,19 @@ struct NowPlayingView: View {
             ManuscriptBackground(tint: .goldLight, opacity: 0.10).ignoresSafeArea()
             if let episode = player.episode, let story = player.story {
                 ScrollView {
-                VStack(spacing: 22) {
-                    Spacer(minLength: 10)
+                VStack(spacing: 18) {
                     if let painting = Paintings.image(for: story) {
                         Image(uiImage: painting)
                             .resizable()
                             .scaledToFill()
-                            .frame(width: 250, height: 250)
+                            .frame(width: 220, height: 220)
                             .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
                             .overlay(GoldFrame(radius: 18, inset: 5))
                             .accessibilityLabel(story.painting?.alt ?? "نگاره‌ای از شاهنامه")
                     } else {
                         ZStack {
-                            Shamse(points: 16, inner: 0.86).fill(Color.gold.opacity(0.18)).frame(width: 260, height: 260)
-                            Medallion(symbol: story.symbol, size: 190)
+                            Shamse(points: 16, inner: 0.86).fill(Color.gold.opacity(0.18)).frame(width: 220, height: 220)
+                            Medallion(symbol: story.symbol, size: 160)
                         }
                     }
                     VStack(spacing: 6) {
@@ -258,7 +257,7 @@ struct NowPlayingView: View {
                     Spacer(minLength: 10)
                 }
                 .padding(.horizontal, 28)
-                .padding(.top, 24)
+                .padding(.top, 28)
                 }
             }
         }

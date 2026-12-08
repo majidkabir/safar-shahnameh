@@ -135,23 +135,20 @@ struct TodayView: View {
     /// Calm, weekly: how many of the last seven days had some listening. No chains to break.
     private var streak: some View {
         let days = progress.daysThisWeek
-        return HStack(spacing: 14) {
-            HStack(spacing: 5) {
+        return VStack(alignment: .leading, spacing: 10) {
+            Text(days > 0 ? "این هفته \(days.fa) روز با شاهنامه" : "این هفته هنوز سفری نکرده‌ای")
+                .font(.headline).foregroundStyle(Color.ink)
+            HStack(spacing: 8) {
                 ForEach(0..<7, id: \.self) { i in
                     Shamse()
                         .fill(i < days ? Color.gold : Color.line)
-                        .frame(width: 14, height: 14)
+                        .frame(width: 18, height: 18)
                 }
             }
-            .environment(\.layoutDirection, .rightToLeft)
-            VStack(alignment: .leading, spacing: 3) {
-                Text(days > 0 ? "این هفته \(days.fa) روز با شاهنامه" : "این هفته هنوز سفری نکرده‌ای")
-                    .font(.headline).foregroundStyle(Color.ink)
-                Text("هر قدم، هر قدر کوچک، بخشی از سفر است.")
-                    .font(.footnote).foregroundStyle(Color.inkSoft)
-            }
-            Spacer(minLength: 0)
+            Text("هر قدم، هر قدر کوچک، بخشی از سفر است.")
+                .font(.footnote).foregroundStyle(Color.inkSoft)
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
         .card()
         .accessibilityElement(children: .combine)
     }

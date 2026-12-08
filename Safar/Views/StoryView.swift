@@ -26,6 +26,8 @@ struct StoryView: View {
             }
             .padding(.bottom, 30)
         }
+        // The lapis header runs up under the status bar instead of leaving a parchment band above it.
+        .ignoresSafeArea(edges: .top)
         .background(Color.parchment.ignoresSafeArea())
         .navigationBarTitleDisplayMode(.inline)
         .toolbarBackground(.hidden, for: .navigationBar)
@@ -60,7 +62,7 @@ struct StoryView: View {
                 DownloadButton(story: story)
             }
         }
-        .padding(.top, painting == nil ? 70 : 250)
+        .padding(.top, painting == nil ? 130 : 300)
         .padding(.bottom, 28)
         .frame(maxWidth: .infinity)
         .background {
@@ -71,7 +73,7 @@ struct StoryView: View {
                     Image(uiImage: painting)
                         .resizable()
                         .scaledToFill()
-                        .frame(height: 380)
+                        .frame(height: 440)
                         .clipped()
                         .overlay {
                             LinearGradient(colors: [.clear, .clear, Color.lapisDeep.opacity(0.85), .lapisDeep],
