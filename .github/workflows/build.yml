@@ -46,3 +46,4 @@ jobs:
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - run: python3 tools/tests/test_pipeline.py
       - run: python3 tools/tests/test_verses.py
+      - run: python3 tools/tests/test_catalog.py
