@@ -9,16 +9,19 @@ Code it runs: Drive folder `Shahname-tools/` (same as `tools/` in this repo).
    https://huggingface.co/pyannote/speaker-diarization-3.1 and https://huggingface.co/pyannote/segmentation-3.0,
    then create a **Read** token at https://huggingface.co/settings/tokens.
 2. **Anthropic** API key: https://console.anthropic.com/settings/keys
-3. **Drive token**, on your Mac:
+3. **Drive token** with your own OAuth client (Google Cloud project `rclone-shahname`, Desktop client `rclone`;
+   rclone's shared client hits Google's rate limit). Download the client JSON, then on your Mac:
    ```sh
-   brew install rclone
-   rclone authorize "drive"
+   brew install rclone jq
+   F=$(ls -t ~/Downloads/client_secret_*.json | head -1)
+   rclone authorize "drive" "$(jq -r .installed.client_id "$F")" "$(jq -r .installed.client_secret "$F")"
    ```
-   Log in in the browser; copy the JSON it prints (`{"access_token":...}`).
+   Log in (Google warns "unverified app": it's yours, click Continue); copy the JSON it prints.
 
 ## 2. RunPod (once)
 1. https://www.runpod.io → sign up → **Billing** → add $10.
-2. **Settings → Secrets** → create three secrets: `HF_TOKEN`, `ANTHROPIC_API_KEY`, `RCLONE_DRIVE_TOKEN` (the JSON).
+2. **Settings → Secrets** → create five secrets: `HF_TOKEN`, `ANTHROPIC_API_KEY`, `RCLONE_DRIVE_TOKEN` (the JSON),
+   `RCLONE_CLIENT_ID` and `RCLONE_CLIENT_SECRET` (from the client JSON: `jq -r .installed.client_id "$F"`, `.installed.client_secret`).
 
 ## 3. Start the pod
 **Pods → Deploy** → GPU **RTX 4090** (or RTX A5000) → template **RunPod PyTorch 2.4** →
@@ -30,9 +33,11 @@ Code it runs: Drive folder `Shahname-tools/` (same as `tools/` in this repo).
   | `HF_TOKEN` | `{{ RUNPOD_SECRET_HF_TOKEN }}` |
   | `ANTHROPIC_API_KEY` | `{{ RUNPOD_SECRET_ANTHROPIC_API_KEY }}` |
   | `RCLONE_DRIVE_TOKEN` | `{{ RUNPOD_SECRET_RCLONE_DRIVE_TOKEN }}` |
+  | `RCLONE_CLIENT_ID` | `{{ RUNPOD_SECRET_RCLONE_CLIENT_ID }}` |
+  | `RCLONE_CLIENT_SECRET` | `{{ RUNPOD_SECRET_RCLONE_CLIENT_SECRET }}` |
 - Container start command (paste as one line):
   ```
-  bash -c 'curl -fsSL https://rclone.org/install.sh | bash && RCLONE_CONFIG_GDRIVE_TYPE=drive RCLONE_CONFIG_GDRIVE_TOKEN="$RCLONE_DRIVE_TOKEN" rclone copy gdrive:Shahname-tools /workspace/tools && bash /workspace/tools/run_all.sh'
+  bash -c 'curl -fsSL https://rclone.org/install.sh | bash && RCLONE_CONFIG_GDRIVE_TYPE=drive RCLONE_CONFIG_GDRIVE_TOKEN="$RCLONE_DRIVE_TOKEN" RCLONE_CONFIG_GDRIVE_CLIENT_ID="$RCLONE_CLIENT_ID" RCLONE_CONFIG_GDRIVE_CLIENT_SECRET="$RCLONE_CLIENT_SECRET" rclone copy gdrive:Shahname-tools /workspace/tools && bash /workspace/tools/run_all.sh'
   ```
 → **Deploy On-Demand**. Done: when `Shahname-out/` in Drive has `catalog.json` and `review/yield.txt`, it's finished.
 

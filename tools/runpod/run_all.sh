@@ -7,6 +7,7 @@
 # Nothing with student audio leaves the pod: the pipeline deletes it, and the pod is removed at the end.
 set -euo pipefail
 : "${HF_TOKEN:?set HF_TOKEN}" "${ANTHROPIC_API_KEY:?set ANTHROPIC_API_KEY}" "${RCLONE_DRIVE_TOKEN:?set RCLONE_DRIVE_TOKEN}"
+: "${RCLONE_CLIENT_ID:?set RCLONE_CLIENT_ID}" "${RCLONE_CLIENT_SECRET:?set RCLONE_CLIENT_SECRET}"  # own Google OAuth client
 
 T=/workspace/tools
 W=/workspace/shahname
@@ -23,7 +24,8 @@ trap 'echo "== FAILED at line $LINENO"; finish' ERR
 
 apt-get update -qq && apt-get install -y -qq ffmpeg >/dev/null
 command -v rclone >/dev/null || curl -fsSL https://rclone.org/install.sh | bash >/dev/null
-export RCLONE_CONFIG_GDRIVE_TYPE=drive RCLONE_CONFIG_GDRIVE_SCOPE=drive RCLONE_CONFIG_GDRIVE_TOKEN="$RCLONE_DRIVE_TOKEN"
+export RCLONE_CONFIG_GDRIVE_TYPE=drive RCLONE_CONFIG_GDRIVE_SCOPE=drive RCLONE_CONFIG_GDRIVE_TOKEN="$RCLONE_DRIVE_TOKEN" \
+       RCLONE_CONFIG_GDRIVE_CLIENT_ID="$RCLONE_CLIENT_ID" RCLONE_CONFIG_GDRIVE_CLIENT_SECRET="$RCLONE_CLIENT_SECRET"
 
 pip install -q --upgrade pip
 pip install -q "torch==2.5.1" "torchaudio==2.5.1" --index-url https://download.pytorch.org/whl/cu124
