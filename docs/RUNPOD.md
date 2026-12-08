@@ -37,7 +37,7 @@ Code it runs: Drive folder `Shahname-tools/` (same as `tools/` in this repo).
   | `RCLONE_CLIENT_SECRET` | `{{ RUNPOD_SECRET_RCLONE_CLIENT_SECRET }}` |
 - Container start command (paste as one line):
   ```
-  bash -c 'curl -fsSL https://rclone.org/install.sh | bash && RCLONE_CONFIG_GDRIVE_TYPE=drive RCLONE_CONFIG_GDRIVE_TOKEN="$RCLONE_DRIVE_TOKEN" RCLONE_CONFIG_GDRIVE_CLIENT_ID="$RCLONE_CLIENT_ID" RCLONE_CONFIG_GDRIVE_CLIENT_SECRET="$RCLONE_CLIENT_SECRET" rclone copy gdrive:Shahname-tools /workspace/tools && bash /workspace/tools/run_all.sh'
+  bash -c 'apt-get update -qq && apt-get install -y -qq unzip >/dev/null && curl -fsSL https://rclone.org/install.sh | bash && RCLONE_CONFIG_GDRIVE_TYPE=drive RCLONE_CONFIG_GDRIVE_TOKEN="$RCLONE_DRIVE_TOKEN" RCLONE_CONFIG_GDRIVE_CLIENT_ID="$RCLONE_CLIENT_ID" RCLONE_CONFIG_GDRIVE_CLIENT_SECRET="$RCLONE_CLIENT_SECRET" rclone copy gdrive:Shahname-tools /workspace/tools && bash /workspace/tools/run_all.sh'
   ```
 → **Deploy On-Demand**. Done: when `Shahname-out/` in Drive has `catalog.json` and `review/yield.txt`, it's finished.
 
