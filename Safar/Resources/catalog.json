@@ -1,6 +1,6 @@
 {
  "version": 1,
- "audioBase": null,
+ "audioBase": "https://raw.githubusercontent.com/majidkabir/safar-shahnameh/audio/",
  "eras": [
   {
    "id": "myth",
@@ -290,7 +290,7 @@
       }
      ],
      "summaryEn": "After winning the polo and archery contests, Siyavash goes hunting with Afrasiyab, while Garsivaz slanders the Turanian king and tricks Siyavash into writing him a letter.",
-     "file": "episodes/siavash.1.m4a"
+     "file": "siavash.1.m4a"
     },
     {
      "id": "siavash.2",
@@ -341,7 +341,7 @@
       }
      ],
      "summaryEn": "After Siyavash wakes trembling from a dream of fire and water that he tells only Farangis, the teacher recaps his Turanian feats and Piran urges him to settle in Turan by marrying Jarireh, Piran's daughter.",
-     "file": "episodes/siavash.2.m4a"
+     "file": "siavash.2.m4a"
     },
     {
      "id": "siavash.3",
@@ -376,7 +376,7 @@
       }
      ],
      "summaryEn": "Piran carries Siyavash's secret marriage proposal to Afrasiyab, praising Afrasiyab's generosity and asking for his daughter Farangis's hand, which leaves Afrasiyab deep in worried thought.",
-     "file": "episodes/siavash.3.m4a"
+     "file": "siavash.3.m4a"
     },
     {
      "id": "siavash.4",
@@ -416,7 +416,7 @@
       }
      ],
      "summaryEn": "Afrasiyab objects to Siyavash marrying his daughter Farangis, fearing a prophecy and a foe's child, but Piran reassures him that their son will become a great king of both Iran and Turan.",
-     "file": "episodes/siavash.4.m4a"
+     "file": "siavash.4.m4a"
     },
     {
      "id": "siavash.5",
@@ -453,7 +453,7 @@
       }
      ],
      "summaryEn": "The teacher explains Siyavash's tearful plea to his father not to be misled, then Piran dresses at dawn and rides to Siyavash's palace to prepare for his proposal to Farangis.",
-     "file": "episodes/siavash.7.m4a"
+     "file": "siavash.7.m4a"
     },
     {
      "id": "siavash.6",
@@ -487,7 +487,7 @@
       }
      ],
      "summaryEn": "A teacher explains the verses in which Piran's wife Golshahr, a devoted caretaker of Siavash and Farangis, brings lavish gifts such as gold-woven cloth, jewels, crowns, carpets and a golden throne, and she explains the old vocabulary for each item.",
-     "file": "episodes/siavash.8.m4a"
+     "file": "siavash.8.m4a"
     },
     {
      "id": "siavash.7",
@@ -535,7 +535,7 @@
       }
      ],
      "summaryEn": "After a week of celebration, Siyavash and Piran praise Afrasiyab, who grants Siyavash a vast land stretching to China to build his own city; Siyavash joyfully sets out with his army and arrives at a beautiful, lush place by the sea.",
-     "file": "episodes/siavash.9.m4a"
+     "file": "siavash.9.m4a"
     },
     {
      "id": "siavash.8",
@@ -573,7 +573,7 @@
       }
      ],
      "summaryEn": "After marrying Farangis, Siyavash is given land in Turan, foresees with sorrow that his city Siyavashgerd will end up in Afrasiyab's hands, and the teacher explains the city's circular design, its murals, and its founding on the day Ard.",
-     "file": "episodes/siavash.15.m4a"
+     "file": "siavash.15.m4a"
     },
     {
      "id": "siavash.9",
@@ -626,7 +626,7 @@
       }
      ],
      "summaryEn": "The teacher explains that Siyavash, answering Piran's counsel, founds the circular, ancient and sacred city of Siyavashgerd (with 'gerd' meaning 'built'), which lasts until his son Khosrow's time, and that Afrasiyab then sends him an affectionate letter.",
-     "file": "episodes/siavash.10.m4a"
+     "file": "siavash.10.m4a"
     },
     {
      "id": "siavash.10",
@@ -679,7 +679,7 @@
       }
      ],
      "summaryEn": "The teacher places the founding of Siyavashgerd in Shahnameh's ancient, pre-Achaemenid era, then recounts how Afrasiyab, after Piran's praise of Siyavash, confides in his envious brother Garsivaz and sends him to inspect the city and Farangis's palaces.",
-     "file": "episodes/siavash.16.m4a"
+     "file": "siavash.16.m4a"
     },
     {
      "id": "siavash.11",
@@ -713,7 +713,7 @@
       }
      ],
      "summaryEn": "Siyavash shows off his skill before Garsivaz, then faces the Turanian champions Gorui Zereh and Damur in single combat, seizing Gorui by the belt.",
-     "file": "episodes/siavash.11.m4a"
+     "file": "siavash.11.m4a"
     },
     {
      "id": "siavash.12",
@@ -753,7 +753,7 @@
       }
      ],
      "summaryEn": "Afrasiyab's brother Garsivaz, jealous after watching Siyavash outshine the Turanian champions, returns and slanders him to the king, claiming he is secretly in touch with Iran's Kay Kavus, Rome and China; the teacher also recalls Afrasiyab's terrifying dream of Turan's destruction.",
-     "file": "episodes/siavash.17.m4a"
+     "file": "siavash.17.m4a"
     },
     {
      "id": "siavash.13",
@@ -808,7 +808,7 @@
       }
      ],
      "summaryEn": "The teacher recaps how Garsivaz, jealous of Siavash's grand city, poisons Afrasiyab's mind, and how Afrasiyab nonetheless invites Siavash and Farangis to Turan, while recalling Siavash's ominous arrival and Piran's welcome.",
-     "file": "episodes/siavash.12.m4a"
+     "file": "siavash.12.m4a"
     },
     {
      "id": "siavash.14",
@@ -843,7 +843,7 @@
       }
      ],
      "summaryEn": "Garsivaz poisons Afrasiyab's mind, saying a lion cub raised with care will still return to its nature, so Afrasiyab grows anxious and sends Garsivaz to invite Siyavash and his wife to visit, using friendly talk to cover his suspicion.",
-     "file": "episodes/siavash.18.m4a"
+     "file": "siavash.18.m4a"
     },
     {
      "id": "siavash.15",
@@ -880,7 +880,7 @@
       }
      ],
      "summaryEn": "Siyavash, tricked by Garsivaz's slander to Afrasiyab, has a terrifying dream and, foreseeing his unjust death in Turan, tells Farangis to name their unborn son Kay Khosrow, who will avenge him, and entrusts his horse Shabrang to serve only Khosrow.",
-     "file": "episodes/siavash.5.m4a"
+     "file": "siavash.5.m4a"
     },
     {
      "id": "siavash.16",
@@ -928,7 +928,7 @@
       }
      ],
      "summaryEn": "Siyavash meets Afrasiyab's army and tries to appease him, while Pilsam, Piran's younger brother, urges Afrasiyab not to act rashly and spill Siyavash's blood.",
-     "file": "episodes/siavash.6.m4a"
+     "file": "siavash.6.m4a"
     },
     {
      "id": "siavash.17",
@@ -951,7 +951,7 @@
       }
      ],
      "summaryEn": "Siyavash, betrayed by Garsivaz's schemes, is confronted by Afrasiyab's army and killed, while his pregnant wife Farangis pleads with her father in vain and is imprisoned in a dark dungeon.",
-     "file": "episodes/siavash.22.m4a"
+     "file": "siavash.22.m4a"
     },
     {
      "id": "siavash.18",
@@ -988,7 +988,7 @@
       }
      ],
      "summaryEn": "In this passage from Siyavash, Ferdowsi reflects on the impermanence of the world and, at around sixty, laments old age, lost wealth and strength, comparing the sixtieth year to a sword, a snare and an enemy that brings him face to face with death.",
-     "file": "episodes/siavash.13.m4a"
+     "file": "siavash.13.m4a"
     },
     {
      "id": "siavash.19",
@@ -1036,7 +1036,7 @@
       }
      ],
      "summaryEn": "After Siyavash is beheaded in Turan, Kay Kavus and the Iranians erupt in grief, while Piran pleads with Afrasiyab to spare the pregnant Farangis and her unborn child.",
-     "file": "episodes/siavash.14.m4a"
+     "file": "siavash.14.m4a"
     }
    ],
    "painting": {
@@ -1103,7 +1103,7 @@
       }
      ],
      "summaryEn": "The teacher explains how Piran, Afrasiyab's minister, secretly shelters Farangis, and how he dreams of Siyavash urging him to wake because the ideal king Key Khosrow is about to be born.",
-     "file": "episodes/kaykhosrow.24.m4a"
+     "file": "kaykhosrow.24.m4a"
     },
     {
      "id": "kaykhosrow.2",
@@ -1141,7 +1141,7 @@
       }
      ],
      "summaryEn": "Afrasiyab, remorseful over Siyavash's death, hears the prophecy about the newborn Kai Khosrow and has Piran hand him to shepherds in the mountains, and the teacher explains the mythic symbolism of shepherds and mountains, with Cyrus as a parallel.",
-     "file": "episodes/kaykhosrow.25.m4a"
+     "file": "kaykhosrow.25.m4a"
     },
     {
      "id": "kaykhosrow.3",
@@ -1179,7 +1179,7 @@
       }
      ],
      "summaryEn": "After Keykhosrow's birth, Piran, shaken by a dream of Siavash, vows to protect the infant from Afrasiyab, then Ferdowsi's moral reflection on the fleeting world is explained: seek inner peace and contentment, and enjoy what you have instead of hoarding.",
-     "file": "episodes/kaykhosrow.34.m4a"
+     "file": "kaykhosrow.34.m4a"
     },
     {
      "id": "kaykhosrow.4",
@@ -1233,7 +1233,7 @@
       }
      ],
      "summaryEn": "The teacher explains the battle lines of Turan and Iran, Afrasiab's fierce attack that routs Tus and the right wing, and Rostam's advance with Farāmarz to confront Afrasiab's kinsmen.",
-     "file": "episodes/siavash.19.m4a"
+     "file": "siavash.19.m4a"
     },
     {
      "id": "kaykhosrow.5",
@@ -1292,7 +1292,7 @@
       }
      ],
      "summaryEn": "The teacher explains the origin of the name Bistun (from Baghestan, 'place of the gods') and Behrouz's mighty horse. Then Pilsam vows to kill Rostam, Rostam urges Fariborz to avenge Siyavash, and Rostam's victory over Turan spreads, with defeated peoples bringing gifts and receiving his protection.",
-     "file": "episodes/kaykhosrow.27.m4a"
+     "file": "kaykhosrow.27.m4a"
     },
     {
      "id": "kaykhosrow.6",
@@ -1328,7 +1328,7 @@
       }
      ],
      "summaryEn": "Rostam unseats Afrasiab in battle, the Iranians settle in Turan for six years, and when Zavareh finds Siavash's hunting ground, Rostam resolves to plunder Turan in revenge.",
-     "file": "episodes/siavash.20.m4a"
+     "file": "siavash.20.m4a"
     },
     {
      "id": "kaykhosrow.7",
@@ -1363,7 +1363,7 @@
       }
      ],
      "summaryEn": "The teacher explains why Kay Khosrow, born of a mixed Iranian-Turanian union, is spared death and becomes a unifying ideal king, and then unpacks Ferdowsi's closing moral advice to renounce greed since everyone ends up in the grave.",
-     "file": "episodes/kaykhosrow.30.m4a"
+     "file": "kaykhosrow.30.m4a"
     },
     {
      "id": "kaykhosrow.8",
@@ -1422,7 +1422,7 @@
       }
      ],
      "summaryEn": "The teacher explains how Giv, following Goodarz's dream, enters Turan in disguise, speaking Turkish and killing anyone who cannot tell him of Kay Khosrow, and spends seven harsh years searching, after Ferdowsi's opening praise of God and his advice to enjoy what you have.",
-     "file": "episodes/siavash.21.m4a"
+     "file": "siavash.21.m4a"
     },
     {
      "id": "kaykhosrow.9",
@@ -1455,7 +1455,7 @@
       }
      ],
      "summaryEn": "After seven years of hardship searching in Turan, Giv finally finds Kay Khosrow by a spring, recognizes him by his royal birthmark, and is overjoyed; the teacher also explains the ancient 'seven climes' division of the world, with Iran at the center.",
-     "file": "episodes/kaykhosrow.32.m4a"
+     "file": "kaykhosrow.32.m4a"
     },
     {
      "id": "kaykhosrow.10",
@@ -1504,7 +1504,7 @@
       }
      ],
      "summaryEn": "Wandering in Turan, Giv rests by a stream and, doubting his dream, sees in a young man the royal glory and signs of kingship; he recognizes Kay Khosrow, who in turn recognizes Giv, saying his mother Farangis had told him of Goodarz's family.",
-     "file": "episodes/kaykhosrow.31.m4a"
+     "file": "kaykhosrow.31.m4a"
     },
     {
      "id": "kaykhosrow.11",
@@ -1538,7 +1538,7 @@
       }
      ],
      "summaryEn": "Farangis opens her hidden treasury to Giv, offering him everything, then Giv fiercely charges into the pursuing Turanian riders and defeats them with his mace and dagger.",
-     "file": "episodes/kaykhosrow.33.m4a"
+     "file": "kaykhosrow.33.m4a"
     },
     {
      "id": "kaykhosrow.12",
@@ -1581,7 +1581,7 @@
       }
      ],
      "summaryEn": "Giv finds Kay Khosrow in Turan, Kay Khosrow reclaims his father Siyavash's horse Shabrang, and they flee toward Iran with his mother Farangis while Piran sends a thousand Turanian warriors in pursuit, warning that if the pair reach Iran, Turan will be destroyed.",
-     "file": "episodes/kaykhosrow.1.m4a"
+     "file": "kaykhosrow.1.m4a"
     },
     {
      "id": "kaykhosrow.13",
@@ -1619,7 +1619,7 @@
       }
      ],
      "summaryEn": "After Giv spares Piran at Kay Khosrow's urging and sends him home bound and sworn to secrecy, Afrasiyab hears the news, flies into a rage, drives Piran away and begins to curse him in arrogance.",
-     "file": "episodes/kaykhosrow.28.m4a"
+     "file": "kaykhosrow.28.m4a"
     },
     {
      "id": "kaykhosrow.14",
@@ -1664,7 +1664,7 @@
       }
      ],
      "summaryEn": "Kay Khosrow, Giv and Farangis cross the Oxus miraculously on the royal horse despite the boatman's refusal, then in Iran Kay Khosrow beats rival Fariborz to the throne by conquering the sorcerers' fortress Dez-e Bahman and turning it into a fire temple.",
-     "file": "episodes/kaykhosrow.29.m4a"
+     "file": "kaykhosrow.29.m4a"
     },
     {
      "id": "kaykhosrow.15",
@@ -1707,7 +1707,7 @@
       }
      ],
      "summaryEn": "Recapping Kay Khosrow's arrival, the teacher explains how Kay Kavus makes him swear never to forgive Afrasiyab or forget Siyavash's murder, then lists the champion groups pledged to this vow: Kavusians led by Fariborz, Nowzarians led by Zarasb, and Goudarzians.",
-     "file": "episodes/kaykhosrow.2.m4a"
+     "file": "kaykhosrow.2.m4a"
     },
     {
      "id": "kaykhosrow.16",
@@ -1749,7 +1749,7 @@
       }
      ],
      "summaryEn": "The teacher continues listing Kay Khosrow's army divisions and their commanders, then explains how the heroes were registered in a roll and ordered out of the city to march on Turan at the start of the month of Mehr.",
-     "file": "episodes/kaykhosrow.3.m4a"
+     "file": "kaykhosrow.3.m4a"
     },
     {
      "id": "kaykhosrow.17",
@@ -1785,7 +1785,7 @@
       }
      ],
      "summaryEn": "Kay Khosrow opens the royal treasury to reward warriors, and Bijan, son of Giv, is the first to volunteer to fight the Turanian champion Palashan, taking the gifts and praising the king.",
-     "file": "episodes/kaykhosrow.4.m4a"
+     "file": "kaykhosrow.4.m4a"
     },
     {
      "id": "kaykhosrow.18",
@@ -1819,7 +1819,7 @@
       }
      ],
      "summaryEn": "Kay Khosrow orders a treasure of gold and silver cups, jewels, slaves and horses as a reward for whoever kills Tajav, Afrasiyab's son-in-law, then reviews Fariburz's army, which marches past under a sun-emblem banner as he wishes them a safe return.",
-     "file": "episodes/kaykhosrow.12.m4a"
+     "file": "kaykhosrow.12.m4a"
     },
     {
      "id": "kaykhosrow.19",
@@ -1870,7 +1870,7 @@
       }
      ],
      "summaryEn": "The teacher recounts how Kai Khosrow, avenging his father Siyavash, put Tus in command despite warning him to avoid Kalat fortress; Tus disobeyed, causing the death of Kai Khosrow's half-brother Forud and a night defeat, so Kai Khosrow replaced him with Fariborz.",
-     "file": "episodes/kaykhosrow.15.m4a"
+     "file": "kaykhosrow.15.m4a"
     },
     {
      "id": "kaykhosrow.20",
@@ -1955,7 +1955,7 @@
       }
      ],
      "summaryEn": "Rostam arrives and mourns with the Iranians, then Kay Khosrow registers his champions, sends Giv to burn Siavash's mountain of firewood on the border, and approves Rostam's plan to subdue the tribute-defying lands near Sistan.",
-     "file": "episodes/kaykhosrow.14.m4a"
+     "file": "kaykhosrow.14.m4a"
     },
     {
      "id": "kaykhosrow.21",
@@ -1995,7 +1995,7 @@
       }
      ],
      "summaryEn": "Fariborz scorns Bijan as hasty and inexperienced and refuses to hand over the Kaviani banner, so Bijan slices it in two, takes half, fights off the Turanians with his arrows, and rejoins the Iranian army.",
-     "file": "episodes/kaykhosrow.16.m4a"
+     "file": "kaykhosrow.16.m4a"
     },
     {
      "id": "kaykhosrow.22",
@@ -2038,7 +2038,7 @@
       }
      ],
      "summaryEn": "Prince Rivniz, Kay Kavus's beloved youngest son, is killed and the Iranians and Turanians fight bitterly over his crown, until Bahram, son of Goudarz, snatches it on his spear while only eight of Goudarz's sons survive.",
-     "file": "episodes/kaykhosrow.17.m4a"
+     "file": "kaykhosrow.17.m4a"
     },
     {
      "id": "kaykhosrow.23",
@@ -2078,7 +2078,7 @@
       }
      ],
      "summaryEn": "After the Iranians' defeat, Goudarz's son Bahram returns at night to the battlefield to retrieve his lost whip bearing his name, fearing disgrace, and ignores the warnings of his father Goudarz and his brother Giv, who offers him many jeweled whips, and Bahram is killed.",
-     "file": "episodes/kaykhosrow.18.m4a"
+     "file": "kaykhosrow.18.m4a"
     },
     {
      "id": "kaykhosrow.24",
@@ -2114,7 +2114,7 @@
       }
      ],
      "summaryEn": "The teacher explains the Persian code of honor around shared bread and salt, shows Piran trying to win over a rival warrior with a marriage offer and oath, then digresses into who the Kushan (Kashani) people and their king Kanishka were.",
-     "file": "episodes/kaykhosrow.19.m4a"
+     "file": "kaykhosrow.19.m4a"
     },
     {
      "id": "kaykhosrow.25",
@@ -2165,7 +2165,7 @@
       }
      ],
      "summaryEn": "The teacher explains Key Khosrow's reward for whoever brings Tajav's crown (with Bijan stepping forward), then recounts how Bahram, captured by Piran and refused a horse, was killed and honored with an embalmed burial, after which the Iranians fled and the Turanians celebrated.",
-     "file": "episodes/kaykhosrow.5.m4a"
+     "file": "kaykhosrow.5.m4a"
     },
     {
      "id": "kaykhosrow.26",
@@ -2201,7 +2201,7 @@
       }
      ],
      "summaryEn": "After the night battle, the scattered Iranians regroup and mourn their dead, and Giv's father Goudarz is told in a dream by Siavash to expect Rostam's help, while the Turanian Piran ignores Human's urging to attack and chooses to wait for the Iranians on the mountain to weaken.",
-     "file": "episodes/kaykhosrow.6.m4a"
+     "file": "kaykhosrow.6.m4a"
     },
     {
      "id": "kaykhosrow.27",
@@ -2249,7 +2249,7 @@
       }
      ],
      "summaryEn": "After Rostam mediates, Tus pledges to avenge the losses, Kay Khosrow is won over, pays the army's stipends, has an auspicious day chosen, and reviews the host before it marches out with the Kaviani banner.",
-     "file": "episodes/kaykhosrow.20.m4a"
+     "file": "kaykhosrow.20.m4a"
     },
     {
      "id": "kaykhosrow.28",
@@ -2302,7 +2302,7 @@
       }
      ],
      "summaryEn": "After the Iranians flee to Mount Hamavan, Piran approaches their camp, and the veteran Goodarz tells Tus that, starving and out of options, they must launch a night attack and either win or die.",
-     "file": "episodes/kaykhosrow.35.m4a"
+     "file": "kaykhosrow.35.m4a"
     },
     {
      "id": "kaykhosrow.29",
@@ -2368,7 +2368,7 @@
       }
      ],
      "summaryEn": "Trapped on Mount Hamavan, Tus's Iranians win a skirmish and appeal for help, so Kay Khosrow, voicing fear for Iran's survival, praises Rostam, loads him with treasure and arms, and sends him with a hundred thousand swordsmen under Fariborz.",
-     "file": "episodes/kaykhosrow.36.m4a"
+     "file": "kaykhosrow.36.m4a"
     },
     {
      "id": "kaykhosrow.30",
@@ -2450,7 +2450,7 @@
       }
      ],
      "summaryEn": "Rostam pledges to ride out against Turan, Kay Khosrow sees him off anxiously, and the teacher shows how Tus's dream of a shining candle echoes Ferdowsi's own dream in the Shahnameh's preface.",
-     "file": "episodes/kaykhosrow.37.m4a"
+     "file": "kaykhosrow.37.m4a"
     },
     {
      "id": "kaykhosrow.31",
@@ -2505,7 +2505,7 @@
       }
      ],
      "summaryEn": "A messenger brings Piran word from Afrasiyab that countless allied armies are arriving, led by the Chinese Khaqan and famed champions such as Kamus of Kashan, Kondor, Beyurd, Segsar and Shangul.",
-     "file": "episodes/kaykhosrow.7.m4a"
+     "file": "kaykhosrow.7.m4a"
     },
     {
      "id": "kaykhosrow.32",
@@ -2566,7 +2566,7 @@
       }
      ],
      "summaryEn": "Piran, pleased by the arrival of the Chinese Khaqan's army, tells Human he will go to welcome them and bow before the Khaqan, boasting that he will set Iranian heroes like Tus against rivals and destroy Iran's army; the Khaqan then embraces him, marvels at his stature, and seats him beside himself.",
-     "file": "episodes/kaykhosrow.8.m4a"
+     "file": "kaykhosrow.8.m4a"
     },
     {
      "id": "kaykhosrow.33",
@@ -2618,7 +2618,7 @@
       }
      ],
      "summaryEn": "The teacher explains how the Iranian commanders, unsettled by Turan's strange silence, hear Bizhan's despairing report of Afrasiyab's vast army and elephants, while they pin their hopes on Rostam's arrival.",
-     "file": "episodes/kaykhosrow.9.m4a"
+     "file": "kaykhosrow.9.m4a"
     },
     {
      "id": "kaykhosrow.34",
@@ -2702,7 +2702,7 @@
       }
      ],
      "summaryEn": "Surrounded by Turan and the Chinese Khaqan's forces on Mount Hamavan, the Iranians learn from a lookout that Rostam's army is coming to help, while the Turanian commanders debate whether to attack.",
-     "file": "episodes/kaykhosrow.10.m4a"
+     "file": "kaykhosrow.10.m4a"
     },
     {
      "id": "kaykhosrow.35",
@@ -2790,7 +2790,7 @@
       }
      ],
      "summaryEn": "As Turanian champions Kamus and the Khaqan boast of their vast army and golden spoils, Tus, ashamed of his defeat and the captured Iranian nobles, fears both the enemy and Rostam's rebuke as Foroborz's reinforcements approach.",
-     "file": "episodes/kaykhosrow.11.m4a"
+     "file": "kaykhosrow.11.m4a"
     },
     {
      "id": "kaykhosrow.36",
@@ -2811,7 +2811,7 @@
       }
      ],
      "summaryEn": "The teacher explains how Kamus, still arrogant and proud of his strength, mockingly tells the wise warrior to stop praising Rostam and the heroes of Sistan, and boasts that his banner alone would terrify any opponent.",
-     "file": "episodes/kaykhosrow.39.m4a"
+     "file": "kaykhosrow.39.m4a"
     },
     {
      "id": "kaykhosrow.37",
@@ -2877,7 +2877,7 @@
       }
      ],
      "summaryEn": "As Rostam's army nears, Goodarz rejoices and the armies line up; Giv breaks Kamus's spear in battle, but since only Tus is a true lancer, Tus rides out from the army's center to help Giv face Kamus.",
-     "file": "episodes/kaykhosrow.13.m4a"
+     "file": "kaykhosrow.13.m4a"
     },
     {
      "id": "kaykhosrow.38",
@@ -2921,7 +2921,7 @@
       }
      ],
      "summaryEn": "Besieged on Mount Hamavan, the outnumbered Iranians are relieved when Kay Khosrow's call brings Rostam, who comforts them and climbs the peak to survey the vast Turanian army and its foreign champions.",
-     "file": "episodes/kaykhosrow.21.m4a"
+     "file": "kaykhosrow.21.m4a"
     },
     {
      "id": "kaykhosrow.39",
@@ -2975,7 +2975,7 @@
       }
      ],
      "summaryEn": "Rostam reaches the Iranian camp and is greeted warmly by Goudarz, who praises him and mourns the losses. Rostam consoles him, rallies the heroes to avenge their dead, and meanwhile the Turanian Houman sees the new tents and wonders what reinforcements have arrived.",
-     "file": "episodes/kaykhosrow.38.m4a"
+     "file": "kaykhosrow.38.m4a"
     },
     {
      "id": "kaykhosrow.40",
@@ -3033,7 +3033,7 @@
       }
      ],
      "summaryEn": "From a mountaintop Rustam is awed by the vast enemy army and orders the drums sounded; the two armies line up across the plain, and the dust and terror of battle darken the sun.",
-     "file": "episodes/kaykhosrow.22.m4a"
+     "file": "kaykhosrow.22.m4a"
     },
     {
      "id": "kaykhosrow.41",
@@ -3092,7 +3092,7 @@
       }
      ],
      "summaryEn": "Kamus rallies the Turanian troops to fight with all they have, then the champions pair off in single combat, and the Turanian Ashkabus rides out and trades arrows with the Iranian Ruhham while the teacher explains the verses and word meanings.",
-     "file": "episodes/kaykhosrow.23.m4a"
+     "file": "kaykhosrow.23.m4a"
     },
     {
      "id": "kaykhosrow.42",
@@ -3156,7 +3156,7 @@
       }
      ],
      "summaryEn": "The teacher recounts how Ashkabus overpowers Rouhham, Rostam asks Tus to let him fight on foot, and both armies, including Kamus and the Khaqan of China, watch in awe, followed by a discussion of Rostam's mighty weapons and his famous tiger-skin armor.",
-     "file": "episodes/kaykhosrow.26.m4a"
+     "file": "kaykhosrow.26.m4a"
     }
    ],
    "painting": {
@@ -3257,7 +3257,7 @@
       }
      ],
      "summaryEn": "The teacher explains the origin of the name Shaghad (Rostam's half-brother) and introduces Azadsarv, the old storyteller descended from Sam, whose tales Ferdowsi drew on, via the lost book Nameh-ye Khosravan, for the story of Rostam's death.",
-     "file": "episodes/death-rostam.1.m4a"
+     "file": "death-rostam.1.m4a"
     },
     {
      "id": "death-rostam.2",
@@ -3307,7 +3307,7 @@
       }
      ],
      "summaryEn": "Rostam's half-brother Shaghad, born under an ill-omened prophecy, marries the king of Kabul's daughter, and together they lure Rostam to a hunting ground full of hidden poisoned spears, where he meets his death.",
-     "file": "episodes/death-rostam.2.m4a"
+     "file": "death-rostam.2.m4a"
     },
     {
      "id": "death-rostam.3",
@@ -3376,7 +3376,7 @@
       }
      ],
      "summaryEn": "Continuing the tale of Rostam and Shaghad, the teacher explains how Shaghad returns to Zabol, is welcomed by Zal and Rostam, and cunningly persuades Rostam not to march on Kabul by claiming the Kabul king regrets his actions and will send envoys to apologize.",
-     "file": "episodes/death-rostam.3.m4a"
+     "file": "death-rostam.3.m4a"
     },
     {
      "id": "death-rostam.4",
@@ -3441,7 +3441,7 @@
       }
      ],
      "summaryEn": "Shaghad and the king of Kabul dig a field of hidden pits for the hunt, and the teacher explains Ferdowsi's reflections on fate and three reasons why Rostam is destined to die this humiliating death.",
-     "file": "episodes/death-rostam.4.m4a"
+     "file": "death-rostam.4.m4a"
     },
     {
      "id": "death-rostam.5",
@@ -3514,7 +3514,7 @@
       }
      ],
      "summaryEn": "The teacher explains how Rostam's body is washed, perfumed, and prepared for burial with great honor, and notes Ferdowsi's lesson that doing good to others is what makes us live on.",
-     "file": "episodes/death-rostam.5.m4a"
+     "file": "death-rostam.5.m4a"
     },
     {
      "id": "death-rostam.6",
@@ -3548,7 +3548,7 @@
       }
      ],
      "summaryEn": "After Rostam's death, his mother Rudabeh mourns him for a year in Sistan, refusing food and sleep, while Zal scolds her for her grief and she grows frail and nearly loses her mind.",
-     "file": "episodes/death-rostam.6.m4a"
+     "file": "death-rostam.6.m4a"
     },
     {
      "id": "death-rostam.7",
@@ -3598,7 +3598,7 @@
       }
      ],
      "summaryEn": "As Goshtasp nears death he grieves for his son Esfandiyar, entrusts the throne to Bahman with Poshutan as his adviser, and Bahman begins his reign by giving gifts and vowing to avenge Esfandiyar's blood on Rostam's family.",
-     "file": "episodes/rostam-esfandiar.1.m4a"
+     "file": "rostam-esfandiar.1.m4a"
     },
     {
      "id": "death-rostam.8",
@@ -3658,7 +3658,7 @@
       }
      ],
      "summaryEn": "The teacher explains Zal's conciliatory reply to Bahman's envoy, asks why Bahman spares Zal, and introduces Bahman's marriage to his daughter Homay and his children, Sasan and Homay, noting variant accounts in other sources.",
-     "file": "episodes/rostam-esfandiar.2.m4a"
+     "file": "rostam-esfandiar.2.m4a"
     },
     {
      "id": "death-rostam.9",
@@ -3706,7 +3706,7 @@
       }
      ],
      "summaryEn": "The teacher explains how, in the Bahmannameh, Bahman imprisons Zal in an iron cage after his harsh words, and how Zal's son Faramarz, angered by this, marches out to fight Bahman in a fierce multi-day battle.",
-     "file": "episodes/zal-simorgh.1.m4a"
+     "file": "zal-simorgh.1.m4a"
     },
     {
      "id": "death-rostam.10",
@@ -3729,7 +3729,7 @@
       }
      ],
      "summaryEn": "The teacher compares the Bahman-nameh's account of Farāmarz's capture and hanging by King Bahman with the Shahnameh version, noting that Bahman's own commanders refused to bind him out of gratitude, and drawing the moral that lasting good fame comes from kindness rather than cruelty.",
-     "file": "episodes/zal-simorgh.2.m4a"
+     "file": "zal-simorgh.2.m4a"
     },
     {
      "id": "death-rostam.11",
@@ -3752,7 +3752,7 @@
       }
      ],
      "summaryEn": "After hanging Faramarz and imprisoning Zal, Bahman is counseled by the wise Peshotan to stop his cruelty and beware Rudabeh's curse, which leads him to release Zal and return to Iran.",
-     "file": "episodes/zal-rudabeh.1.m4a"
+     "file": "zal-rudabeh.1.m4a"
     }
    ],
    "painting": {
@@ -3827,7 +3827,7 @@
       }
      ],
      "summaryEn": "The teacher explains Ferdowsi's tale of Alexander's Iranian parentage through Darab's Roman wife, then Darab's invasion of Rome, the Romans' defeat, and Philip's letter urging peace so that a battle over Amorium can be avoided.",
-     "file": "episodes/eskandar.1.m4a"
+     "file": "eskandar.1.m4a"
     },
     {
      "id": "eskandar.2",
@@ -3859,7 +3859,7 @@
       }
      ],
      "summaryEn": "After his father Darab dies, the sharp-tongued young Darab's son Dara takes the throne and warns that everyone must keep their rightful place, while Alexander, hearing about Dara from his nobles, decides to go to him in disguise as an envoy with ten Greek interpreters.",
-     "file": "episodes/eskandar.6.m4a"
+     "file": "eskandar.6.m4a"
     },
     {
      "id": "eskandar.3",
@@ -3911,7 +3911,7 @@
       }
      ],
      "summaryEn": "Alexander sails from Jeddah to Egypt, where King Qabtun welcomes him warmly, and the teacher then recaps Alexander's and Dara's parentage before reading Dara III's proud, harsh accession speech.",
-     "file": "episodes/eskandar.5.m4a"
+     "file": "eskandar.5.m4a"
     },
     {
      "id": "eskandar.4",
@@ -3943,7 +3943,7 @@
       }
      ],
      "summaryEn": "Disguised as an envoy, Alexander is seated at Darius's court, wins the Persians' admiration, delivers his message that he seeks no war yet will not shy from battle, and cleverly keeps the gold wine cups, claiming they belong to the envoy.",
-     "file": "episodes/eskandar.7.m4a"
+     "file": "eskandar.7.m4a"
     },
     {
      "id": "eskandar.5",
@@ -3986,7 +3986,7 @@
       }
      ],
      "summaryEn": "Disguised as his own envoy, Alexander is recognized at Darius's feast by Persian messengers who once demanded tribute from Rome, and they warn the king that he has come to size up Darius's army and throne.",
-     "file": "episodes/eskandar.10.m4a"
+     "file": "eskandar.10.m4a"
     },
     {
      "id": "eskandar.6",
@@ -4032,7 +4032,7 @@
       }
      ],
      "summaryEn": "After a second crushing defeat by Alexander, Darius retreats to Jahrom and Estakhr, mourns his lost soldiers, gathers his nobles, and declares that an honorable death is better than a shameful life under Roman domination.",
-     "file": "episodes/eskandar.11.m4a"
+     "file": "eskandar.11.m4a"
     },
     {
      "id": "eskandar.7",
@@ -4074,7 +4074,7 @@
       }
      ],
      "summaryEn": "Alexander takes Persepolis and offers amnesty to all who submit, while the defeated Darius flees to Kerman, mourns his army's losses, and blames fate.",
-     "file": "episodes/eskandar.12.m4a"
+     "file": "eskandar.12.m4a"
     },
     {
      "id": "eskandar.8",
@@ -4135,7 +4135,7 @@
       }
      ],
      "summaryEn": "After his third defeat by Alexander, Darius flees toward Kerman and writes a letter asking for peace, but his two own ministers, hoping for Alexander's reward, stab him, and his army abandons him.",
-     "file": "episodes/eskandar.13.m4a"
+     "file": "eskandar.13.m4a"
     },
     {
      "id": "eskandar.9",
@@ -4179,7 +4179,7 @@
       }
      ],
      "summaryEn": "Alexander angrily rejects the two ministers who killed Darius and cradles the dying king's head, then the lesson recaps his wonders and arrives at Haroum, a city ruled entirely by women.",
-     "file": "episodes/eskandar.14.m4a"
+     "file": "eskandar.14.m4a"
     },
     {
      "id": "eskandar.10",
@@ -4241,7 +4241,7 @@
       }
      ],
      "summaryEn": "Dying Darius asks Alexander to marry his daughter Roshanak so their son will preserve Iran's ancient faith, fire temples, festivals and social order, and Alexander accepts this counsel.",
-     "file": "episodes/eskandar.16.m4a"
+     "file": "eskandar.16.m4a"
     },
     {
      "id": "eskandar.11",
@@ -4284,7 +4284,7 @@
       }
      ],
      "summaryEn": "After Darius dies in his arms, Alexander mourns, buries him with full Persian rites, and wins the Iranians' acceptance as king, while the teacher notes that the Alexander of legend is far from the historical figure.",
-     "file": "episodes/eskandar.17.m4a"
+     "file": "eskandar.17.m4a"
     },
     {
      "id": "eskandar.12",
@@ -4330,7 +4330,7 @@
       }
      ],
      "summaryEn": "The teacher opens Book Seven of the Shahnameh with Alexander's accession: he claims to be a just king who will waive tribute for five years, and he has a scribe write a consoling letter to Roshanak's mother, honoring Darius's dying wish that he marry Roshanak.",
-     "file": "episodes/eskandar.24.m4a"
+     "file": "eskandar.24.m4a"
     },
     {
      "id": "eskandar.13",
@@ -4365,7 +4365,7 @@
       }
      ],
      "summaryEn": "Alexander, following Darius's dying wish, sends letters and lavish gifts to Roshanak and her mother, and the teacher explains the verses on lineage (gowhar), skill (honar), and the ideal noble bride.",
-     "file": "episodes/eskandar.25.m4a"
+     "file": "eskandar.25.m4a"
     },
     {
      "id": "eskandar.14",
@@ -4423,7 +4423,7 @@
       }
      ],
      "summaryEn": "Roshanak is brought to Alexander's court, and after a week of talking with her he sees only dignity, modesty and wisdom in her and chooses to marry her, while the teacher also reflects on why the Iranians' hearts were full of blood (their disapproval of giving Iranian daughters to foreigners) and on how names like Rostam and Alexander become archetypes.",
-     "file": "episodes/eskandar.26.m4a"
+     "file": "eskandar.26.m4a"
     },
     {
      "id": "eskandar.15",
@@ -4466,7 +4466,7 @@
       }
      ],
      "summaryEn": "Having conquered Iran, Alexander marches toward India and writes to King Kaid, who replies by boasting of four unique treasures, so Alexander sends nine wise envoys to verify them.",
-     "file": "episodes/eskandar.27.m4a"
+     "file": "eskandar.27.m4a"
     },
     {
      "id": "eskandar.16",
@@ -4520,7 +4520,7 @@
       }
      ],
      "summaryEn": "The teacher explains the verses describing the Indian king's daughter being sent to Alexander in a lavish howdah on an elephant, praising her beauty and her curled hair as a fine example of poetic aetiology, and recalls that she is the first of four precious gifts meant to appease Alexander.",
-     "file": "episodes/eskandar.28.m4a"
+     "file": "eskandar.28.m4a"
     },
     {
      "id": "eskandar.17",
@@ -4566,7 +4566,7 @@
       }
      ],
      "summaryEn": "After the episode of the maiden, Alexander tests the Indian philosopher by sending him a jar of ox-fat and a golden cup of cold water that never empties, and the sage explains that it was made by astrologers and works like a magnet.",
-     "file": "episodes/eskandar.29.m4a"
+     "file": "eskandar.29.m4a"
     },
     {
      "id": "eskandar.18",
@@ -4602,7 +4602,7 @@
       }
      ],
      "summaryEn": "After hiding Kaid's treasures, Alexander marches toward Fur of Kannauj and sends a stern letter demanding submission, but Fur answers with a defiant, angry reply, setting the two kings on course for war.",
-     "file": "episodes/eskandar.21.m4a"
+     "file": "eskandar.21.m4a"
     },
     {
      "id": "eskandar.19",
@@ -4636,7 +4636,7 @@
       }
      ],
      "summaryEn": "After receiving Fur's reply, Alexander picks young, experienced commanders and assembles a vast multinational army of Iranians, Romans, Egyptians and others, plus sixty astrologers and sages, to march against the Indian king.",
-     "file": "episodes/eskandar.22.m4a"
+     "file": "eskandar.22.m4a"
     },
     {
      "id": "eskandar.20",
@@ -4667,7 +4667,7 @@
       }
      ],
      "summaryEn": "Facing Porus's war elephants, Alexander has his blacksmiths build fiery iron horses and riders filled with burning naphtha, a clever trick he approves of.",
-     "file": "episodes/eskandar.23.m4a"
+     "file": "eskandar.23.m4a"
     },
     {
      "id": "eskandar.21",
@@ -4731,7 +4731,7 @@
       }
      ],
      "summaryEn": "The teacher covers grammar on collective nouns, Alexander's reply to Qaydafe about the glass palace, and a Hafez ghazal, then begins Alexander's battle against Fur of Kannauj, where fire-lit oil sets the enemy's war elephants fleeing in panic.",
-     "file": "episodes/eskandar.31.m4a"
+     "file": "eskandar.31.m4a"
     },
     {
      "id": "eskandar.22",
@@ -4778,7 +4778,7 @@
       }
      ],
      "summaryEn": "The teacher explains how Alexander challenges Porus to single combat to spare their armies, how Ferdowsi interjects with advice to enjoy life, and how Alexander, after victory in India, sets out toward the Kaaba at a vividly described dawn.",
-     "file": "episodes/eskandar.32.m4a"
+     "file": "eskandar.32.m4a"
     },
     {
      "id": "eskandar.23",
@@ -4817,7 +4817,7 @@
       }
      ],
      "summaryEn": "Alexander arrives near Mecca and is welcomed by Nasr, the city's chief, who tells him how the descendants of Ishmael lost Yemen and the Hejaz to the tyrant Qahtan and then to Khuzaʿa, who strayed from justice and God.",
-     "file": "episodes/eskandar.33.m4a"
+     "file": "eskandar.33.m4a"
     },
     {
      "id": "eskandar.24",
@@ -4851,7 +4851,7 @@
       }
      ],
      "summaryEn": "Recapping Alexander's journey to the Kaaba, the teacher explains how he met Nasr, learned of the tyrant Khuza'a ruling Yemen, removed him, rewarded the locals generously, and then set out for Egypt, after a note on Ferdowsi's own age of seventy-two as he turns to the Arsacids.",
-     "file": "episodes/eskandar.4.m4a"
+     "file": "eskandar.4.m4a"
     },
     {
      "id": "eskandar.25",
@@ -4911,7 +4911,7 @@
       }
      ],
      "summaryEn": "Alexander frees Hejaz and Yemen from oppression, honors the descendants of Ishmael, and lavishly rewards Nasr and the poor; the teacher then recalls his disguised visit to Queen Qaydafeh, who sees through him, and she calmly sends him home safely.",
-     "file": "episodes/eskandar.34.m4a"
+     "file": "eskandar.34.m4a"
     },
     {
      "id": "eskandar.26",
@@ -4945,7 +4945,7 @@
       }
      ],
      "summaryEn": "Disguised as 'Baytaqun' with ten trusted Roman companions, Alexander travels toward Queen Qaydafa's court, and he is awestruck by its jeweled, golden splendor and quietly praises God.",
-     "file": "episodes/eskandar.30.m4a"
+     "file": "eskandar.30.m4a"
     },
     {
      "id": "eskandar.27",
@@ -5018,7 +5018,7 @@
       }
      ],
      "summaryEn": "Alexander, now trusting Queen Qaydafeh, visits her court at dawn, where she, grieving her son's death, lays a trap in a forest ambush—but she senses his hidden intentions and smiles secretly.",
-     "file": "episodes/eskandar.35.m4a"
+     "file": "eskandar.35.m4a"
     },
     {
      "id": "eskandar.28",
@@ -5038,7 +5038,7 @@
       }
      ],
      "summaryEn": "The teacher describes Alexander returning anxious and uneasy after Queen Qaydafe recognized who he really was, recounting the exchange between them and the start of their pact.",
-     "file": "episodes/eskandar.36.m4a"
+     "file": "eskandar.36.m4a"
     },
     {
      "id": "eskandar.29",
@@ -5068,7 +5068,7 @@
       }
      ],
      "summaryEn": "After the Brahmans' city, Alexander reaches a sea-coast land whose cross-dressing, fish-eating people speak no known language, and he spots a huge golden fish; a philosopher urges that an expendable man go instead, so about thirty Romans and Persians set out in a boat, only for the monster to swallow the boat and vanish beneath the waves.",
-     "file": "episodes/eskandar.8.m4a"
+     "file": "eskandar.8.m4a"
     },
     {
      "id": "eskandar.30",
@@ -5098,7 +5098,7 @@
       }
      ],
      "summaryEn": "Alexander's army defeats the unarmed, stone-throwing Narmpayan, then reaches a towering mountain where locals warn that fire-breathing, venomous dragons (likely symbolizing a volcano) make passage impossible.",
-     "file": "episodes/eskandar.9.m4a"
+     "file": "eskandar.9.m4a"
     },
     {
      "id": "eskandar.31",
@@ -5128,7 +5128,7 @@
       }
      ],
      "summaryEn": "The teacher explains how the queen of the women of Harum warns Alexander that fighting women brings only shame, whether he wins or loses, and then links these warrior women to the Greek myth of the Amazons, which may have reached the East through Alexander romances.",
-     "file": "episodes/eskandar.15.m4a"
+     "file": "eskandar.15.m4a"
     },
     {
      "id": "eskandar.32",
@@ -5171,7 +5171,7 @@
       }
      ],
      "summaryEn": "The teacher argues that Dhul-Qarnayn is Cyrus the Great rather than Alexander, then recounts Alexander's march west to a great city of red-faced, yellow-haired warriors who bow to him.",
-     "file": "episodes/eskandar.18.m4a"
+     "file": "eskandar.18.m4a"
     },
     {
      "id": "eskandar.33",
@@ -5209,7 +5209,7 @@
       }
      ],
      "summaryEn": "Emerging from the darkness, Alexander reaches a shining mountain where giant green birds speak to him in Greek, warning that worldly ambition is fleeting and that even the highest rise ends in decay; the teacher links the talking birds to ancient Avestan myth and to poets' habit of voicing their own lives through allegory.",
-     "file": "episodes/eskandar.20.m4a"
+     "file": "eskandar.20.m4a"
     },
     {
      "id": "eskandar.34",
@@ -5275,7 +5275,7 @@
       }
      ],
      "summaryEn": "Khezr finds the water of life and Alexander loses him in the darkness, then meets a talking bird on a mountain who answers his questions about life, joy and wisdom.",
-     "file": "episodes/eskandar.19.m4a"
+     "file": "eskandar.19.m4a"
     },
     {
      "id": "eskandar.35",
@@ -5355,7 +5355,7 @@
       }
      ],
      "summaryEn": "Alexander falls ill in Babylon and writes his mother a consoling letter; after his death the army mourns with rites, embalming, and Ferdowsi's reflection on the fleeting world.",
-     "file": "episodes/eskandar.2.m4a"
+     "file": "eskandar.2.m4a"
     },
     {
      "id": "eskandar.36",
@@ -5402,7 +5402,7 @@
       }
      ],
      "summaryEn": "After Alexander's death, Ferdowsi laments old age and blames fate, but the teacher explains he has Time answer back: humans hold power and responsibility themselves, and only God is the true source of remedy and creation.",
-     "file": "episodes/eskandar.3.m4a"
+     "file": "eskandar.3.m4a"
     }
    ],
    "painting": {
@@ -5464,7 +5464,7 @@
       }
      ],
      "summaryEn": "The teacher explains the elephant and fire-temple symbolism in Babak's dreams about Sasan, then Sasan's descent from Bahman and the Kayanids, after which Babak weeps and has royal robes and a horse prepared for Sasan.",
-     "file": "episodes/ardashir.4.m4a"
+     "file": "ardashir.4.m4a"
     },
     {
      "id": "ardashir.2",
@@ -5522,7 +5522,7 @@
       }
      ],
      "summaryEn": "Ardavan writes to Babak praising his clever, eloquent son Ardeshir and inviting him to court; Babak leaves the choice to Ardeshir, replies with a letter, and the fifteen-year-old is warmly received and given lodging beside Ardavan's throne.",
-     "file": "episodes/ardashir.5.m4a"
+     "file": "ardashir.5.m4a"
     },
     {
      "id": "ardashir.3",
@@ -5576,7 +5576,7 @@
       }
      ],
      "summaryEn": "The teacher explains how Ardavan, angered when Ardashir outdid his son on the hunt, sent him off to tend the herds. She then reads and explains the verses introducing Ardavan's favored maid Gulnar, who falls in love with Ardashir, and compares how women fall in love through sight and through hearing in the Shahnameh.",
-     "file": "episodes/ardashir.1.m4a"
+     "file": "ardashir.1.m4a"
     },
     {
      "id": "ardashir.4",
@@ -5622,7 +5622,7 @@
       }
      ],
      "summaryEn": "Under cover of night, Ardeshir and Golnar, carrying treasure from Ardavan's vault, leave the drunken guards behind and ride swiftly on two saddled horses toward Pars.",
-     "file": "episodes/ardashir.2.m4a"
+     "file": "ardashir.2.m4a"
     },
     {
      "id": "ardashir.5",
@@ -5677,7 +5677,7 @@
       }
      ],
      "summaryEn": "Ardavan grows suspicious and angry when his beloved maid Golnar fails to appear, and the teacher then recaps Babak's dream and the story of Sasan, Darius's descendant who ended up as a shepherd.",
-     "file": "episodes/ardashir.3.m4a"
+     "file": "ardashir.3.m4a"
     },
     {
      "id": "ardashir.6",
@@ -5794,7 +5794,7 @@
       }
      ],
      "summaryEn": "The teacher explains how Ardeshir defeats the worm-queen's champion Haftvad, whose fortress falls and whose death leads to Ardeshir's crowning as the first Sasanian king, with Ferdowsi's reflection on the fleeting nature of the world.",
-     "file": "episodes/ardashir.17.m4a"
+     "file": "ardashir.17.m4a"
     },
     {
      "id": "ardashir.7",
@@ -5864,7 +5864,7 @@
       }
      ],
      "summaryEn": "After defeating the worm (a symbol of Ahriman) and taking Haftvad, Ardashir is crowned Shahanshah and boasts of his justice, then kills Ardavan and marries his daughter to find his treasure, while her brothers send a messenger with poison.",
-     "file": "episodes/ardashir.18.m4a"
+     "file": "ardashir.18.m4a"
     },
     {
      "id": "ardashir.8",
@@ -5928,7 +5928,7 @@
       }
      ],
      "summaryEn": "Ardeshir tests the look-alike boys with a polo ball to find his own son, then pardons Ardavan's daughter, and the teacher notes the chief priest's identity (Tansar) across sources.",
-     "file": "episodes/ardashir.6.m4a"
+     "file": "ardashir.6.m4a"
     },
     {
      "id": "ardashir.9",
@@ -6004,7 +6004,7 @@
       }
      ],
      "summaryEn": "Ardashir founds cities, mints coins and has the young Shapur educated as a future king, then keeps him close as an adviser while constantly fighting enemies who rise up one after another.",
-     "file": "episodes/ardashir.9.m4a"
+     "file": "ardashir.9.m4a"
     },
     {
      "id": "ardashir.10",
@@ -6136,7 +6136,7 @@
       }
      ],
      "summaryEn": "Ardeshir, enraged by the astrologer's message about Mehrak's line, orders a search for the girl; meanwhile Shapur, out hunting, reaches a village, is impressed by a girl who effortlessly draws a heavy bucket from the well, and promises not to harm her if she tells him her true lineage.",
-     "file": "episodes/ardashir.10.m4a"
+     "file": "ardashir.10.m4a"
     },
     {
      "id": "ardashir.11",
@@ -6247,7 +6247,7 @@
       }
      ],
      "summaryEn": "Shapur's son Ormazd, born to Mehrak's daughter, grows into a matchless seven-year-old and boldly charges into the polo field, snatching the ball from before King Ardeshir and stunning the crowd.",
-     "file": "episodes/ardashir.11.m4a"
+     "file": "ardashir.11.m4a"
     },
     {
      "id": "ardashir.12",
@@ -6319,7 +6319,7 @@
       }
      ],
      "summaryEn": "While hunting, Ardashir sees young Ormazd bravely fetch the polo ball and learns he is his own grandson, born of Mehrak Nushzad's daughter and Prince Shapur, and he joyfully accepts him as heir.",
-     "file": "episodes/ardashir.12.m4a"
+     "file": "ardashir.12.m4a"
     },
     {
      "id": "ardashir.13",
@@ -6392,7 +6392,7 @@
       }
      ],
      "summaryEn": "Ardashir, walking to his throne with his young grandson, sets out his plans for governing: he trains scribes, helps the poor, warns that he will punish officials who extort the weak, and praises justice as the way to keep the kingdom and one's heart prosperous.",
-     "file": "episodes/ardashir.13.m4a"
+     "file": "ardashir.13.m4a"
     },
     {
      "id": "ardashir.14",
@@ -6469,7 +6469,7 @@
       }
      ],
      "summaryEn": "After taking the throne, Ardeshir advises that wise, experienced people be given authority and that capable young men replace the old only on merit, then builds up his army through training, a register of fighters and rewards, and sets rules for conduct in war.",
-     "file": "episodes/ardashir.14.m4a"
+     "file": "ardashir.14.m4a"
     },
     {
      "id": "ardashir.15",
@@ -6517,7 +6517,7 @@
       }
      ],
      "summaryEn": "Ardeshir advises his army commander on battle conduct: don't start the war but never be slack, keep the center firm while the wings fight, spare the surrendering, and encourage the troops.",
-     "file": "episodes/ardashir.15.m4a"
+     "file": "ardashir.15.m4a"
     },
     {
      "id": "ardashir.16",
@@ -6618,7 +6618,7 @@
       }
      ],
      "summaryEn": "The teacher explains Ferdowsi's point that a just king like Ardashir lives on through his good name, then recaps the story of the worm of Haftvad and Ardashir's decision to destroy this inner enemy before the outer one.",
-     "file": "episodes/ardashir.16.m4a"
+     "file": "ardashir.16.m4a"
     },
     {
      "id": "ardashir.17",
@@ -6734,7 +6734,7 @@
       }
      ],
      "summaryEn": "The teacher recounts how King Ardashir, after years of rule, gathers Iran's nobles and gives a speech urging faith in God, justice, and good deeds, and reminds them that worldly power fades and only a good name remains.",
-     "file": "episodes/ardashir.19.m4a"
+     "file": "ardashir.19.m4a"
     },
     {
      "id": "ardashir.18",
@@ -6823,7 +6823,7 @@
       }
      ],
      "summaryEn": "After Ardashir conquers the world, the teacher explains the poet's warning on the world's impermanence and Ardashir's counsel to nobles and people: be devout, honest and loyal to a just king, who must in turn care for his subjects.",
-     "file": "episodes/ardashir.20.m4a"
+     "file": "ardashir.20.m4a"
     },
     {
      "id": "ardashir.19",
@@ -6902,7 +6902,7 @@
       }
      ],
      "summaryEn": "Ardashir advises that fear and shame before God, justice, and the subjects' happiness secure a king's rule, then the wise old Khorrad arrives and praises his justice.",
-     "file": "episodes/ardashir.21.m4a"
+     "file": "ardashir.21.m4a"
     },
     {
      "id": "ardashir.20",
@@ -6942,7 +6942,7 @@
       }
      ],
      "summaryEn": "A wise man praises Ardeshir for protecting the land and bringing justice, then at seventy-eight the ailing king summons his son Shapur and gives him final advice about justice and wisdom.",
-     "file": "episodes/ardashir.22.m4a"
+     "file": "ardashir.22.m4a"
     },
     {
      "id": "ardashir.21",
@@ -6988,7 +6988,7 @@
       }
      ],
      "summaryEn": "The teacher explains Ardashir's counsel to his son Shapur: fortune is like a horse that may be either tame or unruly, so he urges him to join faith with wisdom, to see that religion and just kingship go together, and to avoid greed for wealth.",
-     "file": "episodes/ardashir.23.m4a"
+     "file": "ardashir.23.m4a"
     },
     {
      "id": "ardashir.22",
@@ -7038,7 +7038,7 @@
       }
      ],
      "summaryEn": "On his deathbed at seventy-eight, Ardashir advises his son Shapur to rule justly, guard his treasure and kingdom, keep ignorant and base-born people away from power, and not grieve over their bad news.",
-     "file": "episodes/ardashir.7.m4a"
+     "file": "ardashir.7.m4a"
     },
     {
      "id": "ardashir.23",
@@ -7076,7 +7076,7 @@
       }
      ],
      "summaryEn": "The teacher explains Ardashir's advice to his son Shapur: keep common people out of statecraft, don't hunt for others' faults, avoid hypocritical piety (as in Saadi's Golestan story), listen well, speak with care, and prepare for war when a flattering enemy fears you.",
-     "file": "episodes/ardashir.8.m4a"
+     "file": "ardashir.8.m4a"
     }
    ]
   },
@@ -7109,7 +7109,7 @@
       }
      ],
      "summaryEn": "Bahram Gur's slave girl Fitna scorns his skill at sewing hooves to ears, saying it comes only from practice; ordered executed, she is hidden by a shepherd and daily carries a growing calf up to the roof, then carries the full-grown cow up before Bahram to prove her point.",
-     "file": "episodes/bahram-gur.1.m4a"
+     "file": "bahram-gur.1.m4a"
     }
    ],
    "painting": {
@@ -10688,7 +10688,7 @@
      "hasVerse": false
     }
    ],
-   "file": "episodes/aside.1.m4a"
+   "file": "aside.1.m4a"
   },
   {
    "id": "aside.2",
@@ -10704,7 +10704,7 @@
      "hasVerse": false
     }
    ],
-   "file": "episodes/aside.2.m4a"
+   "file": "aside.2.m4a"
   },
   {
    "id": "aside.3",
@@ -10720,7 +10720,7 @@
      "hasVerse": false
     }
    ],
-   "file": "episodes/aside.3.m4a"
+   "file": "aside.3.m4a"
   },
   {
    "id": "aside.4",
@@ -10736,7 +10736,7 @@
      "hasVerse": false
     }
    ],
-   "file": "episodes/aside.4.m4a"
+   "file": "aside.4.m4a"
   },
   {
    "id": "aside.5",
@@ -10752,7 +10752,7 @@
      "hasVerse": false
     }
    ],
-   "file": "episodes/aside.5.m4a"
+   "file": "aside.5.m4a"
   },
   {
    "id": "aside.6",
@@ -10768,7 +10768,7 @@
      "hasVerse": false
     }
    ],
-   "file": "episodes/aside.6.m4a"
+   "file": "aside.6.m4a"
   },
   {
    "id": "aside.7",
@@ -10784,7 +10784,7 @@
      "hasVerse": false
     }
    ],
-   "file": "episodes/aside.7.m4a"
+   "file": "aside.7.m4a"
   },
   {
    "id": "aside.8",
@@ -10800,7 +10800,7 @@
      "hasVerse": false
     }
    ],
-   "file": "episodes/aside.8.m4a"
+   "file": "aside.8.m4a"
   },
   {
    "id": "aside.9",
@@ -10816,7 +10816,7 @@
      "hasVerse": false
     }
    ],
-   "file": "episodes/aside.9.m4a"
+   "file": "aside.9.m4a"
   },
   {
    "id": "aside.10",
@@ -10832,7 +10832,7 @@
      "hasVerse": false
     }
    ],
-   "file": "episodes/aside.10.m4a"
+   "file": "aside.10.m4a"
   },
   {
    "id": "aside.11",
@@ -10848,7 +10848,7 @@
      "hasVerse": false
     }
    ],
-   "file": "episodes/aside.11.m4a"
+   "file": "aside.11.m4a"
   },
   {
    "id": "aside.12",
@@ -10867,7 +10867,7 @@
      "hasVerse": false
     }
    ],
-   "file": "episodes/aside.12.m4a"
+   "file": "aside.12.m4a"
   },
   {
    "id": "aside.13",
@@ -10886,7 +10886,7 @@
      "hasVerse": false
     }
    ],
-   "file": "episodes/aside.13.m4a"
+   "file": "aside.13.m4a"
   },
   {
    "id": "aside.14",
@@ -10902,7 +10902,7 @@
      "hasVerse": false
     }
    ],
-   "file": "episodes/aside.14.m4a"
+   "file": "aside.14.m4a"
   },
   {
    "id": "aside.15",
@@ -10920,7 +10920,7 @@
      "hasVerse": false
     }
    ],
-   "file": "episodes/aside.15.m4a"
+   "file": "aside.15.m4a"
   },
   {
    "id": "aside.16",
@@ -10936,7 +10936,7 @@
      "hasVerse": false
     }
    ],
-   "file": "episodes/aside.16.m4a"
+   "file": "aside.16.m4a"
   },
   {
    "id": "aside.17",
@@ -10952,7 +10952,7 @@
      "hasVerse": false
     }
    ],
-   "file": "episodes/aside.17.m4a"
+   "file": "aside.17.m4a"
   },
   {
    "id": "aside.18",
@@ -10968,7 +10968,7 @@
      "hasVerse": false
     }
    ],
-   "file": "episodes/aside.18.m4a"
+   "file": "aside.18.m4a"
   },
   {
    "id": "aside.19",
@@ -10984,7 +10984,7 @@
      "hasVerse": false
     }
    ],
-   "file": "episodes/aside.19.m4a"
+   "file": "aside.19.m4a"
   },
   {
    "id": "aside.20",
@@ -11000,7 +11000,7 @@
      "hasVerse": false
     }
    ],
-   "file": "episodes/aside.20.m4a"
+   "file": "aside.20.m4a"
   },
   {
    "id": "aside.21",
@@ -11016,7 +11016,7 @@
      "hasVerse": false
     }
    ],
-   "file": "episodes/aside.21.m4a"
+   "file": "aside.21.m4a"
   },
   {
    "id": "aside.22",
@@ -11032,7 +11032,7 @@
      "hasVerse": false
     }
    ],
-   "file": "episodes/aside.22.m4a"
+   "file": "aside.22.m4a"
   },
   {
    "id": "aside.23",
@@ -11050,7 +11050,7 @@
      "hasVerse": false
     }
    ],
-   "file": "episodes/aside.23.m4a"
+   "file": "aside.23.m4a"
   },
   {
    "id": "aside.24",
@@ -11066,7 +11066,7 @@
      "hasVerse": false
     }
    ],
-   "file": "episodes/aside.24.m4a"
+   "file": "aside.24.m4a"
   },
   {
    "id": "aside.25",
@@ -11082,7 +11082,7 @@
      "hasVerse": false
     }
    ],
-   "file": "episodes/aside.25.m4a"
+   "file": "aside.25.m4a"
   },
   {
    "id": "aside.26",
@@ -11098,7 +11098,7 @@
      "hasVerse": false
     }
    ],
-   "file": "episodes/aside.26.m4a"
+   "file": "aside.26.m4a"
   },
   {
    "id": "aside.27",
@@ -11114,7 +11114,7 @@
      "hasVerse": false
     }
    ],
-   "file": "episodes/aside.27.m4a"
+   "file": "aside.27.m4a"
   },
   {
    "id": "aside.28",
@@ -11130,7 +11130,7 @@
      "hasVerse": false
     }
    ],
-   "file": "episodes/aside.28.m4a"
+   "file": "aside.28.m4a"
   }
  ]
 }

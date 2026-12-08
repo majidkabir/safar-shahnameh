@@ -9,6 +9,8 @@ gives its position. tools/episodes/overrides.json corrects the few the matcher c
 import collections, json, pathlib, re, statistics, sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
+# Audio lives on the repo's `audio` branch, one flat file per episode (named by the pipeline's episode id).
+AUDIO_BASE = "https://raw.githubusercontent.com/majidkabir/safar-shahnameh/audio/"
 sys.path.insert(0, str(ROOT / "tools/verses"))
 from build_verses import couplets  # noqa: E402
 
@@ -56,6 +58,7 @@ def main(pipeline_path, corpus_path):
     filed = collections.defaultdict(list)
     for s in pipe["stories"]:
         for e in s.get("episodes", []):
+            e["file"] = e["file"].rsplit("/", 1)[-1]
             pos = ov["pos"].get(e["id"]) or position(" ".join(c.get("text") or "" for c in e["clips"]), idx)
             if pos is None:
                 sys.exit(f"cannot place {e['id']}: add it to overrides.json pos")
@@ -68,6 +71,9 @@ def main(pipeline_path, corpus_path):
                 e["title"] = e["title"].replace(a, b)
         s["episodes"] = eps
     app["asides"] = pipe.get("asides", [])
+    for a in app["asides"]:
+        a["file"] = a["file"].rsplit("/", 1)[-1]
+    app["audioBase"] = AUDIO_BASE
     for k in ("narrator", "narratorTitle"):
         if pipe.get(k):
             app[k] = pipe[k]

@@ -33,6 +33,13 @@ class CatalogTests(unittest.TestCase):
             self.assertTrue(s["characters"], s["id"])
             self.assertGreater(len(s["summary"]), 60, s["id"])
 
+    def test_episodes_have_audio(self):
+        self.assertTrue(CATALOG["audioBase"].startswith("https://"))
+        eps = [e for s in CATALOG["stories"] for e in s["episodes"]] + CATALOG.get("asides", [])
+        for e in eps:
+            self.assertTrue(e.get("file") and "/" not in e["file"], e["id"])
+            self.assertGreater(sum(c["duration"] for c in e["clips"]), 10, e["id"])
+
 
 if __name__ == "__main__":
     unittest.main()
