@@ -13,11 +13,11 @@ enum Paintings {
         return image
     }
 
-    /// The credit line in Persian. All current paintings are from the Shah Tahmasp Shahnameh at the Met.
+    /// The credit line in Persian: the manuscript, the museum, and that it is public domain.
     static func creditFa(_ painting: Painting) -> String {
-        if painting.credit.contains("Tahmasp") && painting.credit.contains("Met") {
-            return "نگاره از شاهنامهٔ شاه‌طهماسبی · موزهٔ متروپولیتن · مالکیت عمومی"
-        }
+        guard painting.credit.contains("The Met") else { return painting.credit }
+        if painting.credit.contains("Tahmasp") { return "نگاره از شاهنامهٔ شاه‌طهماسبی · موزهٔ متروپولیتن · مالکیت عمومی" }
+        if painting.credit.contains("Great Mongol") { return "نگاره از شاهنامهٔ بزرگ ایلخانی · موزهٔ متروپولیتن · مالکیت عمومی" }
         return painting.credit
     }
 }

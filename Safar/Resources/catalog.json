@@ -62,7 +62,13 @@
    "symbol": "flame.fill",
    "characters": [],
    "summary": "هوشنگ با پرتاب سنگ به ماری، آتش را از دل سنگ پدید می‌آورد و جشن سده را بنیان می‌گذارد. آهنگری و کشاورزی نیز از روزگار او آغاز می‌شود.",
-   "episodes": []
+   "episodes": [],
+   "painting": {
+    "file": "hushang",
+    "credit": "The Feast of Sada, Shahnama of Shah Tahmasp, ca. 1525. The Met, public domain",
+    "url": "https://www.metmuseum.org/art/collection/search/452111",
+    "alt": "نگارهٔ «جشن سده»: هوشنگ و همراهانش گرد آتشی که از برخورد دو سنگ پدید آمد."
+   }
   },
   {
    "id": "tahmuras",
@@ -117,7 +123,13 @@
     "zahhak"
    ],
    "summary": "فریدون ضحاک را در کوه دماوند به بند می‌کشد و جهان را میان سه پسرش، سلم و تور و ایرج، بخش می‌کند. رشک برادران به کشته شدن ایرج می‌انجامد و منوچهر کین او را می‌گیرد.",
-   "episodes": []
+   "episodes": [],
+   "painting": {
+    "file": "fereydun",
+    "credit": "Faridun Embraces Manuchihr, Shahnama of Shah Tahmasp, ca. 1525. The Met, public domain",
+    "url": "https://www.metmuseum.org/art/collection/search/452114",
+    "alt": "نگاره‌ای از فریدون که نوه‌اش منوچهر را در آغوش می‌گیرد."
+   }
   },
   {
    "id": "zal-simorgh",
@@ -129,7 +141,13 @@
     "simorgh"
    ],
    "summary": "زال سپیدموی زاده می‌شود و پدرش سام او را در کوه البرز رها می‌کند. سیمرغ او را در آشیانهٔ خود می‌پرورد و هنگام بازگشت، پری از خود به او می‌دهد.",
-   "episodes": []
+   "episodes": [],
+   "painting": {
+    "file": "zal-simorgh",
+    "credit": "Zal in the Simurgh's Nest, Great Mongol Shahnama, ca. 1330–40. The Met, public domain",
+    "url": "https://www.metmuseum.org/art/collection/search/452627",
+    "alt": "نگاره‌ای از زالِ نوزاد در آشیانهٔ سیمرغ بر فراز کوه البرز."
+   }
   },
   {
    "id": "zal-rudabeh",
@@ -146,9 +164,9 @@
    "episodes": [],
    "painting": {
     "file": "zal-rudabeh",
-    "credit": "Manuchihr Welcomes Sam, Shahnama of Shah Tahmasp, ca. 1525. The Met, public domain",
-    "url": "https://www.metmuseum.org/art/collection/search/452118",
-    "alt": "نگاره‌ای از دربار منوچهر که سام را می‌پذیرد؛ درباریان در جامه‌های رنگارنگ."
+    "credit": "Rudaba Makes a Ladder of Her Tresses, Shahnama of Shah Tahmasp, ca. 1525–30. The Met, public domain",
+    "url": "https://www.metmuseum.org/art/collection/search/452116",
+    "alt": "نگاره‌ای از رودابه که گیسوی بلندش را از بام کاخ فرومی‌آویزد تا زال بالا بیاید."
    }
   },
   {
@@ -162,7 +180,13 @@
     "kavus"
    ],
    "summary": "رستم برای رهاندن کاووس از بند دیوان مازندران، از هفت خوان پرخطر می‌گذرد و در پایان دیو سپید را از پای درمی‌آورد.",
-   "episodes": []
+   "episodes": [],
+   "painting": {
+    "file": "haft-khan",
+    "credit": "Rustam's Fourth Course, He Cleaves a Witch, Shahnama of Shah Tahmasp, ca. 1525–30. The Met, public domain",
+    "url": "https://www.metmuseum.org/art/collection/search/452126",
+    "alt": "نگارهٔ خوان چهارم: رستم زن جادو را با شمشیر از میان دو نیم می‌کند."
+   }
   },
   {
    "id": "rostam-sohrab",
@@ -176,7 +200,13 @@
     "rakhsh"
    ],
    "summary": "سهراب، پسر رستم و تهمینه، در توران بزرگ می‌شود و برای یافتن پدر به ایران لشکر می‌کشد. پدر و پسر یکدیگر را نمی‌شناسند و سهراب به دست رستم کشته می‌شود.",
-   "episodes": []
+   "episodes": [],
+   "painting": {
+    "file": "rostam-sohrab",
+    "credit": "Rustam Pained Before Kai Kavus, Shahnama of Shah Tahmasp, ca. 1525–30. The Met, public domain",
+    "url": "https://www.metmuseum.org/art/collection/search/452131",
+    "alt": "نگاره‌ای از رستمِ رنجیده در بارگاه کاووس شاه، پیش از نبرد با سهراب."
+   }
   },
   {
    "id": "siavash",
@@ -211,7 +241,13 @@
     "rostam"
    ],
    "summary": "کیخسرو، پسر سیاوش، با یاری گیو به ایران می‌آید و به پادشاهی می‌رسد. او کین پدر را از افراسیاب می‌گیرد و در اوج شکوه از جهان کناره می‌گیرد.",
-   "episodes": []
+   "episodes": [],
+   "painting": {
+    "file": "kaykhosrow",
+    "credit": "Kai Khusrau is Discovered by Giv, Shahnama of Shah Tahmasp, ca. 1525–30. The Met, public domain",
+    "url": "https://www.metmuseum.org/art/collection/search/452141",
+    "alt": "نگاره‌ای از گیو که پس از سال‌ها جست‌وجو کیخسرو را در توران می‌یابد."
+   }
   },
   {
    "id": "bijan-manijeh",
@@ -280,7 +316,13 @@
    "symbol": "globe.asia.australia.fill",
    "characters": [],
    "summary": "اسکندر بر دارا پیروز می‌شود و به جست‌وجوی آب حیات تا سرزمین تاریکی می‌رود؛ داستانی دربارهٔ قدرت، مرگ و ناپایداری جهان.",
-   "episodes": []
+   "episodes": [],
+   "painting": {
+    "file": "eskandar",
+    "credit": "The Funeral of Iskandar, Great Mongol Shahnama, ca. 1330–40. The Met, public domain",
+    "url": "https://www.metmuseum.org/art/collection/search/452659",
+    "alt": "نگارهٔ سوگ اسکندر: تابوت او در میان سوگواران، و مادرش که بر آن می‌گرید."
+   }
   },
   {
    "id": "ardashir",
@@ -313,7 +355,13 @@
    "symbol": "checkerboard.rectangle",
    "characters": [],
    "summary": "انوشیروان دادگر با وزیر خردمندش بزرگمهر کشور را اداره می‌کند. شطرنج از هند می‌رسد و بزرگمهر بازی نرد را در پاسخ می‌سازد.",
-   "episodes": []
+   "episodes": [],
+   "painting": {
+    "file": "anushirvan",
+    "credit": "Buzurjmihr Appears at Nushirvan's Fifth Assembly, Shahnama of Shah Tahmasp, ca. 1530–35. The Met, public domain",
+    "url": "https://www.metmuseum.org/art/collection/search/452178",
+    "alt": "نگاره‌ای از بزرگمهر در پنجمین انجمن دانایان در بارگاه نوشیروان."
+   }
   },
   {
    "id": "khosrow-shirin",
@@ -322,7 +370,13 @@
    "symbol": "sparkles",
    "characters": [],
    "summary": "خسرو پرویز پس از فراز و فرودهای بسیار به پادشاهی می‌رسد و با شیرین پیوند می‌بندد؛ اما پایان کار او در زندان رقم می‌خورد.",
-   "episodes": []
+   "episodes": [],
+   "painting": {
+    "file": "khosrow-shirin",
+    "credit": "The Angel Surush Rescues Khusrau Parviz from a Cul-de-sac, Shahnama of Shah Tahmasp, ca. 1530–35. The Met, public domain",
+    "url": "https://www.metmuseum.org/art/collection/search/452182",
+    "alt": "نگاره‌ای از سروش، فرشتهٔ ایزدی، که خسروپرویز را از تنگنای کوه می‌رهاند."
+   }
   },
   {
    "id": "yazdgerd",
