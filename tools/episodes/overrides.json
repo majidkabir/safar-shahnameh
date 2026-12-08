@@ -1,5 +1,5 @@
 {
- "_doc": "Corrections to the pipeline's story matching. move: episode -> story. pos: couplet index (0-based, Ganjoor order) for episodes where she reads too few verses to locate them automatically.",
+ "_doc": "Corrections to the pipeline's story matching. move: episode -> story. pos: couplet index (0-based, Ganjoor order) for episodes where she reads too few verses to locate them automatically. join: pipeline episodes played as one (first id keeps the episode; audio joined by join_audio.py). title: fixed titles. asides: the only asides the app shows, with their titles (poetry readings and literary notes; remarks about the present day and personal chat are left out).",
  "move": {
   "zal-simorgh.1": "death-rostam",
   "zal-simorgh.2": "death-rostam",
@@ -27,5 +27,39 @@
   "eskandar.36": 29990,
   "bahram-gur.1": 34000,
   "siavash.7": 8700
+ },
+ "join": [
+  [
+   "zal-simorgh.1",
+   "zal-simorgh.2",
+   "zal-rudabeh.1"
+  ],
+  [
+   "eskandar.35",
+   "eskandar.36"
+  ]
+ ],
+ "title": {
+  "zal-simorgh.1": "فرامرز و بهمن؛ بند و رهایی زال",
+  "siavash.15": "سیاوش‌گرد و پیشگویی سیاوش",
+  "eskandar.35": "قیدافه اسکندر را می‌شناسد"
+ },
+ "asides": {
+  "aside.1": "غزل حافظ: طایر دولت اگر باز گذاری بکند",
+  "aside.3": "غزل حافظ: شاهدان گر دلبری زین سان کنند",
+  "aside.4": "غزل حافظ: دلبر برفت و دلشدگان را خبر نکرد",
+  "aside.6": "نکته‌ای از گلستان سعدی",
+  "aside.8": "حافظ: نقد صوفی نه همه صافی بی‌غش باشد",
+  "aside.10": "غزل حافظ: سحر بلبل حکایت با صبا کرد",
+  "aside.12": "پنج گنج نظامی و شرفنامه",
+  "aside.13": "نظامی و آرایه‌های ادبی",
+  "aside.15": "حافظ از دل می‌گوید",
+  "aside.17": "غزل حافظ: شراب بی‌غش و ساقی خوش دو دام رهند",
+  "aside.21": "غزل حافظ: بود آیا که در میکده‌ها بگشایند",
+  "aside.23": "غزل حافظ: عکس روی تو چو در آینهٔ جام افتاد",
+  "aside.24": "حکایتی از مولانا",
+  "aside.25": "غزل حافظ: خسروا گوی فلک در خم چوگان تو باد",
+  "aside.27": "غزل حافظ: روز وصل دوستداران یاد باد",
+  "aside.28": "پرسش‌ها و پاسخ‌های ناسازگار"
  }
 }

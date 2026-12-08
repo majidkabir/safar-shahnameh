@@ -10,6 +10,7 @@ struct JourneyView: View {
             VStack(spacing: 28) {
                 header
                 if let item = continueItem { ContinueCard(story: item.0, episode: item.1) }
+                if !lectures.isEmpty { lectureShelf }
                 ForEach(catalog.data.eras) { era in
                     VStack(spacing: 18) {
                         EraBanner(era: era, index: catalog.data.eras.firstIndex(of: era) ?? 0)
@@ -29,8 +30,8 @@ struct JourneyView: View {
     }
 
     private var header: some View {
-        let stories = catalog.journey
-        let done = stories.filter(progress.isDone).count
+        let lessons = catalog.journey.flatMap(\.episodes)
+        let heard = lessons.filter { progress.completed.contains($0.id) }.count
         return VStack(spacing: 6) {
             Text("سفر شاهنامه")
                 .font(Fonts.nastaliq(40))
@@ -45,12 +46,12 @@ struct JourneyView: View {
             }
             ViewThatFits(in: .horizontal) {
                 HStack(spacing: 16) {
-                    Stat(value: "\(done.fa) از \(stories.count.fa)", label: "داستان")
+                    Stat(value: "\(heard.fa) از \(lessons.count.fa)", label: "درس")
                     Divider().frame(height: 28)
                     Stat(value: "\(progress.daysThisWeek.fa) از \(7.fa)", label: "روز این هفته", icon: "sun.max.fill")
                 }
                 VStack(spacing: 6) {
-                    Stat(value: "\(done.fa) از \(stories.count.fa)", label: "داستان")
+                    Stat(value: "\(heard.fa) از \(lessons.count.fa)", label: "درس")
                     Stat(value: "\(progress.daysThisWeek.fa) از \(7.fa)", label: "روز این هفته", icon: "sun.max.fill")
                 }
             }
@@ -60,14 +61,37 @@ struct JourneyView: View {
         .frame(maxWidth: .infinity)
     }
 
-    /// The first story not finished yet: where the traveller is now.
-    private var currentStory: Story? { catalog.journey.first { !progress.isDone($0) } }
+    /// Where the traveller is now: the story of the lesson to hear next.
+    private var currentStory: Story? { continueItem?.0 }
 
+    /// The lesson in progress, otherwise the next one not heard yet. Stories without recordings are
+    /// passed over, so a new listener starts at the first lesson there is.
     private var continueItem: (Story, Episode)? {
         if let id = progress.lastEpisode, let found = catalog.episode(id),
            !progress.completed.contains(found.1.id) { return found }
-        guard let story = currentStory, let episode = progress.nextEpisode(in: story) else { return nil }
-        return (story, episode)
+        for story in catalog.journey {
+            if let episode = story.episodes.first(where: { !progress.completed.contains($0.id) }) { return (story, episode) }
+        }
+        return nil
+    }
+
+    /// The stories she teaches in these recordings.
+    private var lectures: [Story] { catalog.journey.filter { $0.episodes.count > 1 } }
+
+    private var lectureShelf: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            SectionTitle("درس‌گفتارها")
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 12) {
+                    ForEach(lectures) { story in
+                        NavigationLink(value: Route.story(story.id)) { LectureCard(story: story) }
+                            .buttonStyle(.plain)
+                    }
+                }
+                .padding(.horizontal, 18)
+            }
+            .padding(.horizontal, -18)
+        }
     }
 }
 
@@ -97,7 +121,7 @@ struct ContinueCard: View {
     var body: some View {
         let isCurrent = player.episode == episode
         let info = VStack(alignment: .leading, spacing: 4) {
-            Text("ادامهٔ سفر").font(.caption.weight(.semibold)).foregroundStyle(Color.vermilion)
+            Text(progress.lastEpisode == nil ? "نخستین درس" : "ادامهٔ سفر").font(.caption.weight(.semibold)).foregroundStyle(Color.vermilion)
             Text(story.title).font(.headline).foregroundStyle(Color.ink)
             Text(episode.title).font(.subheadline).foregroundStyle(Color.inkSoft)
                 .lineLimit(typeSize.isAccessibilitySize ? 3 : 1)
@@ -206,6 +230,36 @@ private struct EraPath: View {
     }
 }
 
+/// One taught story on the home shelf: its painting, how much there is to hear, how far you are.
+private struct LectureCard: View {
+    let story: Story
+    @EnvironmentObject private var progress: ProgressStore
+
+    var body: some View {
+        let fraction = progress.fraction(of: story)
+        VStack(alignment: .leading, spacing: 8) {
+            ZStack {
+                LinearGradient(colors: [.lapis, .lapisDeep], startPoint: .top, endPoint: .bottom)
+                if let painting = Paintings.image(for: story) {
+                    Image(uiImage: painting).resizable().scaledToFill()
+                } else {
+                    Medallion(symbol: story.symbol, size: 64)
+                }
+            }
+            .frame(width: 168, height: 118)
+            .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+            Text(story.title).font(.headline).foregroundStyle(Color.ink).lineLimit(1)
+            Text("\(story.episodes.count.fa) درس · \(Format.minutes(story.duration))")
+                .font(.caption).foregroundStyle(Color.inkSoft).lineLimit(1)
+            ProgressView(value: fraction).tint(progress.isDone(story) ? .gold : .vermilion)
+        }
+        .frame(width: 168, alignment: .leading)
+        .card(padding: 10)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("\(story.title)، \(story.episodes.count.fa) درس، \(Format.minutes(story.duration))، \(Int(fraction * 100).fa) درصد شنیده شده")
+    }
+}
+
 private struct StoryNode: View {
     let story: Story
     let size: CGFloat
@@ -234,6 +288,17 @@ private struct StoryNode: View {
             Medallion(symbol: story.symbol, image: Paintings.image(for: story), size: size, done: done)
         }
         .frame(width: size + 12, height: size + 12)
+        // Stories she teaches in the recordings carry a headphone mark.
+        .overlay(alignment: .bottomTrailing) {
+            if !story.episodes.isEmpty {
+                Image(systemName: "headphones")
+                    .font(.caption.weight(.bold))
+                    .foregroundStyle(Color.lapisDeep)
+                    .frame(width: 26, height: 26)
+                    .background(LinearGradient(colors: [.goldLight, .gold], startPoint: .top, endPoint: .bottom), in: Circle())
+                    .overlay(Circle().strokeBorder(Color.card, lineWidth: 2))
+            }
+        }
         .overlay(alignment: .top) {
             Text(story.title)
                 .font(.subheadline.weight(.semibold))
@@ -247,6 +312,7 @@ private struct StoryNode: View {
         }
         .onAppear { if isCurrent { pulse = true } }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(story.title)، \(Int(fraction * 100).fa) درصد شنیده شده")
+        .accessibilityLabel(story.episodes.isEmpty ? "\(story.title)، بدون درس صوتی"
+                            : "\(story.title)، \(story.episodes.count.fa) درس، \(Int(fraction * 100).fa) درصد شنیده شده")
     }
 }

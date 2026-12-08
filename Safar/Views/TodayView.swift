@@ -96,7 +96,7 @@ struct TodayView: View {
                 SectionTitle("تنظیمات").padding(.top, 6)
                 reminder
                 setting("بیت‌ها با خط نسخ", detail: "نستعلیق زیباست؛ نسخ برای بعضی خواناتر است.", isOn: $naskh)
-                setting("خلاصهٔ انگلیسی قسمت‌ها", detail: "یک جملهٔ انگلیسی زیر نام هر قسمت، برای کسانی که فارسی‌شان ضعیف‌تر است.",
+                setting("خلاصهٔ انگلیسی درس‌ها", detail: "یک جملهٔ انگلیسی زیر نام هر درس، برای کسانی که فارسی‌شان ضعیف‌تر است.",
                         isOn: $showEnglish)
                 storage
             }
@@ -230,14 +230,14 @@ struct TodayView: View {
     }
 }
 
-/// «حاشیه‌های استاد»: her personal stories and tangents.
+/// «غزل‌خوانی و نکته‌ها»: the poems she reads in class beside the Shahnameh, and her literary notes.
 private struct AsidesShelf: View {
     let story: Story
     @EnvironmentObject private var player: Player
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            SectionTitle("حاشیه‌های استاد")
+            SectionTitle("غزل‌خوانی و نکته‌ها")
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 12) {
                     ForEach(story.episodes) { episode in
@@ -245,12 +245,12 @@ private struct AsidesShelf: View {
                             VStack(alignment: .leading, spacing: 8) {
                                 Image(systemName: "quote.opening").font(.title3).foregroundStyle(Color.gold)
                                 Text(episode.title).font(.subheadline.weight(.semibold)).foregroundStyle(Color.ink)
-                                    .lineLimit(2).multilineTextAlignment(.leading)
+                                    .lineLimit(3).multilineTextAlignment(.leading)
                                 Spacer(minLength: 0)
                                 Label(Format.minutes(episode.duration), systemImage: "play.fill")
                                     .font(.caption).foregroundStyle(Color.inkSoft)
                             }
-                            .frame(width: 150, height: 120, alignment: .topLeading)
+                            .frame(width: 170, height: 130, alignment: .topLeading)
                             .card(padding: 12)
                         }
                         .buttonStyle(.plain)

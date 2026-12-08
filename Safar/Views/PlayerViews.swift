@@ -134,35 +134,18 @@ struct NowPlayingView: View {
             LinearGradient(colors: [.lapis, .lapisDeep], startPoint: .top, endPoint: .bottom).ignoresSafeArea()
             ManuscriptBackground(tint: .goldLight, opacity: 0.10).ignoresSafeArea()
             if let episode = player.episode, let story = player.story {
-                ScrollView {
-                VStack(spacing: 18) {
-                    if let painting = Paintings.image(for: story) {
-                        Image(uiImage: painting)
-                            .resizable()
-                            .scaledToFill()
-                            .frame(width: 220, height: 220)
-                            .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
-                            .overlay(GoldFrame(radius: 18, inset: 5))
-                            .accessibilityLabel(story.painting?.alt ?? "نگاره‌ای از شاهنامه")
+                VStack(spacing: 14) {
+                    header(story: story, episode: episode)
+                    if let verses = episode.verses, !verses.isEmpty {
+                        VerseStage(verses: verses, current: player.verseIndex) { player.seek(to: $0.t, autoplay: true) }
                     } else {
-                        ZStack {
-                            Shamse(points: 16, inner: 0.86).fill(Color.gold.opacity(0.18)).frame(width: 220, height: 220)
-                            Medallion(symbol: story.symbol, size: 160)
-                        }
+                        artwork(story).frame(maxHeight: .infinity)
                     }
-                    VStack(spacing: 6) {
-                        Text(story.title).font(Fonts.nastaliq(30)).foregroundStyle(Color.goldLight)
-                        Text(episode.title).font(.title3.weight(.semibold)).foregroundStyle(.white)
-                        if !Narrator.name.isEmpty {
-                            Text("راوی: \(Narrator.name)، \(Narrator.title)").font(.footnote).foregroundStyle(.white.opacity(0.65))
-                        }
-                        if showEnglish, let en = episode.summaryEn {
-                            Text(en).font(.footnote).foregroundStyle(.white.opacity(0.65))
-                                .environment(\.layoutDirection, .leftToRight)
-                        }
+                    if showEnglish, let en = episode.summaryEn {
+                        Text(en).font(.footnote).foregroundStyle(.white.opacity(0.65)).lineLimit(3)
+                            .multilineTextAlignment(.center)
+                            .environment(\.layoutDirection, .leftToRight)
                     }
-                    .multilineTextAlignment(.center)
-
                     if let question = player.question {
                         HStack(alignment: .top, spacing: 8) {
                             Image(systemName: "questionmark.bubble.fill").foregroundStyle(Color.gold)
@@ -173,18 +156,7 @@ struct NowPlayingView: View {
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .background(.white.opacity(0.08), in: RoundedRectangle(cornerRadius: 14))
                     }
-
                     if !player.refs.isEmpty { links }
-                    if let text = player.clipText, !text.isEmpty {
-                        DisclosureGroup {
-                            Text(text).font(.callout).foregroundStyle(.white.opacity(0.85))
-                                .frame(maxWidth: .infinity, alignment: .leading).padding(.top, 6)
-                        } label: {
-                            Label("متن (خودکار؛ ممکن است خطا داشته باشد)", systemImage: "text.alignright")
-                                .font(.footnote.weight(.semibold)).foregroundStyle(Color.goldLight.opacity(0.85))
-                        }
-                        .tint(Color.goldLight)
-                    }
 
                     VStack(spacing: 4) {
                         Slider(value: Binding(get: { scrub ?? player.position },
@@ -234,15 +206,14 @@ struct NowPlayingView: View {
                     .foregroundStyle(Color.goldLight)
 
                     if let finished = player.finishedStory {
-                        VStack(spacing: 8) {
+                        HStack(spacing: 10) {
                             ZStack {
                                 Shamse().fill(Color.vermilion)
-                                Shamse().stroke(Color.goldLight, lineWidth: 2).padding(6)
-                                Image(systemName: "checkmark").font(.title2.weight(.bold)).foregroundStyle(Color.goldLight)
+                                Image(systemName: "checkmark").font(.footnote.weight(.bold)).foregroundStyle(Color.goldLight)
                             }
-                            .frame(width: 84, height: 84)
-                            Text("مُهر «\(finished.title)»").font(.headline).foregroundStyle(Color.goldLight)
-                            Text("این داستان را به پایان بردی.").font(.footnote).foregroundStyle(.white.opacity(0.7))
+                            .frame(width: 36, height: 36)
+                            Text("مُهر «\(finished.title)»: این داستان را به پایان بردی.")
+                                .font(.footnote.weight(.semibold)).foregroundStyle(Color.goldLight)
                         }
                         .sensoryFeedback(.success, trigger: finished.id)
                         .accessibilityElement(children: .combine)
@@ -253,19 +224,67 @@ struct NowPlayingView: View {
                         }
                         .buttonStyle(GoldButtonStyle())
                     } else if let next = player.nextEpisode {
-                        Text("قسمت بعد: \(next.title)")
+                        Text("درس بعد: \(next.title)")
                             .font(.footnote)
                             .foregroundStyle(.white.opacity(0.6))
                     }
-                    Spacer(minLength: 10)
                 }
-                .padding(.horizontal, 28)
-                .padding(.top, 28)
-                }
+                .padding(.horizontal, 24)
+                .padding(.top, 24)
+                .padding(.bottom, 10)
             }
         }
         .environment(\.colorScheme, .dark)
         .sensoryFeedback(.impact(weight: .light), trigger: player.isPlaying)
+    }
+
+    /// What is playing: the story's painting, the lesson's title, and where it sits in the story.
+    private func header(story: Story, episode: Episode) -> some View {
+        HStack(spacing: 12) {
+            if let painting = Paintings.image(for: story) {
+                Image(uiImage: painting).resizable().scaledToFill()
+                    .frame(width: 56, height: 56)
+                    .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                    .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(Color.gold.opacity(0.7)))
+                    .accessibilityHidden(true)
+            } else {
+                Medallion(symbol: story.symbol, size: 56).accessibilityHidden(true)
+            }
+            VStack(alignment: .leading, spacing: 3) {
+                Text(episode.title).font(.headline).foregroundStyle(.white).lineLimit(2)
+                Text(place(of: episode, in: story)).font(.footnote).foregroundStyle(Color.goldLight.opacity(0.9)).lineLimit(1)
+                if !Narrator.name.isEmpty {
+                    Text("با صدای \(Narrator.name)").font(.caption).foregroundStyle(.white.opacity(0.6)).lineLimit(1)
+                }
+            }
+            Spacer(minLength: 0)
+        }
+        .accessibilityElement(children: .combine)
+    }
+
+    /// «سیاوش · درس ۳ از ۱۹»
+    private func place(of episode: Episode, in story: Story) -> String {
+        guard let i = story.episodes.firstIndex(of: episode), story.episodes.count > 1 else { return story.title }
+        return "\(story.title) · درس \((i + 1).fa) از \(story.episodes.count.fa)"
+    }
+
+    /// Shown when a lesson has no verses to follow: the story's painting, or its emblem.
+    @ViewBuilder
+    private func artwork(_ story: Story) -> some View {
+        if let painting = Paintings.image(for: story) {
+            Image(uiImage: painting)
+                .resizable()
+                .scaledToFill()
+                .frame(width: 220, height: 220)
+                .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+                .overlay(GoldFrame(radius: 18, inset: 5))
+                .accessibilityLabel(story.painting?.alt ?? "نگاره‌ای از شاهنامه")
+        } else {
+            ZStack {
+                Shamse(points: 16, inner: 0.86).fill(Color.gold.opacity(0.18)).frame(width: 220, height: 220)
+                Medallion(symbol: story.symbol, size: 160)
+            }
+        }
     }
 
     /// «پیوندها»: the other stories she connects to in this clip.
@@ -308,7 +327,7 @@ struct NowPlayingView: View {
 
     private var sleepMenu: some View {
         Menu {
-            Button("پایان همین قسمت") { player.sleepAtEndOfEpisode() }
+            Button("پایان همین درس") { player.sleepAtEndOfEpisode() }
             ForEach([15, 30, 45, 60], id: \.self) { m in
                 Button("\(m.fa) دقیقه") { player.sleep(minutes: m) }
             }
@@ -320,7 +339,7 @@ struct NowPlayingView: View {
                 if let at = player.sleepAt {
                     Label { Text(at, style: .timer) } icon: { Image(systemName: "moon.zzz.fill") }
                 } else if player.sleepAtEnd {
-                    Label("پایان قسمت", systemImage: "moon.zzz.fill")
+                    Label("پایان درس", systemImage: "moon.zzz.fill")
                 } else {
                     Label("زمان‌سنج خواب", systemImage: "moon.zzz")
                 }
@@ -335,5 +354,67 @@ struct NowPlayingView: View {
         f.locale = Locale(identifier: "fa_IR")
         f.maximumFractionDigits = 2
         return "\(f.string(from: NSNumber(value: s)) ?? "\(s)")×"
+    }
+}
+
+extension Player {
+    /// The couplet she is reading now: the last one whose time has come.
+    var verseIndex: Int? {
+        guard let verses = episode?.verses, !verses.isEmpty else { return nil }
+        return verses.lastIndex { $0.t <= position }
+    }
+}
+
+/// The couplets she reads in this lesson, lit one at a time as she reaches them, like a book held
+/// open beside the teacher. Timing is estimated, so each couplet lights a little early rather than late.
+private struct VerseStage: View {
+    let verses: [EpisodeVerse]
+    let current: Int?
+    let seek: (EpisodeVerse) -> Void
+    @AppStorage("verse.naskh") private var naskh = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    var body: some View {
+        VStack(spacing: 6) {
+            ScrollViewReader { proxy in
+                ScrollView(showsIndicators: false) {
+                    LazyVStack(spacing: 22) {
+                        ForEach(Array(verses.enumerated()), id: \.offset) { i, verse in
+                            Button { seek(verse) } label: {
+                                VStack(spacing: naskh ? 6 : 0) {
+                                    Text(verse.first)
+                                    Text(verse.second)
+                                }
+                                .font(naskh ? Fonts.naskhVerse(compact: true) : Fonts.nastaliq(22))
+                                .multilineTextAlignment(.center)
+                                .foregroundStyle(i == current ? Color.goldLight : .white)
+                                .opacity(i == current ? 1 : (i < (current ?? -1) ? 0.32 : 0.5))
+                                .scaleEffect(i == current ? 1.05 : 1)
+                                .frame(maxWidth: .infinity)
+                                .contentShape(Rectangle())
+                            }
+                            .buttonStyle(.plain)
+                            .id(i)
+                            .accessibilityLabel("\(verse.first)، \(verse.second)")
+                            .accessibilityHint("پخش از همین بیت")
+                            .accessibilityAddTraits(i == current ? .isSelected : [])
+                        }
+                    }
+                    .padding(.vertical, 60)
+                    .animation(reduceMotion ? nil : .easeInOut(duration: 0.35), value: current)
+                }
+                .mask(LinearGradient(stops: [.init(color: .clear, location: 0), .init(color: .black, location: 0.14),
+                                             .init(color: .black, location: 0.86), .init(color: .clear, location: 1)],
+                                     startPoint: .top, endPoint: .bottom))
+                .onAppear { if let current { proxy.scrollTo(current, anchor: .center) } }
+                .onChange(of: current) { _, now in
+                    guard let now else { return }
+                    withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.5)) { proxy.scrollTo(now, anchor: .center) }
+                }
+            }
+            Text("بیت‌های این درس · با لمس هر بیت، از همان‌جا بشنوید")
+                .font(.caption2).foregroundStyle(.white.opacity(0.45))
+        }
+        .frame(minHeight: 140, maxHeight: .infinity)
     }
 }

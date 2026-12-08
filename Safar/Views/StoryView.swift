@@ -49,7 +49,7 @@ struct StoryView: View {
                 .accessibilityAddTraits(.isHeader)
             if let era { Text(era.title).font(.subheadline).foregroundStyle(.white.opacity(0.75)) }
             if !story.episodes.isEmpty {
-                Text("\(story.episodes.count.fa) قسمت، \(Format.minutes(story.duration))")
+                Text("\(story.episodes.count.fa) درس، \(Format.minutes(story.duration))")
                     .font(.footnote.weight(.medium))
                     .foregroundStyle(.white.opacity(0.75))
                 Button {
@@ -122,11 +122,11 @@ struct StoryView: View {
 
     private var episodes: some View {
         VStack(alignment: .leading, spacing: 12) {
-            SectionTitle("قسمت‌ها")
+            SectionTitle("درس‌ها")
             if story.episodes.isEmpty {
                 VStack(spacing: 8) {
-                    Image(systemName: "hourglass").font(.title2).foregroundStyle(Color.gold)
-                    Text("تحلیل‌های این داستان به‌زودی اضافه می‌شود.")
+                    Image(systemName: "book.closed").font(.title2).foregroundStyle(Color.gold)
+                    Text("این داستان هنوز درس صوتی ندارد.")
                         .font(.subheadline).foregroundStyle(Color.inkSoft)
                 }
                 .frame(maxWidth: .infinity)
@@ -225,6 +225,11 @@ private struct EpisodeRow: View {
                 .frame(width: 36, height: 36)
                 VStack(alignment: .leading, spacing: 4) {
                     Text(episode.title).font(.body.weight(.medium)).foregroundStyle(Color.ink)
+                        .multilineTextAlignment(.leading)
+                    // The first couplet she reads: what the lesson opens with, in the poem's own words.
+                    if let opening = episode.verses?.first {
+                        Text("«\(opening.first)»").font(.footnote).foregroundStyle(Color.inkSoft).lineLimit(1)
+                    }
                     if showEnglish, let en = episode.summaryEn {
                         Text(en)
                             .font(.caption)
@@ -235,6 +240,9 @@ private struct EpisodeRow: View {
                     }
                     HStack(spacing: 8) {
                         Text(Format.minutes(episode.duration)).font(.caption).foregroundStyle(Color.inkSoft)
+                        if let count = episode.verses?.count, count > 0 {
+                            Text("· \(count.fa) بیت").font(.caption).foregroundStyle(Color.inkSoft)
+                        }
                         if fraction > 0 && !done {
                             ProgressView(value: fraction).tint(.vermilion).frame(width: 60)
                         }
@@ -251,7 +259,7 @@ private struct EpisodeRow: View {
         }
         .buttonStyle(.plain)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("قسمت \(number.fa)، \(episode.title)، \(Format.minutes(episode.duration))"
+        .accessibilityLabel("درس \(number.fa)، \(episode.title)، \(Format.minutes(episode.duration))"
                             + (done ? "، شنیده شده" : fraction > 0 ? "، \(Int(fraction * 100).fa) درصد شنیده شده" : ""))
         .accessibilityHint(playing && player.isPlaying ? "توقف" : "پخش")
         .accessibilityAddTraits(.isButton)
@@ -295,7 +303,7 @@ struct DownloadButton: View {
         .buttonStyle(.plain)
         .accessibilityHint({
             switch state {
-            case .none: return "صدای همهٔ قسمت‌ها را روی گوشی نگه می‌دارد"
+            case .none: return "صدای همهٔ درس‌ها را روی گوشی نگه می‌دارد"
             case .downloading: return "برای لغو دانلود بزنید"
             case .done: return "برای حذف از دستگاه بزنید"
             }

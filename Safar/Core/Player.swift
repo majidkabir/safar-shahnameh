@@ -237,7 +237,7 @@ final class Player: ObservableObject {
 
     private func fail() {
         isPlaying = false
-        failure = "پخش این قسمت ممکن نشد. اتصال اینترنت را بررسی کنید."
+        failure = "پخش این درس ممکن نشد. اتصال اینترنت را بررسی کنید."
         updateNowPlaying()
     }
 

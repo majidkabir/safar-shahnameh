@@ -40,6 +40,28 @@ class CatalogTests(unittest.TestCase):
             self.assertTrue(e.get("file") and "/" not in e["file"], e["id"])
             self.assertGreater(sum(c["duration"] for c in e["clips"]), 10, e["id"])
 
+    def test_verses_follow_the_lesson(self):
+        eps = [e for s in CATALOG["stories"] for e in s["episodes"]]
+        total = 0
+        for e in eps:
+            length = sum(c["duration"] for c in e["clips"])
+            times = [v["t"] for v in e["verses"]]
+            self.assertEqual(times, sorted(times), e["id"])
+            self.assertTrue(all(0 <= t < length for t in times), e["id"])
+            self.assertEqual(len({v["ref"] for v in e["verses"]}), len(e["verses"]), e["id"])
+            total += len(times)
+        self.assertGreater(total, 900)
+
+    def test_nothing_from_the_pipeline_leaks(self):
+        for s in CATALOG["stories"]:
+            for e in s["episodes"]:
+                self.assertGreater(sum(c["duration"] for c in e["clips"]), 100, e["id"])
+                for c in e["clips"]:
+                    self.assertNotIn("text", c)
+                    self.assertFalse(c.get("question") and "NONE" in c["question"], e["id"])
+        for a in CATALOG["asides"]:
+            self.assertNotRegex(a["title"], r"^حاشیه")
+
 
 if __name__ == "__main__":
     unittest.main()

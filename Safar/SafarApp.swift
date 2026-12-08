@@ -97,15 +97,15 @@ struct RootView: View {
     /// Screenshot mode: `-demo YES -screen journey|story|player|today|heroes|hero`.
     private func openDemoScreen() {
         guard Demo.isOn, let screen = Demo.screen else { return }
-        let story = catalog.story("rostam-sohrab")
-        if let story, let episode = story.episodes.dropFirst().first {
+        let story = catalog.story(Demo.story)
+        if let story, let episode = story.episodes.first(where: { $0.id == Demo.episode }) {
             player.play(episode, of: story)
         }
         switch screen {
         case "today": tab = 1
         case "heroes": tab = 2
         case "hero": tab = 2; paths[2] = [.hero("rostam")]
-        case "story": paths[0] = [.story("rostam-sohrab")]
+        case "story": paths[0] = [.story(Demo.story)]
         case "painting": paths[0] = [.story("bijan-manijeh")]
         case "player": showPlayer = true
         default: break

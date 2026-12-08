@@ -12,6 +12,15 @@ struct Clip: Codable, Hashable {
     var text: String? = nil
 }
 
+/// A couplet she reads in a lesson, and roughly when (seconds into the episode). The text is the
+/// poem's, not the transcript's; the time is estimated from where the couplet falls in her speech.
+struct EpisodeVerse: Codable, Hashable {
+    let t: Double
+    let first: String
+    let second: String
+    var ref: Int? = nil
+}
+
 /// A short listening unit (5–10 min) made of consecutive clips about one story.
 struct Episode: Codable, Identifiable, Hashable {
     let id: String
@@ -21,6 +30,8 @@ struct Episode: Codable, Identifiable, Hashable {
     var summaryEn: String? = nil
     /// The whole episode as one gapless file (clips then only give card timings).
     var file: String? = nil
+    /// The couplets read in this lesson, in the order she reads them.
+    var verses: [EpisodeVerse]? = nil
     var duration: Double { clips.reduce(0) { $0 + $1.duration } }
 }
 
