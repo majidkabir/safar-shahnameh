@@ -28,12 +28,24 @@ export RCLONE_CONFIG_GDRIVE_TYPE=drive RCLONE_CONFIG_GDRIVE_SCOPE=drive RCLONE_C
        RCLONE_CONFIG_GDRIVE_CLIENT_ID="$RCLONE_CLIENT_ID" RCLONE_CONFIG_GDRIVE_CLIENT_SECRET="$RCLONE_CLIENT_SECRET"
 
 pip install -q --upgrade pip
-pip install -q "torch==2.5.1" "torchaudio==2.5.1" "torchvision==0.20.1" --index-url https://download.pytorch.org/whl/cu124
-pip install -q "faster-whisper==1.2.1" "pyannote.audio==3.3.2" anthropic
-# Fail in minutes, not hours, if the stack does not import.
-python -c "import torch, torchaudio, torchvision, faster_whisper, anthropic; from pyannote.audio import Pipeline; assert torch.cuda.is_available(); print('imports ok', torch.__version__, torchvision.__version__)"
+# Exact, pre-resolved versions: a loose install pulled torch 2.15 and pyannote-core 6 and broke the run.
+pip install -q -r "$T/requirements-gpu.txt"
 # faster-whisper (CTranslate2) needs the cuDNN that came with torch on its library path.
 export LD_LIBRARY_PATH="$(python -c 'import os, nvidia.cudnn, nvidia.cublas; print(os.path.dirname(nvidia.cudnn.__file__)+"/lib:"+os.path.dirname(nvidia.cublas.__file__)+"/lib")'):${LD_LIBRARY_PATH:-}"
+
+echo "== smoke test: both models on the GPU (fails in minutes, not hours)"
+python - <<'PY'
+import os, numpy as np, torch
+assert torch.cuda.is_available(), "no CUDA"
+from faster_whisper import WhisperModel
+m = WhisperModel("tiny", device="cuda", compute_type="float16")
+list(m.transcribe(np.zeros(16000, dtype=np.float32), language="fa")[0])
+from pyannote.audio import Pipeline
+p = Pipeline.from_pretrained("pyannote/speaker-diarization-3.1", use_auth_token=os.environ["HF_TOKEN"])
+p.to(torch.device("cuda"))
+p({"waveform": torch.randn(1, 16000 * 5) * 0.01, "sample_rate": 16000})
+print("smoke ok", torch.__version__, torch.cuda.get_device_name(0))
+PY
 
 echo "== download recordings"
 rclone copy "gdrive:Shahname" "$W/audio" --transfers 8 --stats 60s
