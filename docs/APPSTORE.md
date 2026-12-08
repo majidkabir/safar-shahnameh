@@ -28,7 +28,7 @@ English (U.S.) fields (Apple allows any script). Add Arabic later only if Arabic
 **Keywords (100):** Shahnameh,Ferdowsi,شاهنامه,فردوسی,رستم,سهراب,ادبیات فارسی,Persian,poetry,audiobook
 
 **Support URL / Marketing URL:** the web player site once hosted (`siteURL` in the catalog).
-**Privacy policy URL:** required before App Store review (not for TestFlight). Publish docs/PRIVACY.md at a public URL.
+**Privacy policy URL:** https://gist.github.com/majidkabir/364679eeb8344a549cfffbb74d877203 (source: docs/privacy-policy.md; set in App Store Connect → App Privacy).
 **App Privacy:** Data Not Collected (no analytics, no accounts; the class link only adds `?ref=app`).
 **Export compliance:** `ITSAppUsesNonExemptEncryption = false` (already in Info.plist).
 
