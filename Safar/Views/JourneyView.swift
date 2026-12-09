@@ -6,6 +6,7 @@ struct JourneyView: View {
     @EnvironmentObject private var progress: ProgressStore
 
     var body: some View {
+        ScrollViewReader { proxy in
         ScrollView {
             VStack(spacing: 28) {
                 if let item = heroItem {
@@ -14,12 +15,13 @@ struct JourneyView: View {
                 } else {
                     header.padding(.top, 60)
                 }
-                if !lectures.isEmpty { lectureShelf }
+                if !lectures.isEmpty { lectureShelf.id("shelf") }
                 ForEach(catalog.data.eras) { era in
                     VStack(spacing: 18) {
                         EraBanner(era: era, index: catalog.data.eras.firstIndex(of: era) ?? 0)
                         EraPath(stories: catalog.stories(in: era), current: currentStory?.id)
                     }
+                    .id(era.id)
                 }
                 Text("پایان سفر")
                     .font(Fonts.nastaliq(22))
@@ -33,6 +35,16 @@ struct JourneyView: View {
         .ignoresSafeArea(edges: .top)
         .background { Color.parchment.ignoresSafeArea(); ManuscriptBackground().ignoresSafeArea() }
         .toolbar(.hidden, for: .navigationBar)
+        .onAppear {
+            // Screenshot mode: `-screen shelf` and `-screen path` open the home screen scrolled down.
+            guard Demo.isOn, let screen = Demo.screen else { return }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
+                let top = UnitPoint(x: 0.5, y: 0.1)
+                if screen == "shelf" { proxy.scrollTo("shelf", anchor: top) }
+                if screen == "path", let era = catalog.data.eras.dropFirst().first { proxy.scrollTo(era.id, anchor: top) }
+            }
+        }
+        }
     }
 
     private var header: some View {
@@ -280,8 +292,9 @@ private struct HomeHero: View {
                         .overlay { Image(uiImage: painting).resizable().scaledToFill().modifier(KenBurns()) }
                         .clipped()
                         .overlay {
-                            LinearGradient(stops: [.init(color: tones.deep.opacity(0.72), location: 0),
-                                                   .init(color: .clear, location: 0.30), .init(color: .clear, location: 0.58),
+                            LinearGradient(stops: [.init(color: tones.deep.opacity(0.9), location: 0),
+                                                   .init(color: tones.deep.opacity(0.6), location: 0.2),
+                                                   .init(color: .clear, location: 0.42), .init(color: .clear, location: 0.58),
                                                    .init(color: tones.deep, location: 1)], startPoint: .top, endPoint: .bottom)
                         }
                         .frame(height: 410)
@@ -304,7 +317,8 @@ private struct HomeHero: View {
                 Spacer(minLength: 0)
                 VStack(spacing: 6) {
                     Text(progress.lastEpisode == nil ? "نخستین درس" : "ادامهٔ سفر")
-                        .font(.caption.weight(.bold)).foregroundStyle(tones.glow.opacity(0.9))
+                        .font(.caption.weight(.bold)).foregroundStyle(tones.glow)
+                        .shadow(color: .black.opacity(0.7), radius: 6, y: 1)
                     Text(story.title).font(Fonts.nastaliq(40)).foregroundStyle(tones.glow)
                         .lineLimit(1).minimumScaleFactor(0.6)
                     Text(episode.title).font(.headline).foregroundStyle(.white)

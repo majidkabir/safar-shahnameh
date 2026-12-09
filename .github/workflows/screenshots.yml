@@ -49,7 +49,7 @@ jobs:
           test -d build/Build/Products/Debug-iphonesimulator/Safar.app
       - name: Capture
         env:
-          SCREENS: welcome journey story painting player today heroes hero
+          SCREENS: welcome journey shelf path story painting player today heroes hero
         run: |
           UDID=${{ steps.sim.outputs.udid }}
           BUNDLE=com.majidkabir.safarshahnameh
