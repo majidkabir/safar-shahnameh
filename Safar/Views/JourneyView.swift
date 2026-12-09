@@ -273,17 +273,24 @@ private struct HomeHero: View {
         let fraction = progress.fraction(of: episode)
         ZStack(alignment: .bottom) {
             LinearGradient(colors: [tones.mid, tones.deep], startPoint: .top, endPoint: .bottom)
-            if let painting = Paintings.image(for: story) {
-                Color.clear
-                    .overlay(alignment: .top) { Image(uiImage: painting).resizable().scaledToFill().modifier(KenBurns()) }
-                    .clipped()
-                    .accessibilityHidden(true)
-            } else {
-                Medallion(symbol: story.symbol, size: 150).padding(.bottom, 250)
+            // The scene fills the upper part and dissolves into the story's colour, where the words sit.
+            VStack(spacing: 0) {
+                if let painting = Paintings.image(for: story) {
+                    Color.clear
+                        .overlay { Image(uiImage: painting).resizable().scaledToFill().modifier(KenBurns()) }
+                        .clipped()
+                        .overlay {
+                            LinearGradient(stops: [.init(color: tones.deep.opacity(0.72), location: 0),
+                                                   .init(color: .clear, location: 0.30), .init(color: .clear, location: 0.58),
+                                                   .init(color: tones.deep, location: 1)], startPoint: .top, endPoint: .bottom)
+                        }
+                        .frame(height: 410)
+                        .accessibilityHidden(true)
+                } else {
+                    Medallion(symbol: story.symbol, size: 150).frame(height: 410)
+                }
+                Spacer(minLength: 0)
             }
-            LinearGradient(stops: [.init(color: tones.deep.opacity(0.6), location: 0), .init(color: .clear, location: 0.24),
-                                   .init(color: .clear, location: 0.40), .init(color: tones.deep.opacity(0.94), location: 0.72),
-                                   .init(color: tones.deep, location: 1)], startPoint: .top, endPoint: .bottom)
             VStack(spacing: 0) {
                 VStack(spacing: 0) {
                     Text("سفر شاهنامه").font(Fonts.nastaliq(30)).foregroundStyle(.white)
@@ -338,13 +345,19 @@ private struct LectureCard: View {
         let fraction = progress.fraction(of: story)
         ZStack(alignment: .bottom) {
             LinearGradient(colors: [tones.mid, tones.deep], startPoint: .top, endPoint: .bottom)
-            if let painting = Paintings.image(for: story) {
-                Color.clear.overlay { Image(uiImage: painting).resizable().scaledToFill() }.clipped()
-            } else {
-                Medallion(symbol: story.symbol, size: 84).padding(.bottom, 124)
+            VStack(spacing: 0) {
+                if let painting = Paintings.image(for: story) {
+                    Color.clear.overlay { Image(uiImage: painting).resizable().scaledToFill() }.clipped()
+                        .overlay {
+                            LinearGradient(stops: [.init(color: .clear, location: 0.6), .init(color: tones.deep, location: 1)],
+                                           startPoint: .top, endPoint: .bottom)
+                        }
+                        .frame(height: 216)
+                } else {
+                    Medallion(symbol: story.symbol, size: 84).frame(height: 216)
+                }
+                Spacer(minLength: 0)
             }
-            LinearGradient(stops: [.init(color: .clear, location: 0.42), .init(color: tones.deep.opacity(0.95), location: 0.76),
-                                   .init(color: tones.deep, location: 1)], startPoint: .top, endPoint: .bottom)
             VStack(spacing: 2) {
                 Text(story.title).font(Fonts.nastaliq(24)).foregroundStyle(tones.glow)
                     .lineLimit(1).minimumScaleFactor(0.6)
@@ -390,7 +403,7 @@ private struct StoryNode: View {
                 .stroke(done ? Color.gold : Color.vermilion, style: StrokeStyle(lineWidth: 5, lineCap: .round))
                 .rotationEffect(.degrees(-90))
                 .frame(width: size + 12, height: size + 12)
-            Medallion(symbol: story.symbol, image: Paintings.image(for: story), size: size, done: done)
+            Medallion(symbol: story.symbol, image: Paintings.thumb(for: story), size: size, done: done)
         }
         .frame(width: size + 12, height: size + 12)
         // Stories she teaches in the recordings carry a headphone mark.

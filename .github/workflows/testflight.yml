@@ -48,7 +48,7 @@ jobs:
 
       - name: Generate project
         run: |
-          ./tools/fetch_paintings.sh
+          STRICT=1 ./tools/fetch_paintings.sh
           brew install xcodegen
           xcodegen generate
 

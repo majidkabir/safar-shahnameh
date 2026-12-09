@@ -42,7 +42,7 @@ private struct AccessoryMiniPlayer: View {
             // The accessory has a fixed height: one line at large text sizes, like Music and Podcasts.
             let compact = placement == .inline || typeSize.isAccessibilitySize
             HStack(spacing: 10) {
-                Medallion(symbol: story.symbol, image: Paintings.image(for: story), size: compact ? 26 : 32)
+                Medallion(symbol: story.symbol, image: Paintings.thumb(for: story), size: compact ? 26 : 32)
                 VStack(alignment: .leading, spacing: 0) {
                     Text(episode.title).font(.subheadline.weight(.semibold)).foregroundStyle(Color.ink).lineLimit(1)
                     if !compact {

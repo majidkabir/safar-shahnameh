@@ -1,104 +1,19 @@
 [
- {
-  "story": "tahmuras",
-  "met": 452112,
-  "image": "https://images.metmuseum.org/CRDImages/is/web-large/DP107119.jpg",
-  "credit": "Tahmuras Defeats the Divs, Shahnama of Shah Tahmasp, ca. 1525. The Met, public domain"
- },
- {
-  "story": "zahhak",
-  "met": 452113,
-  "image": "https://images.metmuseum.org/CRDImages/is/web-large/DP107120.jpg",
-  "credit": "Zahhak is Told His Fate, Shahnama of Shah Tahmasp, ca. 1524. The Met, public domain"
- },
- {
-  "story": "bijan-manijeh",
-  "met": 452151,
-  "image": "https://images.metmuseum.org/CRDImages/is/web-large/DP261445.jpg",
-  "credit": "Bizhan Receives an Invitation through Manizha's Nurse, Shahnama of Shah Tahmasp. The Met, public domain"
- },
- {
-  "story": "bahram-gur",
-  "met": 452171,
-  "image": "https://images.metmuseum.org/CRDImages/is/web-large/DP107175.jpg",
-  "credit": "Bahram Gur Pins the Coupling Onagers, Shahnama of Shah Tahmasp, ca. 1530–35. The Met, public domain"
- },
- {
-  "story": "siavash",
-  "met": 452135,
-  "image": "https://images.metmuseum.org/CRDImages/is/web-large/DP107142.jpg",
-  "credit": "Siyavush Plays Polo before Afrasiyab, Shahnama of Shah Tahmasp, ca. 1525–30. The Met, public domain"
- },
- {
-  "story": "rostam-esfandiar",
-  "met": 452163,
-  "image": "https://images.metmuseum.org/CRDImages/is/web-large/DP107169.jpg",
-  "credit": "Rustam and Isfandiyar Begin Their Combat, Shahnama of Shah Tahmasp, ca. 1530–35. The Met, public domain"
- },
- {
-  "story": "death-rostam",
-  "met": 452165,
-  "image": "https://images.metmuseum.org/CRDImages/is/web-large/DP107171.jpg",
-  "credit": "Rustam Avenges His Own Impending Death, Shahnama of Shah Tahmasp, ca. 1525–30. The Met, public domain"
- },
- {
-  "story": "hushang",
-  "met": 452111,
-  "image": "https://images.metmuseum.org/CRDImages/is/web-large/DP107689.jpg",
-  "credit": "The Feast of Sada, Shahnama of Shah Tahmasp, ca. 1525. The Met, public domain"
- },
- {
-  "story": "fereydun",
-  "met": 452114,
-  "image": "https://images.metmuseum.org/CRDImages/is/web-large/DP107121.jpg",
-  "credit": "Faridun Embraces Manuchihr, Shahnama of Shah Tahmasp, ca. 1525. The Met, public domain"
- },
- {
-  "story": "zal-rudabeh",
-  "met": 452116,
-  "image": "https://images.metmuseum.org/CRDImages/is/web-large/DP107194.jpg",
-  "credit": "Rudaba Makes a Ladder of Her Tresses, Shahnama of Shah Tahmasp, ca. 1525–30. The Met, public domain"
- },
- {
-  "story": "haft-khan",
-  "met": 452126,
-  "image": "https://images.metmuseum.org/CRDImages/is/web-large/DP107133.jpg",
-  "credit": "Rustam's Fourth Course, He Cleaves a Witch, Shahnama of Shah Tahmasp, ca. 1525–30. The Met, public domain"
- },
- {
-  "story": "rostam-sohrab",
-  "met": 452131,
-  "image": "https://images.metmuseum.org/CRDImages/is/web-large/DP107138.jpg",
-  "credit": "Rustam Pained Before Kai Kavus, Shahnama of Shah Tahmasp, ca. 1525–30. The Met, public domain"
- },
- {
-  "story": "kaykhosrow",
-  "met": 452141,
-  "image": "https://images.metmuseum.org/CRDImages/is/web-large/DP107148.jpg",
-  "credit": "Kai Khusrau is Discovered by Giv, Shahnama of Shah Tahmasp, ca. 1525–30. The Met, public domain"
- },
- {
-  "story": "anushirvan",
-  "met": 452178,
-  "image": "https://images.metmuseum.org/CRDImages/is/web-large/DP107182.jpg",
-  "credit": "Buzurjmihr Appears at Nushirvan's Fifth Assembly, Shahnama of Shah Tahmasp, ca. 1530–35. The Met, public domain"
- },
- {
-  "story": "khosrow-shirin",
-  "met": 452182,
-  "image": "https://images.metmuseum.org/CRDImages/is/web-large/DP107186.JPG",
-  "credit": "The Angel Surush Rescues Khusrau Parviz from a Cul-de-sac, Shahnama of Shah Tahmasp, ca. 1530–35. The Met, public domain"
- },
- {
-  "story": "zal-simorgh",
-  "met": 452627,
-  "image": "https://images.metmuseum.org/CRDImages/is/web-large/DP108551.jpg",
-  "credit": "Zal in the Simurgh's Nest, Great Mongol Shahnama, ca. 1330–40. The Met, public domain"
- },
- {
-  "story": "eskandar",
-  "met": 452659,
-  "image": "https://images.metmuseum.org/CRDImages/is/web-large/DP108581.jpg",
-  "credit": "The Funeral of Iskandar, Great Mongol Shahnama, ca. 1330–40. The Met, public domain"
- }
+ {"story": "tahmuras", "met": 452112, "image": "https://images.metmuseum.org/CRDImages/is/web-large/DP107119.jpg", "credit": "Tahmuras Defeats the Divs, Shahnama of Shah Tahmasp, ca. 1525. The Met, public domain", "scene": [0.12, 0.255, 0.68, 0.63]},
+ {"story": "zahhak", "met": 452113, "image": "https://images.metmuseum.org/CRDImages/is/web-large/DP107120.jpg", "credit": "Zahhak is Told His Fate, Shahnama of Shah Tahmasp, ca. 1524. The Met, public domain", "scene": [0.13, 0.27, 0.67, 0.7]},
+ {"story": "bijan-manijeh", "met": 452151, "image": "https://images.metmuseum.org/CRDImages/is/web-large/DP261445.jpg", "credit": "Bizhan Receives an Invitation through Manizha's Nurse, Shahnama of Shah Tahmasp. The Met, public domain", "scene": [0.11, 0.33, 0.69, 0.78]},
+ {"story": "bahram-gur", "met": 452171, "image": "https://images.metmuseum.org/CRDImages/is/web-large/DP107175.jpg", "credit": "Bahram Gur Pins the Coupling Onagers, Shahnama of Shah Tahmasp, ca. 1530–35. The Met, public domain", "scene": [0.33, 0.31, 0.86, 0.66]},
+ {"story": "siavash", "met": 452135, "image": "https://images.metmuseum.org/CRDImages/is/web-large/DP107142.jpg", "credit": "Siyavush Plays Polo before Afrasiyab, Shahnama of Shah Tahmasp, ca. 1525–30. The Met, public domain", "scene": [0.115, 0.385, 0.835, 0.81]},
+ {"story": "rostam-esfandiar", "met": 452163, "image": "https://images.metmuseum.org/CRDImages/is/web-large/DP107169.jpg", "credit": "Rustam and Isfandiyar Begin Their Combat, Shahnama of Shah Tahmasp, ca. 1530–35. The Met, public domain", "scene": [0.1, 0.35, 0.68, 0.63]},
+ {"story": "death-rostam", "met": 452165, "image": "https://images.metmuseum.org/CRDImages/is/web-large/DP107171.jpg", "credit": "Rustam Avenges His Own Impending Death, Shahnama of Shah Tahmasp, ca. 1525–30. The Met, public domain", "scene": [0.34, 0.34, 0.87, 0.67]},
+ {"story": "hushang", "met": 452111, "image": "https://images.metmuseum.org/CRDImages/is/web-large/DP107689.jpg", "credit": "The Feast of Sada, Shahnama of Shah Tahmasp, ca. 1525. The Met, public domain", "scene": [0.09, 0.08, 0.74, 0.64]},
+ {"story": "fereydun", "met": 452114, "image": "https://images.metmuseum.org/CRDImages/is/web-large/DP107121.jpg", "credit": "Faridun Embraces Manuchihr, Shahnama of Shah Tahmasp, ca. 1525. The Met, public domain", "scene": [0.13, 0.32, 0.67, 0.74]},
+ {"story": "zal-rudabeh", "met": 452116, "image": "https://images.metmuseum.org/CRDImages/is/web-large/DP107194.jpg", "credit": "Rudaba Makes a Ladder of Her Tresses, Shahnama of Shah Tahmasp, ca. 1525–30. The Met, public domain", "scene": [0.12, 0.33, 0.67, 0.78]},
+ {"story": "haft-khan", "met": 452126, "image": "https://images.metmuseum.org/CRDImages/is/web-large/DP107133.jpg", "credit": "Rustam's Fourth Course, He Cleaves a Witch, Shahnama of Shah Tahmasp, ca. 1525–30. The Met, public domain", "scene": [0.105, 0.23, 0.665, 0.69]},
+ {"story": "rostam-sohrab", "met": 452131, "image": "https://images.metmuseum.org/CRDImages/is/web-large/DP107138.jpg", "credit": "Rustam Pained Before Kai Kavus, Shahnama of Shah Tahmasp, ca. 1525–30. The Met, public domain", "scene": [0.33, 0.36, 0.89, 0.756]},
+ {"story": "kaykhosrow", "met": 452141, "image": "https://images.metmuseum.org/CRDImages/is/web-large/DP107148.jpg", "credit": "Kai Khusrau is Discovered by Giv, Shahnama of Shah Tahmasp, ca. 1525–30. The Met, public domain", "scene": [0.105, 0.38, 0.68, 0.82]},
+ {"story": "anushirvan", "met": 452178, "image": "https://images.metmuseum.org/CRDImages/is/web-large/DP107182.jpg", "credit": "Buzurjmihr Appears at Nushirvan's Fifth Assembly, Shahnama of Shah Tahmasp, ca. 1530–35. The Met, public domain", "scene": [0.25, 0.34, 0.87, 0.78]},
+ {"story": "khosrow-shirin", "met": 452182, "image": "https://images.metmuseum.org/CRDImages/is/web-large/DP107186.JPG", "credit": "The Angel Surush Rescues Khusrau Parviz from a Cul-de-sac, Shahnama of Shah Tahmasp, ca. 1530–35. The Met, public domain", "scene": [0.12, 0.315, 0.88, 0.73]},
+ {"story": "zal-simorgh", "met": 452627, "image": "https://images.metmuseum.org/CRDImages/is/web-large/DP108551.jpg", "credit": "Zal in the Simurgh's Nest, Great Mongol Shahnama, ca. 1330–40. The Met, public domain", "scene": [0.12, 0.51, 0.52, 0.885]},
+ {"story": "eskandar", "met": 452659, "image": "https://images.metmuseum.org/CRDImages/is/web-large/DP108581.jpg", "credit": "The Funeral of Iskandar, Great Mongol Shahnama, ca. 1330–40. The Met, public domain", "scene": [0.115, 0.555, 0.72, 0.73]}
 ]
