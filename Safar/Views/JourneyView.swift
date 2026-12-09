@@ -354,6 +354,12 @@ private struct LectureCard: View {
     let story: Story
     @EnvironmentObject private var progress: ProgressStore
 
+    /// Nastaliq runs wide: a long title keeps its first name on the card («کیخسرو و کین سیاوش» → «کیخسرو»).
+    private var shortTitle: String {
+        guard story.title.count > 13, let cut = story.title.range(of: " و ") else { return story.title }
+        return String(story.title[..<cut.lowerBound])
+    }
+
     var body: some View {
         let tones = story.tones
         let fraction = progress.fraction(of: story)
@@ -373,7 +379,7 @@ private struct LectureCard: View {
                 Spacer(minLength: 0)
             }
             VStack(spacing: 2) {
-                Text(story.title).font(Fonts.nastaliq(24)).foregroundStyle(tones.glow)
+                Text(shortTitle).font(Fonts.nastaliq(24)).foregroundStyle(tones.glow)
                     .lineLimit(1).minimumScaleFactor(0.6)
                 Text("\(story.episodes.count.fa) درس · \(Format.minutes(story.duration))")
                     .font(.caption.weight(.medium)).foregroundStyle(.white.opacity(0.85))

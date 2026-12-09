@@ -55,7 +55,9 @@ struct VerseCard: View {
         .frame(maxWidth: .infinity)
         .background {
             ZStack {
-                LinearGradient(colors: [.lapis, .lapisDeep], startPoint: .top, endPoint: .bottom)
+                // The verse wears the colours of the story it comes from.
+                LinearGradient(colors: [Tones.of(id: verse.story).mid, Tones.of(id: verse.story).deep],
+                               startPoint: .top, endPoint: .bottom)
                 ManuscriptBackground(tint: .goldLight, opacity: 0.12)
             }
             .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
@@ -223,7 +225,7 @@ struct TodayView: View {
         let renderer = ImageRenderer(content:
             VerseCard(verse: verse, forSharing: true)
                 .frame(width: 360, height: 450)
-                .background(Color.lapisDeep)
+                .background(Tones.of(id: verse.story).deep)
                 .environment(\.layoutDirection, .rightToLeft))
         renderer.scale = 3
         if let ui = renderer.uiImage { shareImage = Image(uiImage: ui) }

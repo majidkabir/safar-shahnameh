@@ -35,7 +35,7 @@ private struct HeroCard: View {
 
     var body: some View {
         VStack(spacing: 8) {
-            Medallion(letter: String(hero.name.prefix(1)), size: 64)
+            Medallion(letter: String(hero.name.prefix(1)), size: 64, tones: catalog.stories(with: hero.id).first?.tones)
             Text(hero.name).font(.headline).foregroundStyle(Color.ink)
             Text(hero.epithet).font(.caption).foregroundStyle(Color.inkSoft).lineLimit(1)
             let count = catalog.stories(with: hero.id).count
@@ -59,7 +59,7 @@ struct HeroView: View {
         ScrollView {
             VStack(spacing: 20) {
                 VStack(spacing: 8) {
-                    Medallion(letter: String(hero.name.prefix(1)), size: 96)
+                    Medallion(letter: String(hero.name.prefix(1)), size: 96, tones: catalog.stories(with: hero.id).first?.tones)
                     Text(hero.name).font(Fonts.nastaliq(38)).foregroundStyle(Color.ink).accessibilityAddTraits(.isHeader)
                     Text(hero.epithet).font(.subheadline).foregroundStyle(Color.inkSoft)
                 }
@@ -79,7 +79,7 @@ struct HeroView: View {
                                 if let other = catalog.hero(relation.id) {
                                     NavigationLink(value: Route.hero(other.id)) {
                                         HStack(spacing: 12) {
-                                            Medallion(letter: String(other.name.prefix(1)), size: 40)
+                                            Medallion(letter: String(other.name.prefix(1)), size: 40, tones: catalog.stories(with: other.id).first?.tones)
                                             Text(other.name).font(.body.weight(.medium)).foregroundStyle(Color.ink)
                                             Spacer()
                                             Text(relation.label)
@@ -110,7 +110,7 @@ struct HeroView: View {
                         ForEach(stories) { story in
                             NavigationLink(value: Route.story(story.id)) {
                                 HStack(spacing: 12) {
-                                    Medallion(symbol: story.symbol, size: 44)
+                                    Medallion(symbol: story.symbol, image: Paintings.thumb(for: story), size: 44, tones: story.tones)
                                     VStack(alignment: .leading, spacing: 2) {
                                         Text(story.title).font(.body.weight(.semibold)).foregroundStyle(Color.ink)
                                         Text(catalog.era(story.era)?.title ?? "").font(.caption).foregroundStyle(Color.inkSoft)

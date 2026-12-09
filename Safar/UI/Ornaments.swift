@@ -90,11 +90,13 @@ struct Medallion: View {
     var image: UIImage? = nil
     var size: CGFloat = 76
     var done = false
+    /// The story's colours, for emblems that belong to one story; lapis otherwise.
+    var tones: Tones? = nil
 
     var body: some View {
         ZStack {
             Circle().fill(
-                RadialGradient(colors: done ? [.goldLight, .gold] : [.lapis, .lapisDeep],
+                RadialGradient(colors: done ? [.goldLight, .gold] : [tones?.mid ?? .lapis, tones?.deep ?? .lapisDeep],
                                center: .center, startRadius: 2, endRadius: size * 0.6))
             Shamse()
                 .stroke(done ? Color.lapisDeep.opacity(0.35) : Color.gold.opacity(0.55), lineWidth: 1.2)

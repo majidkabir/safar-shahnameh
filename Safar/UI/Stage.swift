@@ -23,6 +23,7 @@ struct Tones: Equatable {
     static let plum = Tones(0x280E22, 0x6F2C58, 0xF2CF96)
 
     static func of(_ story: Story) -> Tones { byStory[story.id] ?? .lapis }
+    static func of(id: String?) -> Tones { id.flatMap { byStory[$0] } ?? .lapis }
 
     private static let byStory: [String: Tones] = [
         "kiumars": .saffron, "hushang": .oxblood, "tahmuras": .malachite, "jamshid": .lapis,
