@@ -8,8 +8,12 @@ struct JourneyView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 28) {
-                header
-                if let item = continueItem { ContinueCard(story: item.0, episode: item.1) }
+                if let item = heroItem {
+                    HomeHero(story: item.0, episode: item.1).padding(.horizontal, -18)
+                    stats
+                } else {
+                    header.padding(.top, 60)
+                }
                 if !lectures.isEmpty { lectureShelf }
                 ForEach(catalog.data.eras) { era in
                     VStack(spacing: 18) {
@@ -25,6 +29,8 @@ struct JourneyView: View {
             .padding(.horizontal, 18)
         }
         .firmBottomEdge()
+        // The hero painting runs up under the status bar.
+        .ignoresSafeArea(edges: .top)
         .background { Color.parchment.ignoresSafeArea(); ManuscriptBackground().ignoresSafeArea() }
         .toolbar(.hidden, for: .navigationBar)
     }
@@ -75,6 +81,22 @@ struct JourneyView: View {
         return nil
     }
 
+    /// What the hero offers: the lesson to hear next, or the first one again when all are heard.
+    private var heroItem: (Story, Episode)? {
+        continueItem ?? lectures.first.flatMap { story in story.episodes.first.map { (story, $0) } }
+    }
+
+    private var stats: some View {
+        let lessons = catalog.journey.flatMap(\.episodes)
+        let heard = lessons.filter { progress.completed.contains($0.id) }.count
+        return HStack(spacing: 16) {
+            Stat(value: "\(heard.fa) از \(lessons.count.fa)", label: "درس")
+            Divider().frame(height: 28)
+            Stat(value: "\(progress.daysThisWeek.fa) از \(7.fa)", label: "روز این هفته", icon: "sun.max.fill")
+        }
+        .accessibilityElement(children: .combine)
+    }
+
     /// The stories she teaches in these recordings.
     private var lectures: [Story] { catalog.journey.filter { $0.episodes.count > 1 } }
 
@@ -82,14 +104,20 @@ struct JourneyView: View {
         VStack(alignment: .leading, spacing: 12) {
             SectionTitle("درس‌گفتارها")
             ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 12) {
+                HStack(spacing: 14) {
                     ForEach(lectures) { story in
                         NavigationLink(value: Route.story(story.id)) { LectureCard(story: story) }
                             .buttonStyle(.plain)
+                            .scrollTransition(.interactive, axis: .horizontal) { content, phase in
+                                content.scaleEffect(phase.isIdentity ? 1 : 0.9).opacity(phase.isIdentity ? 1 : 0.7)
+                            }
                     }
                 }
+                .scrollTargetLayout()
                 .padding(.horizontal, 18)
+                .padding(.vertical, 14)
             }
+            .scrollTargetBehavior(.viewAligned)
             .padding(.horizontal, -18)
         }
     }
@@ -230,31 +258,108 @@ private struct EraPath: View {
     }
 }
 
-/// One taught story on the home shelf: its painting, how much there is to hear, how far you are.
+/// The top of the home screen: the painting of the story you are in, slowly moving, and the lesson
+/// to hear next. It is the first thing seen, so it is a picture and one button, nothing else.
+private struct HomeHero: View {
+    let story: Story
+    let episode: Episode
+    @EnvironmentObject private var player: Player
+    @EnvironmentObject private var progress: ProgressStore
+
+    var body: some View {
+        let tones = story.tones
+        let isCurrent = player.episode == episode
+        let playing = isCurrent && player.isPlaying
+        let fraction = progress.fraction(of: episode)
+        ZStack(alignment: .bottom) {
+            LinearGradient(colors: [tones.mid, tones.deep], startPoint: .top, endPoint: .bottom)
+            if let painting = Paintings.image(for: story) {
+                Color.clear
+                    .overlay(alignment: .top) { Image(uiImage: painting).resizable().scaledToFill().modifier(KenBurns()) }
+                    .clipped()
+                    .accessibilityHidden(true)
+            } else {
+                Medallion(symbol: story.symbol, size: 150).padding(.bottom, 250)
+            }
+            LinearGradient(stops: [.init(color: tones.deep.opacity(0.6), location: 0), .init(color: .clear, location: 0.24),
+                                   .init(color: .clear, location: 0.40), .init(color: tones.deep.opacity(0.94), location: 0.72),
+                                   .init(color: tones.deep, location: 1)], startPoint: .top, endPoint: .bottom)
+            VStack(spacing: 0) {
+                VStack(spacing: 0) {
+                    Text("سفر شاهنامه").font(Fonts.nastaliq(30)).foregroundStyle(.white)
+                    if !Narrator.name.isEmpty {
+                        Text("با صدای \(Narrator.name)").font(.footnote.weight(.semibold)).foregroundStyle(.white.opacity(0.9))
+                    }
+                }
+                .shadow(color: .black.opacity(0.65), radius: 8, y: 1)
+                .accessibilityElement(children: .combine)
+                .accessibilityAddTraits(.isHeader)
+                Spacer(minLength: 0)
+                VStack(spacing: 6) {
+                    Text(progress.lastEpisode == nil ? "نخستین درس" : "ادامهٔ سفر")
+                        .font(.caption.weight(.bold)).foregroundStyle(tones.glow.opacity(0.9))
+                    Text(story.title).font(Fonts.nastaliq(40)).foregroundStyle(tones.glow)
+                        .lineLimit(1).minimumScaleFactor(0.6)
+                    Text(episode.title).font(.headline).foregroundStyle(.white)
+                        .lineLimit(2).multilineTextAlignment(.center)
+                    Button {
+                        if isCurrent { player.toggle() } else { player.play(episode, of: story) }
+                    } label: {
+                        Label(playing ? "توقف" : fraction > 0.02
+                                ? "ادامه · \(Format.minutes(episode.duration * (1 - fraction))) مانده"
+                                : "بشنوید · \(Format.minutes(episode.duration))",
+                              systemImage: playing ? "pause.fill" : "play.fill")
+                    }
+                    .buttonStyle(GoldButtonStyle())
+                    .padding(.top, 10)
+                    if fraction > 0.02 {
+                        ProgressView(value: fraction).tint(tones.glow).frame(width: 170).padding(.top, 6)
+                            .accessibilityHidden(true)
+                    }
+                }
+            }
+            .padding(.horizontal, 24)
+            .padding(.top, 62)
+            .padding(.bottom, 26)
+        }
+        .frame(height: 548)
+        .clipShape(UnevenRoundedRectangle(bottomLeadingRadius: 36, bottomTrailingRadius: 36, style: .continuous))
+        .shadow(color: .black.opacity(0.28), radius: 18, y: 8)
+    }
+}
+
+/// One taught story on the home shelf: its painting in a Persian arch, in the story's colours.
 private struct LectureCard: View {
     let story: Story
     @EnvironmentObject private var progress: ProgressStore
 
     var body: some View {
+        let tones = story.tones
         let fraction = progress.fraction(of: story)
-        VStack(alignment: .leading, spacing: 8) {
-            ZStack {
-                LinearGradient(colors: [.lapis, .lapisDeep], startPoint: .top, endPoint: .bottom)
-                if let painting = Paintings.image(for: story) {
-                    Image(uiImage: painting).resizable().scaledToFill()
-                } else {
-                    Medallion(symbol: story.symbol, size: 64)
-                }
+        ZStack(alignment: .bottom) {
+            LinearGradient(colors: [tones.mid, tones.deep], startPoint: .top, endPoint: .bottom)
+            if let painting = Paintings.image(for: story) {
+                Color.clear.overlay { Image(uiImage: painting).resizable().scaledToFill() }.clipped()
+            } else {
+                Medallion(symbol: story.symbol, size: 84).padding(.bottom, 124)
             }
-            .frame(width: 168, height: 118)
-            .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-            Text(story.title).font(.headline).foregroundStyle(Color.ink).lineLimit(1)
-            Text("\(story.episodes.count.fa) درس · \(Format.minutes(story.duration))")
-                .font(.caption).foregroundStyle(Color.inkSoft).lineLimit(1)
-            ProgressView(value: fraction).tint(progress.isDone(story) ? .gold : .vermilion)
+            LinearGradient(stops: [.init(color: .clear, location: 0.42), .init(color: tones.deep.opacity(0.95), location: 0.76),
+                                   .init(color: tones.deep, location: 1)], startPoint: .top, endPoint: .bottom)
+            VStack(spacing: 2) {
+                Text(story.title).font(Fonts.nastaliq(24)).foregroundStyle(tones.glow)
+                    .lineLimit(1).minimumScaleFactor(0.6)
+                Text("\(story.episodes.count.fa) درس · \(Format.minutes(story.duration))")
+                    .font(.caption.weight(.medium)).foregroundStyle(.white.opacity(0.85))
+                    .lineLimit(1).minimumScaleFactor(0.8)
+                ProgressView(value: fraction).tint(tones.glow).frame(width: 110).padding(.top, 6)
+            }
+            .padding(.horizontal, 14)
+            .padding(.bottom, 18)
         }
-        .frame(width: 168, alignment: .leading)
-        .card(padding: 10)
+        .frame(width: 200, height: 296)
+        .clipShape(PersianArch())
+        .overlay { PersianArch().stroke(tones.glow.opacity(0.85), lineWidth: 1).padding(6) }
+        .shadow(color: .black.opacity(0.24), radius: 10, y: 6)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("\(story.title)، \(story.episodes.count.fa) درس، \(Format.minutes(story.duration))، \(Int(fraction * 100).fa) درصد شنیده شده")
     }

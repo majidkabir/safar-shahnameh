@@ -68,16 +68,15 @@ struct StoryView: View {
         .frame(maxWidth: .infinity)
         .background {
             ZStack(alignment: .top) {
-                LinearGradient(colors: [.lapis, .lapisDeep], startPoint: .top, endPoint: .bottom)
-                ManuscriptBackground(tint: .goldLight, opacity: 0.12)
+                LinearGradient(colors: [story.tones.mid, story.tones.deep], startPoint: .top, endPoint: .bottom)
+                ManuscriptBackground(tint: story.tones.glow, opacity: 0.12)
                 if let painting {
-                    Image(uiImage: painting)
-                        .resizable()
-                        .scaledToFill()
+                    Color.clear
+                        .overlay { Image(uiImage: painting).resizable().scaledToFill().modifier(KenBurns()) }
                         .frame(height: 440)
                         .clipped()
                         .overlay {
-                            LinearGradient(colors: [.clear, .clear, Color.lapisDeep.opacity(0.85), .lapisDeep],
+                            LinearGradient(colors: [.clear, .clear, story.tones.deep.opacity(0.85), story.tones.deep],
                                            startPoint: .top, endPoint: .bottom)
                         }
                         .accessibilityLabel(story.painting?.alt ?? "نگاره‌ای از شاهنامه")

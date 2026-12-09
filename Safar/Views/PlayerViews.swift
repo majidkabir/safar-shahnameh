@@ -131,15 +131,16 @@ struct NowPlayingView: View {
 
     var body: some View {
         ZStack {
-            LinearGradient(colors: [.lapis, .lapisDeep], startPoint: .top, endPoint: .bottom).ignoresSafeArea()
-            ManuscriptBackground(tint: .goldLight, opacity: 0.10).ignoresSafeArea()
+            Atmosphere(tones: player.story?.tones ?? .lapis)
             if let episode = player.episode, let story = player.story {
+                let verses = episode.verses ?? []
+                VStack(spacing: 0) {
+                    band(story: story, episode: episode, tall: verses.isEmpty)
                 VStack(spacing: 14) {
-                    header(story: story, episode: episode)
-                    if let verses = episode.verses, !verses.isEmpty {
-                        VerseStage(verses: verses, current: player.verseIndex) { player.seek(to: $0.t, autoplay: true) }
-                    } else {
-                        artwork(story).frame(maxHeight: .infinity)
+                    if !verses.isEmpty {
+                        VerseStage(verses: verses, current: player.verseIndex, glow: story.tones.glow) {
+                            player.seek(to: $0.t, autoplay: true)
+                        }
                     }
                     if showEnglish, let en = episode.summaryEn {
                         Text(en).font(.footnote).foregroundStyle(.white.opacity(0.65)).lineLimit(3)
@@ -230,61 +231,52 @@ struct NowPlayingView: View {
                     }
                 }
                 .padding(.horizontal, 24)
-                .padding(.top, 24)
+                .padding(.top, 6)
                 .padding(.bottom, 10)
+                }
             }
         }
         .environment(\.colorScheme, .dark)
         .sensoryFeedback(.impact(weight: .light), trigger: player.isPlaying)
     }
 
-    /// What is playing: the story's painting, the lesson's title, and where it sits in the story.
-    private func header(story: Story, episode: Episode) -> some View {
-        HStack(spacing: 12) {
+    /// The top of the player: the story's painting, slowly moving and fading into the story's
+    /// colours, with the lesson's title on it. Taller when the lesson has no verses to show.
+    private func band(story: Story, episode: Episode, tall: Bool) -> some View {
+        ZStack(alignment: .bottom) {
             if let painting = Paintings.image(for: story) {
-                Image(uiImage: painting).resizable().scaledToFill()
-                    .frame(width: 56, height: 56)
-                    .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-                    .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(Color.gold.opacity(0.7)))
-                    .accessibilityHidden(true)
+                Color.clear
+                    .overlay { Image(uiImage: painting).resizable().scaledToFill().modifier(KenBurns()) }
+                    .clipped()
+                    .mask(LinearGradient(stops: [.init(color: .black, location: 0), .init(color: .black, location: 0.48),
+                                                 .init(color: .clear, location: 1)], startPoint: .top, endPoint: .bottom))
+                    .accessibilityLabel(story.painting?.alt ?? "نگاره‌ای از شاهنامه")
             } else {
-                Medallion(symbol: story.symbol, size: 56).accessibilityHidden(true)
+                Medallion(symbol: story.symbol, size: tall ? 160 : 96).padding(.bottom, 104)
             }
-            VStack(alignment: .leading, spacing: 3) {
-                Text(episode.title).font(.headline).foregroundStyle(.white).lineLimit(2)
-                Text(place(of: episode, in: story)).font(.footnote).foregroundStyle(Color.goldLight.opacity(0.9)).lineLimit(1)
+            VStack(spacing: 4) {
+                Text(episode.title).font(.title3.weight(.bold)).foregroundStyle(.white)
+                    .lineLimit(2).multilineTextAlignment(.center)
+                Text(place(of: episode, in: story)).font(.footnote.weight(.semibold)).foregroundStyle(story.tones.glow)
+                    .lineLimit(1)
                 if !Narrator.name.isEmpty {
-                    Text("با صدای \(Narrator.name)").font(.caption).foregroundStyle(.white.opacity(0.6)).lineLimit(1)
+                    Text("با صدای \(Narrator.name)").font(.caption).foregroundStyle(.white.opacity(0.7)).lineLimit(1)
                 }
             }
-            Spacer(minLength: 0)
+            .shadow(color: .black.opacity(0.6), radius: 8, y: 1)
+            .padding(.horizontal, 24)
+            .padding(.bottom, 4)
+            .accessibilityElement(children: .combine)
         }
-        .accessibilityElement(children: .combine)
+        .frame(height: tall ? nil : 250)
+        .frame(maxHeight: tall ? .infinity : nil)
+        .ignoresSafeArea(edges: .top)
     }
 
     /// «سیاوش · درس ۳ از ۱۹»
     private func place(of episode: Episode, in story: Story) -> String {
         guard let i = story.episodes.firstIndex(of: episode), story.episodes.count > 1 else { return story.title }
         return "\(story.title) · درس \((i + 1).fa) از \(story.episodes.count.fa)"
-    }
-
-    /// Shown when a lesson has no verses to follow: the story's painting, or its emblem.
-    @ViewBuilder
-    private func artwork(_ story: Story) -> some View {
-        if let painting = Paintings.image(for: story) {
-            Image(uiImage: painting)
-                .resizable()
-                .scaledToFill()
-                .frame(width: 220, height: 220)
-                .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
-                .overlay(GoldFrame(radius: 18, inset: 5))
-                .accessibilityLabel(story.painting?.alt ?? "نگاره‌ای از شاهنامه")
-        } else {
-            ZStack {
-                Shamse(points: 16, inner: 0.86).fill(Color.gold.opacity(0.18)).frame(width: 220, height: 220)
-                Medallion(symbol: story.symbol, size: 160)
-            }
-        }
     }
 
     /// «پیوندها»: the other stories she connects to in this clip.
@@ -321,7 +313,7 @@ struct NowPlayingView: View {
         } label: {
             Label(speedText(player.rate), systemImage: "gauge.with.dots.needle.50percent")
                 .padding(.horizontal, 14).padding(.vertical, 8)
-                .background(.white.opacity(0.08), in: Capsule())
+                .glassChip()
         }
     }
 
@@ -345,7 +337,7 @@ struct NowPlayingView: View {
                 }
             }
             .padding(.horizontal, 14).padding(.vertical, 8)
-            .background(.white.opacity(0.08), in: Capsule())
+            .glassChip()
         }
     }
 
@@ -366,10 +358,11 @@ extension Player {
 }
 
 /// The couplets she reads in this lesson, lit one at a time as she reaches them, like a book held
-/// open beside the teacher. Timing is estimated, so each couplet lights a little early rather than late.
+/// open beside the teacher, in the story's own light. Timing is estimated, so each couplet lights a little early rather than late.
 private struct VerseStage: View {
     let verses: [EpisodeVerse]
     let current: Int?
+    var glow: Color = .goldLight
     let seek: (EpisodeVerse) -> Void
     @AppStorage("verse.naskh") private var naskh = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -381,15 +374,19 @@ private struct VerseStage: View {
                     LazyVStack(spacing: 22) {
                         ForEach(Array(verses.enumerated()), id: \.offset) { i, verse in
                             Button { seek(verse) } label: {
+                                // Set as calligraphers set a couplet: the first half-line to the right,
+                                // the second stepped down to the left.
                                 VStack(spacing: naskh ? 6 : 0) {
-                                    Text(verse.first)
-                                    Text(verse.second)
+                                    Text(verse.first).multilineTextAlignment(.leading)
+                                        .frame(maxWidth: .infinity, alignment: .leading)
+                                    Text(verse.second).multilineTextAlignment(.trailing)
+                                        .frame(maxWidth: .infinity, alignment: .trailing)
                                 }
                                 .font(naskh ? Fonts.naskhVerse(compact: true) : Fonts.nastaliq(22))
-                                .multilineTextAlignment(.center)
-                                .foregroundStyle(i == current ? Color.goldLight : .white)
-                                .opacity(i == current ? 1 : (i < (current ?? -1) ? 0.32 : 0.5))
-                                .scaleEffect(i == current ? 1.05 : 1)
+                                .foregroundStyle(i == current ? glow : .white)
+                                .opacity(i == current ? 1 : (i < (current ?? -1) ? 0.3 : 0.5))
+                                .shadow(color: i == current ? glow.opacity(0.55) : .clear, radius: 14)
+                                .padding(.horizontal, 10)
                                 .frame(maxWidth: .infinity)
                                 .contentShape(Rectangle())
                             }
